@@ -1,0 +1,44 @@
+# Create and copy a heating plan
+
+Want a warmer room in the morning and a cooler one at night? A profile sets a temperature for each thermostat. The weekly plan tells the house when to switch profiles. [Add your thermostats](./devices.md) first.
+
+## Set your temperature profiles
+
+1. Open **Heat → Temperatures** and select the **Home** profile.
+2. Use **−** and **+** next to each thermostat to set its **Profile temperature**. Select **Night** and set the overnight temperatures.
+3. Check **Home → Active mode** to see which profile is in use. You can edit **Home**, **Night**, **Away** and **Holiday** without activating them.
+
+Under **Manage profiles** you can create up to six custom profiles. Choose a name, an icon, which temperatures to copy and how the profile should respond to electricity prices.
+
+To copy temperatures into an existing profile, **select the destination profile first**. Open **Manage profiles**, choose the source under **Copy temperatures from** and select **Copy temperatures → Yes, copy**. This replaces the destination temperatures and keeps the weekly plan and price settings.
+
+## Set up a shared weekly plan
+
+1. Open **Heat → Heating plan**. Under **Plan method**, choose **Shared weekly plan**. Select **Use this method** if you are switching methods.
+2. Find Monday and select **Add time**. For example, choose **06:00** and **Home**. Add **22:30** and **Night** the same way. You can also edit existing times.
+3. Wait for **Saved automatically**. Select **Copy to …** on Monday, tick Tuesday through Friday and confirm with **Copy**.
+4. Check that each day shows the correct times and the **Heat Plan** switch is on.
+
+::: warning Copying replaces the entire day
+Copying an empty Monday clears all the days you select. A day with no entries makes no scheduled profile changes.
+:::
+
+In this example the profile switches to **Home** at 06:00 in Homey’s time zone. If you want the room warm by then, try [preheating before profile changes](./holiday.md).
+
+Want to switch profiles until the next entry in the shared plan? With presence off, open the Power Guard device in Homey and choose **Temperature profile**.
+
+## Give one room its own schedule
+
+1. Under **Plan method**, choose **Room schedules** and select **Add room**.
+2. Name the room, choose the thermostats and tick **Use this room schedule**.
+3. Choose a day and select **Add time**. Enter the time and temperature in degrees. Repeat for other times and select **Save room**.
+4. Select **Use this method** if you are switching methods. Check that **Heat Plan** is on.
+
+Only one method runs at a time. Your shared plan stays saved. Thermostats without a room schedule follow the active profile. **Away** and **Holiday** take precedence over room schedules.
+
+## Why does the thermostat show a different temperature?
+
+- Under **Heat → Temperatures**, compare **Profile temperature** with **PG-controlled temperature**. The latter is the setpoint reported by the thermostat. **Measured temperature** is the sensor reading.
+- **Price control** applies to one thermostat across all profiles. **Home** and **Night** can raise the temperature when power is cheap and lower it when expensive, each from its own base temperature. **Away** can lower it at high prices. **Holiday** keeps its base temperature.
+- Select **Price rules** on the thermostat card to [check your settings](./prices.md). With reliable readings, Power Guard can also learn how quickly a room heats up and shift heating to cheaper hours.
+- Check [presence and Holiday](./holiday.md), thermostat holds or room pauses from a [Flow](./flows.md) and any limits under **More → Control overview**.

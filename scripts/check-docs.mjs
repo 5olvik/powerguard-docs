@@ -1,0 +1,93 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
+import { parse } from 'parse5'
+import { release, appLink } from '../docs/.vitepress/release.mjs'
+import { chapters } from '../docs/.vitepress/chapters.mjs'
+
+const { base, version } = release
+const dist = 'docs/.vitepress/dist'
+const host = 'https://example.invalid'
+const problems = new Set()
+const error = message => problems.add(message)
+const read = path => readFileSync(path, 'utf8')
+const pages = new Map()
+const files = new Set()
+function walk(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name)
+    if (entry.isSymbolicLink()) error('Unexpected symlink: ' + path)
+    else if (entry.isDirectory()) walk(path)
+    else files.add(relative(dist, path).split(sep).join('/'))
+  }
+}
+walk(dist)
+const required = ['manual', ...chapters.flatMap(group => group[2].map(item => item[0]))]
+const expected = new Set(required.map(slug => slug + '.md'))
+for (const folder of ['guide/', 'en/guide/']) {
+  const actual = readdirSync('docs/' + folder)
+  for (const file of expected) {
+    if (!actual.includes(file)) error('Missing article: ' + folder + file)
+    if (!files.has(folder + file.replace(/\.md$/, '.html'))) error('Missing page: ' + folder + file)
+  }
+  for (const file of actual) {
+    if (!expected.has(file) || !/^[a-z0-9-]+\.md$/.test(file)) error('Unexpected or unlisted article: ' + folder + file)
+  }
+}
+if (!/^\/[a-z0-9-]+\/$/.test(base)) error('Invalid project base')
+for (const file of files) {
+  if (/(^|\/)(?:CNAME|\.env.*|env\.json|\.git|.*\.(?:log|pem|map|key|md))$/i.test(file)) error('Unexpected output: ' + file)
+  if (!file.endsWith('.html')) continue
+  const page = { ids: new Set(), refs: [], headings: 0, words: 0, lang: '' }
+  function collect(node, inMain = false) {
+    const t = node.tagName
+    const a = Object.fromEntries((node.attrs || []).map(({name,value}) => [name,value]))
+    if (t === 'html') page.lang = a.lang
+    if (a.id) page.ids.add(a.id)
+    if (t === 'h1') page.headings++
+    if (t === 'img' && (a.alt === undefined || !a.src)) error(file + ' image missing src or alt')
+    if (t === 'a' && !a.href) error(file + ' empty link')
+    for (const key of ['href','src','poster']) {
+      if (a[key]) page.refs.push([t,a[key]])
+    }
+    if (inMain && node.nodeName === '#text') page.words += node.value.trim().length
+    for (const child of node.childNodes || []) collect(child, inMain || t === 'main' || a.id === 'VPContent')
+  }
+  const html = read(join(dist, file))
+  collect(parse(html))
+  pages.set(file,page)
+  if (file !== '404.html') {
+    if (page.lang !== (file.startsWith('en/') ? 'en' : 'nb-NO')) error(file + ' wrong language')
+    if (page.headings !== 1 || page.words < 160) error(file + ' missing heading or content')
+    if (!html.includes(version)) error(file + ' missing version')
+  }
+}
+for (const [file, en] of [['index.html',false],['en/index.html',true]]) {
+  if (!pages.has(file)) error('Missing home page: ' + file)
+  else if (!pages.get(file).refs.some(([tag,url]) => tag==='a' && url===appLink(en))) error(file + ' wrong store link')
+}
+let tested = 0
+function check(file,tag,value) {
+  if (value.startsWith('data:') && (tag === 'img' || tag === 'css')) return
+  const url = new URL(value, host + base + file)
+  if (url.origin !== host) {
+    if (tag !== 'a' || url.protocol !== 'https:') error(file + ' unexpected external resource: ' + value)
+    return
+  }
+  tested++
+  const path = decodeURIComponent(url.pathname)
+  if (!path.startsWith(base) || path.startsWith(base + base.slice(1))) return error(file + ' wrong prefix: ' + value)
+  const target = path.slice(base.length) + (path.endsWith('/') ? 'index.html' : '')
+  // VitePress emits a zero-byte vp-icons.css when the theme already supplies the icons.
+  if (!files.has(target) || (target !== 'vp-icons.css' && !statSync(join(dist,target)).size)) error(file + ' missing file: ' + value)
+  if (url.hash && !pages.get(target)?.ids.has(decodeURIComponent(url.hash.slice(1)))) error(file + ' missing anchor: ' + value)
+}
+for (const [file, page] of pages) for (const [tag,ref] of page.refs) check(file,tag,ref)
+for (const file of files) {
+  if (file.endsWith('.css')) {
+    for (const [,ref] of read(join(dist,file)).matchAll(/url\(\s*['"]?([^)'"]+)['"]?\s*\)/g)) check(file,'css',ref)
+  }
+}
+if (problems.size) {
+  for (const error of problems) console.error(error)
+  process.exitCode = 1
+} else console.log(required.length + ' article pairs, both home pages and ' + tested + ' references checked.')

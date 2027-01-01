@@ -1,0 +1,14 @@
+<script setup>
+defineProps({name:String})
+const paths={
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  out:'M6 18 18 6M6 6h12v12',
+  charge:'M3 21h13M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M10 7l-2 4h3l-2 4m5-6h1a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V7m-2-3v3h3V4',
+  power:'M3.7 18a10 10 0 1 1 16.6 0ZM12 6v2M6 9l1.5 1.5M18 9l-5 5m.5 1a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',
+  heat:'M9 13V5a3 3 0 1 1 6 0v8a5 5 0 1 1-6 0Zm3-5v9m1 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0m5-12h2m-2 4h2',
+  water:'M12 2c-2 3-7 9-7 13a7 7 0 1 0 14 0c0-4-5-10-7-13ZM9 15a3 3 0 0 0 3 3',
+  wait:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+  cup:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 5 6m9-6h4a6 6 0 0 1-5 6m-4 3v6m-5 1h10'
+}
+</script>
+<template><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path :d="paths[name]"/></svg></template>

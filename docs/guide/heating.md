@@ -1,0 +1,44 @@
+# Lag og kopier en varmeplan
+
+Vil du ha det varmere om morgenen og kjøligere om natten? En profil angir temperaturen for hver termostat. Ukeplanen bestemmer når huset bytter profil. [Legg til termostatene](./devices.md) først.
+
+## Still inn temperaturprofilene
+
+1. Åpne **Varme → Temperaturer**. Velg profilen **Hjem**.
+2. Bruk **−** og **+** ved hver termostat for å stille inn **Profiltemperatur**. Velg deretter **Natt** og still inn nattemperaturene.
+3. Sjekk **Hjem → Aktiv modus** for å se hvilken profil som gjelder nå. Du kan redigere **Hjem**, **Natt**, **Borte** og **Ferie** uten å aktivere dem.
+
+Under **Administrer profiler** kan du opprette opptil seks egne profiler. Velg navn, ikon, hvilke temperaturer du vil kopiere og hvordan profilen skal reagere på strømprisen.
+
+Vil du kopiere temperaturer til en eksisterende profil? Velg **målprofilen først**. Åpne **Administrer profiler**, velg kilden under **Kopier temperaturer fra** og trykk **Kopier temperaturer → Ja, kopier**. Dette erstatter temperaturene i målprofilen. Ukeplanen og prisvalgene beholdes.
+
+## Lag en felles ukeplan
+
+1. Åpne **Varme → Varmeplan**. Velg **Felles ukeplan** under **Planmetode**. Trykk **Bruk denne metoden** hvis du bytter metode.
+2. Finn mandag og trykk **Legg til tidspunkt**. Velg for eksempel **06:00** og **Hjem**. Legg til **22:30** og **Natt** på samme måte. Du kan også endre tider som allerede ligger der.
+3. Vent til du ser **Lagret automatisk**. Trykk **Kopier til …** på mandag, merk tirsdag til fredag og bekreft med **Kopier**.
+4. Kontroller at dagene har de riktige tidene og at bryteren ved **Varmeplan** er på.
+
+::: warning Kopiering erstatter hele dagen
+En tom mandag vil tømme alle dagene du merker. En dag uten tidspunkter gir ingen nye profilbytter.
+:::
+
+I eksemplet bytter profilen til **Hjem** kl. 06:00 i Homeys tidssone. Skal rommet være varmt allerede da, kan du velge [forvarming før profilbytte](./holiday.md).
+
+Vil du bytte profil frem til neste tidspunkt i fellesplanen? Med tilstedeværelse av kan du åpne Power Guard-enheten i Homey og velge **Temperaturprofil**.
+
+## Gi ett rom andre tider
+
+1. Velg **Romplaner** under **Planmetode** og trykk **Legg til rom**.
+2. Skriv inn romnavnet, velg termostatene og merk **Bruk denne romplanen**.
+3. Velg ukedag og **Legg til tidspunkt**. Angi klokkeslett og temperatur i grader. Gjenta for andre tider og velg **Lagre rom**.
+4. Trykk **Bruk denne metoden** hvis du bytter metode. Sjekk at **Varmeplan** er på.
+
+Bare én planmetode er aktiv om gangen. Fellesplanen er fortsatt lagret. Termostater uten romplan følger aktiv profil. **Borte** og **Ferie** har forrang over romplaner.
+
+## Hvorfor viser termostaten en annen temperatur?
+
+- Sammenlign **Profiltemperatur** med **PG-styrt temperatur** under **Varme → Temperaturer**. Det siste er settpunktet termostaten rapporterer. **Målt temperatur** er sensorens avlesning.
+- **Prisstyring** gjelder én termostat på tvers av profilene. **Hjem** og **Natt** kan øke temperaturen ved billig strøm og senke den ved dyr strøm, hver fra sin grunnverdi. **Borte** kan senke temperaturen ved dyr strøm. **Ferie** beholder grunnverdien.
+- Trykk **Prisregler** på termostatkortet for å [sjekke prisvalgene](./prices.md). Med pålitelige målinger kan Power Guard også lære hvor fort rommet varmes opp og flytte oppvarmingen til rimeligere timer.
+- Sjekk [tilstedeværelse og Ferie](./holiday.md), temperaturhold eller rompause fra en [Flow](./flows.md) og eventuelle begrensninger i **Mer → Styringsoversikt**.

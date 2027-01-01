@@ -1,0 +1,20 @@
+{
+  "name": "powerguard-docs",
+  "version": "1.0.0",
+  "description": "Power Guard for Homey · Brukermanual / User guide",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:check": "node scripts/check-docs.mjs"
+  },
+  "devDependencies": {
+    "parse5": "7.3.0",
+    "vitepress": "1.6.4"
+  }
+}

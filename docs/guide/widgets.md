@@ -1,0 +1,40 @@
+# Legg til widgeter og se forbrukshistorikk
+
+Vil du se husets effekt nå, velger du **Power Guard**. Vil du følge forbruket i kWh over tid, velger du **Energioversikt**. Du trenger et dashbord i Homey for å bruke widgeter. Du kan også [lese historikken direkte i appen](#history).
+
+## Legg til en widget i Homey
+
+1. Åpne dashbordet du vil bruke i Homey, og start redigering.
+2. Velg å legge til en widget og finn **Power Guard** blant appene.
+3. Velg en av de seks widgetene nedenfor. Velg visning hvis du får valget, og lagre dashbordet.
+
+| Widget | Dette ser du |
+| --- | --- |
+| **Power Guard** | Husets effekt, tillatt effekt nå og ladestatus. |
+| **Husoversikt** | Forbruk fordelt på grupper. Trykk på en bil for å se og endre ladevalg. |
+| **Styrte enheter** | Enhetene som styres og hva Power Guard gjør med dem. |
+| **Strømpris** | Prisen nå og valgfri graf for de neste 12 timene eller hele dagen. |
+| **Energioversikt** | Forbruk over tid og valgfri visning av watt per kategori. |
+| **Effekttariff** | Gjenstående budsjett, døgnmaks og månedens TOP3. |
+
+## Vis en egen gruppe i Husoversikt
+
+1. Gå til **Mer → Husoversikt → Opprett ny gruppe** i Power Guard. Skriv for eksempel **Lys**.
+2. Velg plassering, ikon og enheter. Trykk **Opprett gruppe**. Du kan ha tre egne grupper. En enhet flyttes fra forrige gruppe når du lagrer.
+3. Trykk på **Lys** i widgeten for å se effekten nå og anslått forbruk siden midnatt. Grupperingen påvirker bare visningen.
+
+Vil du vise temperaturen over huset? Velg følere for **Inne** og **Ute** under **Temperatur i widgeten** og trykk **Lagre endringer**.
+
+## Sammenlign dager og måneder {#history}
+
+1. Åpne **Mer → Forbruk og historikk → Historikk**. Velg for eksempel **7 dager** eller **Denne måneden**.
+2. Vil du at **Energioversikt** skal starte med en bestemt periode, velger du den under **Dashbord**. Under **Kategorier** kan du samle enheter og deretter velge **Vis kategorier live i widget** under **Dashbord**.
+3. Åpne **Hjem → Effekttariff → Se måneder** for å sammenligne måneder. Bruk pilene for å bytte år.
+
+**Forbruk denne måneden** er registrerte kWh hittil, inkludert dagens forbruk. **Anslått månedstotal** bygger på avsluttede døgn med nok data. Avlesninger fra Homey Insights kan supplere anslaget ved hull. De endrer ikke det registrerte forbruket.
+
+## Hvis tallene mangler eller avviker
+
+**Delvis** betyr at målinger mangler. **Ingen data** betyr at forbruket er ukjent. En tom måned kan derfor ikke tolkes som 0 kWh. [Sjekk husmåleren](./meter.md) hvis tallene er gamle.
+
+Husmåleren fanger også opp utstyr uten egne målinger. Derfor kan totalen avvike fra summen av enhetene. [Les om effekt og nettleie](./power.md).
