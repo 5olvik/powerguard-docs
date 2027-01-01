@@ -25,6 +25,10 @@ Both plans stop at the target or deadline, whichever comes first.
 
 On **Home**, **Battery now** shows the last known percentage. Check the age of the reading under **Charging data**. Without recent battery data, Power Guard may use saved fallback hours.
 
+**Why does the estimate change?** Two cars using the same charger may draw power on different numbers of phases. In automatic mode, Power Guard starts with one phase until it has evidence for three. After five minutes of stable charging, measured power can refine the estimate.
+
+Taking a 60 kWh battery from 50% to 80% adds 18 kWh to the battery. At 16 A with an estimated 10% charging loss, Power Guard allows about **5 h 27 min on one phase**, **3 h 9 min on three phases at 230 V** or **1 h 49 min on three phases at 400 V**. Lower current limits, shared capacity and pauses can extend the time.
+
 <ExampleShot shot="charging" />
 
 ## When does charging start?
