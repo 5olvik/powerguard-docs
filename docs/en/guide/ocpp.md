@@ -23,3 +23,9 @@ The pencil on the charger card on **Home** changes only the car or charger pictu
 3. Look for measured power. If the card says the car draws 10 A of 12 A available, the car is using 10 A. **Last measured** shows the age of a previous current reading. **Charger offers** appears when the offer differs from the limit set by Power Guard.
 
 If the maximum current is missing, Power Guard waits before starting or increasing the current. Check the setting in Bridge. If the car stopped drawing power on its own, check the car’s battery limit and schedule before trying **Charge now** again. See also [Charging paused](./charging-paused.md).
+
+## What happens to heating when the car charges at its limit?
+
+When all priority cars are drawing their maximum current, space and water heating already in use can continue for up to **70 seconds** after the last confirmed reading. This lets OCPP Bridge miss an update without Power Guard turning down the heat just because of the delay.
+
+Power Guard reassesses immediately if it sends a new charging command, the car draws less current or the household reading becomes unreliable. Power and phase limits still apply. A heater or hot water tank can only start if there is enough spare capacity.

@@ -23,3 +23,9 @@ Blyanten på ladekortet på **Hjem** endrer bare bildet av bilen eller laderen. 
 3. Se etter målt effekt. Viser kortet at bilen trekker 10 A av 12 A tilgjengelig, er det 10 A bilen bruker. **Sist målt** viser alderen på en eldre strømmåling. **Lader tilbyr** vises når tilbudet avviker fra grensen Power Guard har satt.
 
 Hvis maksstrømmen mangler, venter Power Guard med start eller økning. Sjekk innstillingen i Bridge. Har bilen selv sluttet å trekke strøm, sjekk batterigrensen og tidsplanen i bilen før du prøver **Lad nå** på nytt. Se også [Hvorfor lader ikke bilen?](./charging-paused.md)
+
+## Hva skjer med varmen når bilen lader på maks?
+
+Når alle prioriterte biler trekker maks, kan varme og varmtvann som allerede er i gang, fortsette i opptil **70 sekunder** fra siste bekreftede måling. Da kan én oppdatering fra OCPP Bridge utebli uten at Power Guard senker temperaturen bare av den grunn.
+
+En ny ladeordre, lavere strømtrekk eller usikker husmåling gjør at Power Guard vurderer behovet på nytt med en gang. Effektvern og fasevern gjelder hele tiden. Skal en ny ovn eller bereder starte, må det fortsatt være ledig kapasitet.
