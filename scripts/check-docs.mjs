@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { parse } from 'parse5'
 import { release, appLink } from '../docs/.vitepress/release.mjs'
+import { contactForm, portal } from '../docs/.vitepress/support.mjs'
 import { chapters } from '../docs/.vitepress/chapters.mjs'
 
 import { questions, answers } from '../docs/.vitepress/theme/troubleshooting.js'
@@ -39,8 +40,8 @@ if (!/^\/[a-z0-9-]+\/$/.test(base)) error('Invalid project base')
 for (const file of files) {
   if (/(^|\/)(?:CNAME|\.env.*|env\.json|\.git|.*\.(?:log|pem|map|key|md))$/i.test(file)) error('Unexpected output: ' + file)
   if (!file.endsWith('.html')) continue
-  const page = { ids: new Set(), sections: [], refs: [], headings: 0, words: 0, lang: '' }
-  function collect(node, inMain = false) {
+  const page = { ids: new Set(), sections: [], refs: [], supportLinks: [], headings: 0, words: 0, lang: '' }
+  function collect(node, inMain = false, inSupport = false) {
     const t = node.tagName
     const a = Object.fromEntries((node.attrs || []).map(({name,value}) => [name,value]))
     if (t === 'html') page.lang = a.lang
@@ -52,11 +53,13 @@ for (const file of files) {
       for (const candidate of a.srcset.split(',')) page.refs.push([t,candidate.trim().split(/\s+/)[0]])
     }
     if (t === 'a' && !a.href) error(file + ' empty link')
+    if (t === 'nav' && a.class?.split(/\s+/).includes('support-actions')) inSupport = true
+    if (inSupport && t === 'a') page.supportLinks.push(a.href)
     for (const key of ['href','src','poster']) {
       if (a[key]) page.refs.push([t,a[key]])
     }
     if (inMain && node.nodeName === '#text') page.words += node.value.trim().length
-    for (const child of node.childNodes || []) collect(child, inMain || t === 'main' || a.id === 'VPContent')
+    for (const child of node.childNodes || []) collect(child, inMain || t === 'main' || a.id === 'VPContent', inSupport)
   }
   const html = read(join(dist, file))
   collect(parse(html))
@@ -70,6 +73,14 @@ for (const file of files) {
 for (const [file, en] of [['index.html',false],['en/index.html',true]]) {
   if (!pages.has(file)) error('Missing home page: ' + file)
   else if (!pages.get(file).refs.some(([tag,url]) => tag==='a' && url===appLink(en))) error(file + ' wrong store link')
+  const support = (en ? 'en/' : '') + 'guide/support.html'
+  const report = base + support + (en ? '#include-a-homey-report' : '#legg-ved-en-feilrapport-fra-homey')
+  for (const page of [file, support]) {
+    const links = pages.get(page)?.supportLinks || []
+    if (links.length !== 3 || links[0] !== contactForm || links[1] !== portal || links[2] !== report) {
+      error(page + ' must link to the contact form, case portal and local report instructions in that order')
+    }
+  }
 }
 let tested = 0
 function check(file,tag,value) {

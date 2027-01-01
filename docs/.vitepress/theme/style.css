@@ -74,8 +74,16 @@
 .pg-task h3{margin:18px 0 6px;font-size:18px;letter-spacing:-.035em;line-height:1.35;font-weight:680}
 .pg-task p{font-size:15px;color:var(--vp-c-text-2)}
 .pg-quick a{color:var(--vp-c-text-1)}
+.pg-support{margin-top:32px;padding-top:28px;border-top:1px solid var(--pg-line)}
 .pg-home footer{border-top:1px solid var(--pg-line);background:var(--pg-background);padding:25px 0}
 .pg-home footer a{font-size:14px;color:var(--vp-c-text-2)}
+/* Keep the full English menu and language switch within a portrait tablet. */
+@media(min-width:768px) and (max-width:879px){
+  html[lang="en"] .VPNavBar .wrapper{padding-inline:16px}
+  html[lang="en"] .VPNavBar .VPNavBarSearch{padding-left:12px}
+  html[lang="en"] .VPNavBarSearch .DocSearch-Button-Placeholder{padding-right:5px}
+  html[lang="en"] .VPNavBar .VPNavBarMenuLink{padding-inline:6px}
+}
 @media(max-width:1080px){
   .pg-wrap{padding-inline:32px}.pg-grid{grid-template-columns:repeat(2,1fr)}
   .pg-buttons a{font-size:14px;padding:0 14px;gap:6px}

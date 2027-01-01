@@ -3,6 +3,9 @@ defineProps({name:String})
 const paths={
   arrow:'M4 12h16m-6-6 6 6-6 6',
   out:'M6 18 18 6M6 6h12v12',
+  chat:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6',
+  folder:'M3 8V5h6l3 3h7a2 2 0 0 1 2 2v1M3 8v11h16l3-8H6l-3 8',
+  report:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5',
   charge:'M3 21h13M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M10 7l-2 4h3l-2 4m5-6h1a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V7m-2-3v3h3V4',
   power:'M3.7 18a10 10 0 1 1 16.6 0ZM12 6v2M6 9l1.5 1.5M18 9l-5 5m.5 1a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',
   heat:'M9 13V5a3 3 0 1 1 6 0v8a5 5 0 1 1-6 0Zm3-5v9m1 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0m5-12h2m-2 4h2',

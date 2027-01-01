@@ -1,9 +1,11 @@
 <script setup>
 import { useData, withBase } from 'vitepress'
 import { release, appLink } from '../release.mjs'
+import { contactForm } from '../support.mjs'
 import SymbolIcon from './Symbol.vue'
 import DayTour from './DayTour.vue'
 import LeagueFeature from './LeagueFeature.vue'
+import SupportActions from './SupportActions.vue'
 const {lang} = useData()
 const t=(no,en)=>lang.value==='en'?en:no
 const guide=slug=>withBase(t('/guide/','/en/guide/')+slug+'.html')
@@ -57,9 +59,12 @@ const tasks=[
       <div class="pg-quick">
         <a :href="guide('charging-paused')">{{t('Hvorfor lader ikke bilen?','Why isn’t my car charging?')}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('decisions')">{{t('Slik tenker Power Guard','How Power Guard decides')}} <SymbolIcon name="arrow"/></a>
-        <a :href="guide('support')">{{t('Få hjelp av support','Contact support')}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('smart-score')"><SymbolIcon name="cup"/> PG Smart League <SymbolIcon name="arrow"/></a>
       </div>
+      <section class="pg-support" aria-labelledby="support-title">
+        <div class="pg-row"><h2 id="support-title">{{t('Trenger du hjelp?', 'Need help?')}}</h2></div>
+        <SupportActions />
+      </section>
     </section>
     <DayTour />
     <LeagueFeature />
@@ -67,7 +72,7 @@ const tasks=[
       <a :href="guide('news')">Power Guard {{release.version}} · {{t('Nyheter','What’s new')}}</a>
       <a v-if="release.preview" :href="appLink(lang==='en',true)">{{t('Se testversjonen','View test version')}} <SymbolIcon name="out"/></a>
       <a :href="guide('troubleshooting')">{{t('Feilsøking','Troubleshooting')}}</a>
-      <a :href="guide('support')">{{t('Kontakt support privat','Get private support')}} <SymbolIcon name="arrow"/></a>
+      <a :href="contactForm" target="_blank" rel="noopener noreferrer">{{t('Kontakt support privat','Get private support')}} <SymbolIcon name="out"/></a>
     </div></footer>
   </main>
 </template>

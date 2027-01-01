@@ -1,8 +1,16 @@
+<script setup>
+import SupportActions from '../../.vitepress/theme/SupportActions.vue'
+</script>
+
 # Report a problem and follow up privately
 
-Open **More → Troubleshooting and support** in Power Guard. Choose **Report a problem** to open a case. For a question that needs no logs, choose **I have a question**.
+<SupportActions />
+
+**Contact support** opens the Power Guard form in NorthGuard Support. You'll get a reply by email. If you already have a case, you can also reply to the email with your case number.
 
 ## Submit a support case
+
+Open **More → Troubleshooting and support** in Power Guard. Choose **Report a problem** to open a case. For a question that needs no logs, choose **I have a question**.
 
 1. Check **More → Event log** for the time of the incident. Under **What happened?**, identify the device and describe what you saw. For example, “Charging stopped at 05:10 with the battery at 62%. My target was 80% by 07:00.”
 2. Under **When did it happen?**, select **Now** or **Choose time**. Open **More details (optional)** to explain what you expected.
@@ -10,6 +18,8 @@ Open **More → Troubleshooting and support** in Power Guard. Choose **Report a 
 4. Choose **Send to support** to submit the case without logs. To include a report, follow the steps below before sending.
 
 ### Include a Homey report
+
+Open **More → Troubleshooting and support → Report a problem** in Power Guard and fill in the form. If you already have a case, [add the report to it](#find-a-reply-or-add-information).
 
 1. Select **Include a Homey report** if available. This requires a Homey App Store installation of Power Guard.
 2. Decide whether to leave **Include settings and status** checked. It can include device names and readings.
