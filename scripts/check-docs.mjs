@@ -45,6 +45,9 @@ for (const file of files) {
     if (a.id) page.ids.add(a.id)
     if (t === 'h1') page.headings++
     if (t === 'img' && (a.alt === undefined || !a.src)) error(file + ' image missing src or alt')
+    if (a.srcset) {
+      for (const candidate of a.srcset.split(',')) page.refs.push([t,candidate.trim().split(/\s+/)[0]])
+    }
     if (t === 'a' && !a.href) error(file + ' empty link')
     for (const key of ['href','src','poster']) {
       if (a[key]) page.refs.push([t,a[key]])

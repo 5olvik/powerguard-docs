@@ -1,6 +1,9 @@
 export const chapters = [
   ['Grunnoppsett','The basics', [
     ['getting-started','Kom i gang','Get started'],
+    ['equipment','Støttet utstyr','Supported equipment'],
+    ['a-day','En dag med Power Guard','A day with Power Guard'],
+    ['decisions','Slik tenker Power Guard','How Power Guard decides'],
     ['overview','Hjem og styringsoversikten','Home and the control overview'],
     ['devices','Legg til enheter','Add devices'],
     ['meter','Hovedmåler og reservemåler','Main and backup meters'],

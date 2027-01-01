@@ -38,6 +38,8 @@ Trykk på en søyle under **Hjem → Strømpris** for å se pris og tidspunkt. *
 
 Alle prisstyrte ladere deler prisprofil, men du slår på prisstyring per enhet. **Maksimal sparing** velger de billigste tilgjengelige timene. **Balansert** kan velge å lade nå til 83 øre/kWh hvis det bare er 3 øre/kWh å spare på å vente.
 
+<ExampleShot shot="prices" />
+
 ## Hvis prisdata mangler
 
 Trykk **Oppdater** under **Hjem → Strømpris**. Sjekk priskilden hvis varselet blir stående. Power Guard kan fortsatt bruke lagrede priser som er gyldige. **Ukjent** prisnivå kan bety at deler av døgnet mangler. [Lading](./charging-paused.md) kan planlegges fra kjente perioder, men kan måtte vente. [Varme](./heating.md) bruker grunnsettpunktet når prisjusteringen mangler.

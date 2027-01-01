@@ -27,6 +27,8 @@ I eksemplet bytter profilen til **Hjem** kl. 06:00 i Homeys tidssone. Skal romme
 
 Vil du bytte profil frem til neste tidspunkt i fellesplanen? Med tilstedeværelse av kan du åpne Power Guard-enheten i Homey og velge **Temperaturprofil**.
 
+<ExampleShot shot="heating" />
+
 ## Gi ett rom andre tider
 
 1. Velg **Romplaner** under **Planmetode** og trykk **Legg til rom**.

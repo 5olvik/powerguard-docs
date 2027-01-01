@@ -25,6 +25,8 @@ Begge planene stopper ved målet eller fristen, avhengig av hva som kommer førs
 
 På **Hjem** viser **Batteri nå** siste kjente prosent. Sjekk alderen under **Ladedata**. Uten oppdaterte batteridata kan Power Guard bruke lagrede reservetimer.
 
+<ExampleShot shot="charging" />
+
 ## Når starter ladingen?
 
 Uten batterikilde, lagrede valg eller fellesverdier fra Flow er utgangspunktet åtte timer innen kl. 07.30. **Prisstyring** er på som standard.

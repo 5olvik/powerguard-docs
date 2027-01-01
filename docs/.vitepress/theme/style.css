@@ -27,8 +27,14 @@
 .example>button img {width:min(100%,414px);border-radius:12px;margin-bottom:6px}
 .example dialog{border:0;padding:12px;border-radius:14px;background:var(--vp-c-bg);color:var(--vp-c-text-1);width:min(860px,96vw);margin:auto;max-height:92dvh}
 .example dialog::backdrop{background:#111722b8}
-.example dialog button{position:sticky;top:0;background:var(--vp-c-bg);padding:5px 12px;margin:0 0 8px auto;box-shadow:0 0 0 1px var(--pg-line)}
-.example dialog img{width:100%;border-radius:8px}
+.example dialog .tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:2px 1px 12px}
+.example dialog button{background:var(--vp-c-bg);padding:7px 12px;box-shadow:0 0 0 1px var(--pg-line)}
+.example dialog .image-scroll{overflow:auto;max-height:calc(92dvh - 90px);overscroll-behavior:contain}
+.example dialog img{width:auto;margin:auto;max-height:calc(92dvh - 90px);border-radius:8px}
+.example dialog img{max-width:100%}
+.example dialog .zoom img{max-width:none;max-height:none}
+.example>button:hover span{text-decoration:underline;text-underline-offset:4px}
+.example :focus-visible,.power-example :focus-visible,.pg-home :focus-visible{outline:3px solid var(--vp-c-brand-1);outline-offset:3px}
 .pg-home {line-height:1.55}
 .pg-wrap {max-width:1256px;padding:0 48px;margin:auto}
 .pg-hero {background:radial-gradient(ellipse 36% 70% at 73% 60%,var(--pg-glow),transparent),linear-gradient(to bottom,var(--pg-background),var(--vp-c-bg));overflow:hidden}
@@ -45,6 +51,9 @@
 .pg-buttons a.pg-start{color:#241504;background:#ff8a3c;border-color:#ff8a3c}
 .pg-buttons a:hover{border-color:var(--pg-accent)}
 .pg-buttons .pg-start:hover{background:#ff9a56}
+.pg-equipment {display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:32px;color:var(--vp-c-brand-1);font-size:14px;font-weight:600}
+.pg-equipment svg{width:17px}
+.pg-equipment:hover{text-decoration:underline;text-underline-offset:4px}
 .pg-house{position:relative;isolation:isolate}
 .house-img {width:100%;height:auto;position:relative;filter:drop-shadow(0 16px 14px #4d331624)}
 .house-car {position:absolute;bottom:4%;width:30%;height:auto;left:15%;filter:drop-shadow(0 8px 6px #2c1e1844)}
@@ -79,7 +88,7 @@
   .pg-intro{padding:0;text-align:center}
   .pg-intro p{margin:auto;max-width:500px}
   .pg-buttons{justify-content:center;margin-top:22px}
-  .pg-house{width:min(92%,480px);margin:18px auto 0}
+  .pg-house{width:min(92%,480px);margin:3px auto 0}
   .pg-intro h1{font-size:clamp(37px,10vw,55px);margin:14px 0}
   .hotspot{font-size:12px;padding:8px 11px;gap:4px}
   .spot-heat{left:-3%}.spot-water{right:-4%}
@@ -95,7 +104,8 @@
   .pg-task h3{font-size:17px;margin:0 0 4px}.pg-task p{font-size:14px}
   .pg-row{gap:8px}.pg-row h2{font-size:20px}.pg-row a{font-size:13px;gap:4px}
   .pg-quick a{font-size:14px}
-  .pg-house{width:97%;margin-top:16px}.hotspot svg{width:16px;height:16px}
+  .pg-house{width:97%;margin-top:3px}.hotspot svg{width:16px;height:16px}
+  .pg-equipment{margin-top:6px;font-size:13px}
   .pg-tasks{padding-top:24px}
 }
 @media(max-width:365px){

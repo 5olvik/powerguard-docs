@@ -4,6 +4,8 @@ With a whole-home meter and one controllable device you can see how Power Guard 
 
 <ReleaseNote install />
 
+Wondering if it will work in your home? Check [supported equipment](./equipment.md) and explore [a day with Power Guard](./a-day.md).
+
 ## Install and open the wizard
 
 1. Follow the Homey App Store link above, select your Homey and install **Power Guard**.

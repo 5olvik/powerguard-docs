@@ -27,6 +27,8 @@ In this example the profile switches to **Home** at 06:00 in Homey’s time zone
 
 Want to switch profiles until the next entry in the shared plan? With presence off, open the Power Guard device in Homey and choose **Temperature profile**.
 
+<ExampleShot shot="heating" />
+
 ## Give one room its own schedule
 
 1. Under **Plan method**, choose **Room schedules** and select **Add room**.

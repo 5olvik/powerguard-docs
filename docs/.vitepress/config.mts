@@ -34,6 +34,19 @@ function menu(en = false) {
 }
 export default defineConfig({
   title: 'Power Guard', base: release.base, cleanUrls: false, ignoreDeadLinks: false,
+  vite: {
+    plugins: [{
+      // In VitePress 1.6.4 a trailing scroll callback can outlive the article
+      // when the reader goes back to the home page. Recheck on upgrade.
+      name: 'power-guard-outline-lifecycle',
+      enforce: 'pre',
+      transform(code, id) {
+        if (!id.endsWith('/vitepress/dist/client/theme-default/composables/outline.js')) return
+        return code.replace('function activateLink(hash) {',
+          '$&\n        if (!container.value || !marker.value) return;')
+      }
+    }]
+  },
   head: [['link', { rel:'icon', type:'image/svg+xml', href:release.base + 'images/power.svg' }]],
   locales: {
     root: { label:'Norsk', lang:'nb-NO', description:'Brukermanual for Power Guard på Homey', themeConfig: menu() },

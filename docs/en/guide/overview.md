@@ -18,6 +18,8 @@ The charger **Needs 1,225 W more to start**. That is the extra power required. T
 
 <ExampleShot name="detail-en" alt="The charger has waited three minutes. Its limit and measured current are 0 A and it needs another 1,225 watts." />
 
+[Try changing the power demand and reservation](./decisions.md#example) to see how they affect charging.
+
 Open **Power demand and capacity** to see the calculation. PG reassesses when consumption or reservations change. Available power may need to stay stable for a while before charging resumes. Learn about [power limits](./power.md).
 
 ## Still paused?

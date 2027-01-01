@@ -17,6 +17,8 @@ Choose **Power Guard** to see current household power or **Energy Overview** to 
 | **Energy Overview** | Energy use over time, with optional live watts by category. |
 | **Capacity Tariff** | Remaining budget, daily peaks and the month’s TOP3. |
 
+<ExampleShot shot="house" />
+
 ## Show a custom group in House overview
 
 1. In Power Guard, open **More → House overview → Create new group**. Enter a name such as **Lights**.
@@ -32,6 +34,8 @@ To show temperatures above the house, choose sensors for **Indoors** and **Outdo
 3. Open **Home → Capacity tariff → View months** to compare months. Use the arrows to switch years.
 
 **Consumption this month** shows recorded kWh so far, including today. **Estimated month total** uses completed days with sufficient data. Homey Insights readings can fill gaps in the estimate without changing recorded consumption.
+
+<ExampleShot shot="energy" />
 
 ## If readings are missing or differ
 

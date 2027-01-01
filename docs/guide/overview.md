@@ -18,6 +18,8 @@ I detaljene står det **Mangler 1 225 W for å starte**. Det er hvor mye ekstra 
 
 <ExampleShot name="detail-no" alt="Laderen har ventet i tre minutter. Både strømgrense og måling er 0 A, og den trenger ytterligere 1 225 watt." />
 
+Vil du prøve med egne tall? [Se hvordan målt forbruk og reservasjoner påvirker ladestart](./decisions.md#example).
+
 Åpne **Effektbehov og kapasitet** for å se regnestykket. PG vurderer situasjonen på nytt når forbruket eller reservasjonen endrer seg. Ledig effekt kan måtte være stabil en stund før gjenstart. Les mer om [effektgrensen](./power.md).
 
 ## Fortsatt på pause?

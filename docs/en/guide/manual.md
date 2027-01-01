@@ -5,6 +5,9 @@ New to Power Guard? [Get started](./getting-started.md) or search for a message 
 ## The basics
 
 - [Get started](./getting-started.md)
+- [Supported equipment](./equipment.md)
+- [A day with Power Guard](./a-day.md)
+- [How Power Guard decides](./decisions.md)
 - [Home and the control overview](./overview.md)
 - [Add devices](./devices.md)
 - [Main and backup meters](./meter.md)

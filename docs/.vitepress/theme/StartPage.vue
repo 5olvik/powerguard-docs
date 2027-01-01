@@ -2,6 +2,8 @@
 import { useData, withBase } from 'vitepress'
 import { release, appLink } from '../release.mjs'
 import SymbolIcon from './Symbol.vue'
+import DayTour from './DayTour.vue'
+import LeagueFeature from './LeagueFeature.vue'
 const {lang} = useData()
 const t=(no,en)=>lang.value==='en'?en:no
 const guide=slug=>withBase(t('/guide/','/en/guide/')+slug+'.html')
@@ -29,10 +31,17 @@ const tasks=[
             <a :href="guide('getting-started')" class="pg-start">{{t('Kom i gang','Get started')}} <SymbolIcon name="arrow"/></a>
             <a :href="appLink(lang==='en')">{{t('Installer i Homey','Install on Homey')}} <SymbolIcon name="out"/></a>
           </div>
+          <a class="pg-equipment" :href="guide('equipment')">{{t('Se støttet utstyr','Check supported equipment')}} <SymbolIcon name="arrow"/></a>
         </div>
         <div class="pg-house">
-          <img class="house-img" :src="withBase('/images/house.webp')" alt="" fetchpriority="high" width="1451" height="1060">
-          <img class="house-car" :src="withBase('/images/car.webp')" alt="" width="480" height="288">
+          <picture>
+            <source media="(max-width: 600px)" :srcset="withBase('/images/house-small.webp')">
+            <img class="house-img" :src="withBase('/images/house.webp')" alt="" fetchpriority="high" width="1240" height="930">
+          </picture>
+          <picture>
+            <source media="(max-width: 600px)" :srcset="withBase('/images/car-small.webp')">
+            <img class="house-car" :src="withBase('/images/car.webp')" alt="" width="396" height="238">
+          </picture>
           <a v-for="[icon,slug,no,en] in rooms" :key="icon" class="hotspot" :class="'spot-'+icon" :href="guide(slug)"><SymbolIcon :name="icon"/>{{t(no,en)}}</a>
         </div>
       </div>
@@ -47,9 +56,13 @@ const tasks=[
       </div>
       <div class="pg-quick">
         <a :href="guide('charging-paused')">{{t('Hvorfor lader ikke bilen?','Why isn’t my car charging?')}} <SymbolIcon name="arrow"/></a>
-        <a :href="guide('smart-score')"><SymbolIcon name="cup"/> {{t('PG Smart Score og PG Smart League','PG Smart Score and PG Smart League')}} <SymbolIcon name="arrow"/></a>
+        <a :href="guide('decisions')">{{t('Slik tenker Power Guard','How Power Guard decides')}} <SymbolIcon name="arrow"/></a>
+        <a :href="guide('support')">{{t('Få hjelp av support','Contact support')}} <SymbolIcon name="arrow"/></a>
+        <a :href="guide('smart-score')"><SymbolIcon name="cup"/> PG Smart League <SymbolIcon name="arrow"/></a>
       </div>
     </section>
+    <DayTour />
+    <LeagueFeature />
     <footer><div class="pg-wrap pg-row">
       <a :href="guide('news')">Power Guard {{release.version}} · {{t('Nyheter','What’s new')}}</a>
       <a v-if="release.preview" :href="appLink(lang==='en',true)">{{t('Se testversjonen','View test version')}} <SymbolIcon name="out"/></a>

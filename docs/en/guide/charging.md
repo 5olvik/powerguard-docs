@@ -25,6 +25,8 @@ Both plans stop at the target or deadline, whichever comes first.
 
 On **Home**, **Battery now** shows the last known percentage. Check the age of the reading under **Charging data**. Without recent battery data, Power Guard may use saved fallback hours.
 
+<ExampleShot shot="charging" />
+
 ## When does charging start?
 
 A plan with no battery source, saved choices or shared Flow settings defaults to eight hours by 07:30. **Price control** is on by default.

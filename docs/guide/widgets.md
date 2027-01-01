@@ -17,6 +17,8 @@ Vil du se husets effekt nå, velger du **Power Guard**. Vil du følge forbruket 
 | **Energioversikt** | Forbruk over tid og valgfri visning av watt per kategori. |
 | **Effekttariff** | Gjenstående budsjett, døgnmaks og månedens TOP3. |
 
+<ExampleShot shot="house" />
+
 ## Vis en egen gruppe i Husoversikt
 
 1. Gå til **Mer → Husoversikt → Opprett ny gruppe** i Power Guard. Skriv for eksempel **Lys**.
@@ -32,6 +34,8 @@ Vil du vise temperaturen over huset? Velg følere for **Inne** og **Ute** under 
 3. Åpne **Hjem → Effekttariff → Se måneder** for å sammenligne måneder. Bruk pilene for å bytte år.
 
 **Forbruk denne måneden** er registrerte kWh hittil, inkludert dagens forbruk. **Anslått månedstotal** bygger på avsluttede døgn med nok data. Avlesninger fra Homey Insights kan supplere anslaget ved hull. De endrer ikke det registrerte forbruket.
+
+<ExampleShot shot="energy" />
 
 ## Hvis tallene mangler eller avviker
 

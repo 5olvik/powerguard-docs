@@ -38,6 +38,8 @@ Open **Advanced price rules** under **More → Prices and grid tariff**. Use **P
 
 All price-controlled chargers share a price profile. Enable price control separately for each device. **Maximum savings** selects the cheapest available hours. With prices in NOK, **Balanced** may choose to charge now at 83 øre/kWh if waiting would save only 3 øre/kWh.
 
+<ExampleShot shot="prices" />
+
 ## If price data is missing
 
 Select **Refresh** under **Home → Electricity price**. Check the price source if the warning persists. Power Guard can still use saved prices that remain valid. An **Unknown** price level can mean part of the day is missing. [Charging](./charging-paused.md) can use known intervals but may have to wait. [Heating](./heating.md) uses the base setpoint when a price adjustment is unavailable.

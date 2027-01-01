@@ -4,6 +4,8 @@ Med en husmåler og én styrbar enhet kan du se hvordan Power Guard (PG) fordele
 
 <ReleaseNote install />
 
+Usikker på om det passer hjemme hos deg? Sjekk [støttet utstyr](./equipment.md) og se [en dag med Power Guard](./a-day.md).
+
 ## Installer og åpne veiviseren
 
 1. Åpne Homey App Store fra lenken over. Velg riktig Homey og installer **Power Guard**.

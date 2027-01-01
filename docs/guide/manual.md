@@ -5,6 +5,9 @@ Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke ette
 ## Grunnoppsett
 
 - [Kom i gang](./getting-started.md)
+- [Støttet utstyr](./equipment.md)
+- [En dag med Power Guard](./a-day.md)
+- [Slik tenker Power Guard](./decisions.md)
 - [Hjem og styringsoversikten](./overview.md)
 - [Legg til enheter](./devices.md)
 - [Hovedmåler og reservemåler](./meter.md)
