@@ -1,5 +1,6 @@
 <script setup>
 import { useData, withBase } from 'vitepress'
+import { chapters } from '../chapters.mjs'
 import { release, appLink } from '../release.mjs'
 import { contactForm } from '../support.mjs'
 import SymbolIcon from './Symbol.vue'
@@ -9,6 +10,13 @@ import SupportActions from './SupportActions.vue'
 const {lang} = useData()
 const t=(no,en)=>lang.value==='en'?en:no
 const guide=slug=>withBase(t('/guide/','/en/guide/')+slug+'.html')
+const titles = new Map(chapters.flatMap(group => group[2]).map(([slug, ...labels]) => [slug, labels]))
+const topics = [
+  ['power', 'Strøm og vern', 'Electricity', ['prices', 'power', 'meter', 'protection']],
+  ['calendar', 'Oppsett', 'Setup', ['devices', 'holiday', 'charging-panel', 'solar']],
+  ['charge', 'Ladere', 'Chargers', ['easee', 'zaptec', 'futurehome', 'ocpp']],
+  ['grid', 'Tilpass Homey', 'Homey tools', ['flows', 'flow-cards', 'widgets', 'notifications']]
+]
 const rooms=[
   ['heat','heating','Varme','Heating'],
   ['water','hot-water','Varmtvann','Hot water'],
@@ -59,12 +67,26 @@ const tasks=[
       <div class="pg-quick">
         <a :href="guide('charging-paused')">{{t('Hvorfor lader ikke bilen?','Why isn’t my car charging?')}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('decisions')">{{t('Slik tenker Power Guard','How Power Guard decides')}} <SymbolIcon name="arrow"/></a>
+        <a :href="guide('glossary')">{{t(...titles.get('glossary'))}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('smart-score')"><SymbolIcon name="cup"/> PG Smart League <SymbolIcon name="arrow"/></a>
       </div>
       <section class="pg-support" aria-labelledby="support-title">
         <div class="pg-row"><h2 id="support-title">{{t('Trenger du hjelp?', 'Need help?')}}</h2></div>
         <SupportActions />
       </section>
+      <nav class="pg-topics" aria-labelledby="topics-title">
+        <div class="pg-row"><h2 id="topics-title">{{t('Flere temaer','More topics')}}</h2></div>
+        <div class="pg-topic-grid">
+          <div v-for="[icon, no, en, slugs] in topics" :key="icon">
+            <h3><SymbolIcon :name="icon"/>{{t(no,en)}}</h3>
+            <ul>
+              <li v-for="slug in slugs" :key="slug">
+                <a :href="guide(slug)">{{t(...titles.get(slug))}}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
     </section>
     <DayTour />
     <LeagueFeature />

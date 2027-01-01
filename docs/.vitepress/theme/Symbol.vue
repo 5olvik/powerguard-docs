@@ -3,6 +3,8 @@ defineProps({name:String})
 const paths={
   arrow:'M4 12h16m-6-6 6 6-6 6',
   out:'M6 18 18 6M6 6h12v12',
+  calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5',
+  grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   chat:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6',
   folder:'M3 8V5h6l3 3h7a2 2 0 0 1 2 2v1M3 8v11h16l3-8H6l-3 8',
   report:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5',
