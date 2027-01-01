@@ -68,6 +68,8 @@ Ved start og endring må du sjekke og videreføre **Ordre-ID** og **Ordre utløp
 
 Send ferske målinger med **Rapporter ladeeffekt i watt**, også 0 W ved stopp. For kWh-planer trenger Power Guard en ny måling omtrent hvert minutt, også når verdien er uendret.
 
+Med **Rapporter ladeeffekt med valgfri strømmåling** kan du levere ampere og watt fra samme avlesning. Bruk **Rapporter om bilen er tilkoblet** når kabelstatus endres. Send faktisk målt verdi, også null ved stopp. Ikke send strømgrensen eller gjenta en gammel avlesning som en ny måling.
+
 ### Kontroller eller test oppsettet
 
 **Lader → Administrerte ladere → Kontroller laderoppsett (kun lesing)** sender ingen ladekommandoer.
@@ -75,3 +77,7 @@ Send ferske målinger med **Rapporter ladeeffekt i watt**, også 0 W ved stopp. 
 På en dynamisk Flow-lader kan du også bruke **Innstillinger → Test ladeoppsett** med en tilkoblet bil som trenger lading. Etter bekreftelse kan testen starte, justere og pause lading i opptil 15 minutter. Den overstyrer pris, planlagt start og batterimål midlertidig. Velg **Avbryt test** for å stoppe testen. Den fortsetter om du bare lukker vinduet.
 
 Hvis bilen blir stående, se [Hvorfor lader ikke bilen?](./charging-paused.md)
+
+## Vil du ha en snarvei i Homey?
+
+[Legg til et Ladepanel](./charging-panel.md) for å endre ladevalg fra en flis. Der finner du også hjelp til startstrøm, ladeeffekt, bekreftelser og nye forsøk.

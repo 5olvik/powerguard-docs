@@ -22,3 +22,11 @@ Ved en 403-feil trenger Power Guard en Homey API-nøkkel med tilgang til Flows, 
 Velg **Futurehome Charge** under **Lader → Innstillinger → OCPP Bridge → Ladermodell**. I Bridge må **Pausing may end the session** være av. Da kan Power Guard holde økten åpen ved 0 A og gjenoppta den etter en bekreftet pause.
 
 Bruk bare én styring for samme fysiske lader. Se [Hvorfor lader ikke bilen?](./charging-paused.md) hvis bilen fortsatt venter.
+
+## Hvorfor går strømmen opp ett trinn og ned igjen? {#current}
+
+Med **Futurehome Charge via OCPP Bridge** kan PG prøve 1 A mer når bilen trekker opptil 3 A mindre enn tilbudt. På én fase kan fersk effekt og energimålinger som stemmer med en uendret strømmåling, være nok til forsøket. Før neste trinn må PG måle at bilen faktisk trekker mer.
+
+Trekker bilen fortsatt like mye etter minst ett minutt med bekreftende målinger, kan PG gå tilbake til forrige grense. PG husker grensen til bilen kobles fra eller laderen bekrefter en høyere maksgrense.
+
+For å gi plass til varme og varmtvann må laderen bekrefte både lavere grense og tilbud. PG holder av det høyeste uavklarte tilbudet til nye målinger fra laderen og huset bekrefter ledig kapasitet. [Les om fristene for ladeordrer](./charging-panel.md#orders).

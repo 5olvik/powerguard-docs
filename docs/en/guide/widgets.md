@@ -42,3 +42,19 @@ To show temperatures above the house, choose sensors for **Indoors** and **Outdo
 **Partial** means some readings are missing. **No data** means consumption is unknown. An empty month cannot be counted as 0 kWh. [Check the household meter](./meter.md) if readings are old.
 
 The meter also covers equipment without individual readings. This can make the total differ from the sum of the devices. [Read about power and grid tariffs](./power.md).
+
+## Readings and language in widgets
+
+**House overview** shows up to three cars per page. The group view returns after ten seconds without interaction, except while editing or saving. **Indoor** and **Outdoor** show the last temperature for up to 18 hours. Check timestamps and availability in Homey if a reading is stale or missing.
+
+If the title stays in an old language, reopen the view and check the Homey language. Some titles follow the language used when the widget was added. Keep a note of your settings if you decide to add the widget again.
+
+## Virtual devices in Homey
+
+- **Power Guard** shows app status and the main switch.
+- **[Charging panel](./charging-panel.md)** provides shortcuts for a single charger.
+- **EV Battery** lets you enter a percentage manually. It cannot read the car by itself.
+
+These devices use data in PG. They cannot serve as a second household meter.
+
+The **Reset statistics** Flow card clears the in-memory power buffer, counters and mitigation history. It preserves energy history.

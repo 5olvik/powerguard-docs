@@ -44,3 +44,15 @@ Bare én planmetode er aktiv om gangen. Fellesplanen er fortsatt lagret. Termost
 - **Prisstyring** gjelder én termostat på tvers av profilene. **Hjem** og **Natt** kan øke temperaturen ved billig strøm og senke den ved dyr strøm, hver fra sin grunnverdi. **Borte** kan senke temperaturen ved dyr strøm. **Ferie** beholder grunnverdien.
 - Trykk **Prisregler** på termostatkortet for å [sjekke prisvalgene](./prices.md). Med pålitelige målinger kan Power Guard også lære hvor fort rommet varmes opp og flytte oppvarmingen til rimeligere timer.
 - Sjekk [tilstedeværelse og Ferie](./holiday.md), temperaturhold eller rompause fra en [Flow](./flows.md) og eventuelle begrensninger i **Mer → Styringsoversikt**.
+
+## Ved omstart, rompause eller manuell endring {#resume}
+
+- **Etter omstart** bruker fellesplanen siste aktuelle oppføring hvis tilstedeværelse er av. Med tilstedeværelse spiller PG ikke av tapte bytter på nytt. Ferie overstyrer vanlige tidsbytter.
+- **Pause varme i rom** gjelder PG-termostatene i det valgte Homey-rommet. Underrom og varmtvann følger fortsatt sine egne valg. Har du flere vinduer, bør [Flowen](./flow-cards.md#then) vente med å gjenoppta til alle er lukket. PG vurderer da behovet på nytt og husker individuelle temperaturhold.
+- På **Namron Simplify** bruker PG Manuell modus for termostatstyring. Kontroller at enheten er satt opp som termostat. En prosentregulator tar ikke imot settpunkt i grader.
+
+**Administrer temperaturprofiler** lar deg endre navn og ikon uten å miste temperaturer eller koblinger til planer. Når du kopierer, velger du først profilen som skal motta temperaturene. Bare temperaturene kopieres. Bytt aktiv profil og fjern den gamle fra planene før du sletter den.
+
+## Varmepumpe med romsensor
+
+Velg temperatur i profilen. På støttede pumper kan du velge **Automatisk viftehastighet** under **Varme → Temperaturer** og angi romsensorer. Vifta følger avviket fra ønsket temperatur i valgt varme- eller kjølemodus. Pumpa styrer selv av/på og driftsmodus. Effekten teller i husforbruket, men PG bruker ikke pumpa til pris- eller effektregulering.

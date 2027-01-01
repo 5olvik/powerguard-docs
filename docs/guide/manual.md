@@ -2,6 +2,8 @@
 
 Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke etter en melding du ser i appen.
 
+[Finn årsaken steg for steg](./troubleshooting.md#guide) · [Flow-kort](./flow-cards.md) · [Ordforklaringer](./glossary.md)
+
 ## Grunnoppsett
 
 - [Kom i gang](./getting-started.md)
@@ -12,11 +14,13 @@ Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke ette
 - [Legg til enheter](./devices.md)
 - [Hovedmåler og reservemåler](./meter.md)
 - [Effekt og nettleie](./power.md)
+- [Vern og regulering](./protection.md)
 - [Strømpris og prisstyring](./prices.md)
 
 ## Elbillading
 
 - [Sett opp lading](./charging.md)
+- [Ladepanel og ladegrenser](./charging-panel.md)
 - [Hvorfor lader ikke bilen?](./charging-paused.md)
 - [Easee](./easee.md)
 - [Zaptec](./zaptec.md)
@@ -33,12 +37,14 @@ Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke ette
 
 ## Tilpass Homey
 
-- [Flow](./flows.md)
+- [Eksempler på Flow](./flows.md)
+- [Alle Flow-kort](./flow-cards.md)
 - [Widgeter](./widgets.md)
 - [Varsler](./notifications.md)
 
 ## Hjelp og nyheter
 
 - [Feilsøking](./troubleshooting.md)
+- [Ordforklaringer](./glossary.md)
 - [Privat support](./support.md)
 - [Nyheter](./news.md)

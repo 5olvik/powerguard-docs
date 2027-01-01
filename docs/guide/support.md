@@ -35,3 +35,11 @@ Ber support om en rapport i ettertid? Velg **Lag en feilrapport**, fyll ut beskr
 ## Hvis du mangler bekreftelse
 
 Trykk **Sjekk sending** hvis knappen vises. Se etter e-post og sjekk eksisterende saker før du sender på nytt. En **PG-referanse** viser til utkastet. **Homeys rapport-ID** bekrefter bare rapporten. Hvis årsaken fortsatt er uklar, kan du [feilsøke i appen](./troubleshooting.md).
+
+## Automatisk loggsending {#automatic}
+
+Sjekk valget under **Mer → Feilsøking og støtte**. Funksjonen krever App Store-installasjon og eget samtykke på Homeyen. Ved utvalgte alvorlige eller gjentatte feil kan PG sende en rapport til utvikleren via Homey. Homey legger ved applogger. Vanlig venting utløser ingen rapport.
+
+PG forsøker høyst tre ganger på 24 timer og høyst én gang per feil og enhet i samme tidsrom. Hvis levering er uavklart, holder PG igjen nye automatiske forsøk. Velg **Meld en feil** separat hvis du ønsker svar fra support.
+
+Ved oppdatering kan du kontrollere appversjonen i Homey. Unngå avinstallering som første feilsøkingstiltak fordi det kan slette appdata.

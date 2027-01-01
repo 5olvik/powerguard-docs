@@ -35,3 +35,11 @@ If support asks for a report later, choose **Create a report**, enter a descript
 ## If confirmation is missing
 
 Select **Check submission** if available. Check your email and existing cases before trying again. A **PG reference** identifies the draft. A **Homey report ID** confirms only the report. If the cause remains unclear, [troubleshoot in the app](./troubleshooting.md).
+
+## Automatic log reporting {#automatic}
+
+Check the saved choice under **More → Troubleshooting and support**. It requires an App Store installation and separate consent on that Homey. For selected serious or recurring faults, PG can send a report to the developer via Homey. Homey includes app logs. Ordinary waiting does not trigger a report.
+
+PG attempts at most three reports in 24 hours and only one per issue and device in that period. Uncertain delivery blocks new automatic attempts. Choose **Report a problem** separately if you want a support reply.
+
+After an update, check the app version in Homey. Avoid uninstalling as a first troubleshooting step because it can erase app data.

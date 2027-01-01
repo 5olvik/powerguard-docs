@@ -1,4 +1,16 @@
+<script setup>
+import FindCause from '../../.vitepress/theme/FindCause.vue'
+</script>
+
 # Troubleshooting
+
+## Find the cause step by step {#guide}
+
+Choose what you see in the app. This guide only uses your answers. It has no connection to your Homey.
+
+<FindCause />
+
+## Check the event log
 
 Open **More → Control overview**. Select the device and read what it is waiting for. Then match the time in **More → Event log** to a symptom below.
 
@@ -31,3 +43,7 @@ Check [price sources and grid fees](./prices.md) if the chart is empty. If charg
 ## Still need help?
 
 Note the time, device, expected behaviour and what you saw. [Contact support privately](./support.md) from the app. Keep keys and logs out of public posts.
+
+## Replaced or renamed a device?
+
+After Homey confirms deletion, PG can retire obsolete control tasks and their reservations while retaining history. A temporary outage or a new name does not count as deletion. Check any charger name filters in your own Flows.

@@ -22,3 +22,11 @@ A 403 error means Power Guard needs a Homey API key with Flows permission, inclu
 Select **Futurehome Charge** under **Charger → Settings → OCPP Bridge → Charger model**. Turn off **Pausing may end the session** in Bridge. Power Guard can then hold the session open at 0 A and resume after a confirmed pause.
 
 Use only one controller for the physical charger. See [Charging paused](./charging-paused.md) if the car keeps waiting.
+
+## Why does the current go up one step and then back down? {#current}
+
+With **Futurehome Charge via OCPP Bridge**, PG can try an extra 1 A when the car draws up to 3 A less than the offer. On a single phase, fresh power and energy readings consistent with unchanged current can support this attempt. PG must measure a higher draw before taking another step.
+
+If readings still confirm the same draw after at least one minute, PG can return to the previous limit. PG remembers it until the car is disconnected or the charger confirms a higher maximum.
+
+To make room for heating and hot water, the charger must confirm both a lower limit and a lower offer. PG reserves the highest outstanding offer until fresh charger and household readings confirm spare capacity. [Read about command deadlines](./charging-panel.md#orders).

@@ -44,3 +44,15 @@ Only one method runs at a time. Your shared plan stays saved. Thermostats withou
 - **Price control** applies to one thermostat across all profiles. **Home** and **Night** can raise the temperature when power is cheap and lower it when expensive, each from its own base temperature. **Away** can lower it at high prices. **Holiday** keeps its base temperature.
 - Select **Price rules** on the thermostat card to [check your settings](./prices.md). With reliable readings, Power Guard can also learn how quickly a room heats up and shift heating to cheaper hours.
 - Check [presence and Holiday](./holiday.md), thermostat holds or room pauses from a [Flow](./flows.md) and any limits under **More → Control overview**.
+
+## After a restart, room pause or manual change {#resume}
+
+- **After a restart**, the shared schedule uses the most recent applicable entry if presence is off. With presence on, PG skips missed transitions. Holiday takes precedence over regular changes.
+- **Pause room heating** applies to PG thermostats in the selected Homey room. Child rooms and hot water retain their own settings. With multiple windows, have your [Flow](./flow-cards.md#then) wait until all are closed before resuming. PG reassesses heat demand and remembers individual holds.
+- On **Namron Simplify**, PG uses Manual mode for thermostat control. Check that the device is configured as a thermostat. A percentage regulator cannot accept temperature setpoints in degrees.
+
+**Manage temperature profiles** lets you change the name and icon while retaining temperatures and schedule links. When copying, select the destination profile first. Only temperatures are copied. Switch away from an active profile and remove it from schedules before deleting it.
+
+## Heat pump with a room sensor
+
+Set the temperature in the profile. On supported pumps, choose **Automatic fan speed** under **Heat → Temperatures** and select room sensors. Fan speed follows the gap between the room and target temperatures in the selected heating or cooling mode. The pump controls its own power switch and mode. Its draw counts towards household consumption and is exempt from price and power control.

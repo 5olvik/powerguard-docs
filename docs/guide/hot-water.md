@@ -1,4 +1,4 @@
-# Sett opp varmtvann med Høiax eller relé
+# Varmtvannsbereder (VVB) med Høiax eller relé
 
 Legg først til berederen eller det tilhørende releet under [Enheter → Styrte enheter](./devices.md). Åpne **Varme → Varmtvann** og finn kortet for varmtvannsberederen (VVB).
 
@@ -36,3 +36,23 @@ Med tankføler er **Temperaturstyrt prioritering** på som standard. Under 40 °
 Åpne **Innstillinger → Beslutning og måledetaljer** på berederkortet. Sjekk ventetid og ledig effekt i **Mer → Styringsoversikt**. **På** bekrefter bryterstillingen. 0 W kan bety at termostaten har nådd målet, men sier ingenting sikkert om vanntemperaturen.
 
 Ved varselet **Varmtvannsberederen kan fortsatt være avslått** sjekker du tilgjengelighet og rapportert av/på i Homey. Power Guard følger opp gjeninnkoblingen og sperrer nye automatiske utkoblinger og prispauser mens den er uavklart. [Send en privat støtterapport](./support.md) hvis varselet vedvarer.
+
+## Hvor lang tid tar oppvarmingen? {#duration}
+
+Under **Innstillinger** på berederkortet angir du tankvolum og sjekker oppvarmingseffekten. Hvis PG mangler måltemperatur, kan du oppgi det termostaten er stilt på. Med fersk tanktemperatur kan PG anslå tiden som trengs og vurdere om oppvarmingen får plass i en billigere periode. En overflateføler gir bare visning.
+
+Har du en egen wattmåler for berederen, velg den som **Effektkilde**. Den skal bare måle berederen. PG teller effekten én gang og kan bruke berederens egen wattmåling når den eksterne mangler en ny verdi.
+
+## Slik velger Høiax effekttrinn {#steps}
+
+Ved Ekstern styring trenger læringen målinger av energi i tanken og strømforbruk som stemmer overens. Lave, ferske reserveverdier kan gi oppvarming prioritet. Når prisplanen tillater det, velger Power Guard trinn etter profil.
+
+- **Hjem** bruker høyeste trinn det er plass til.
+- **Natt** bruker laveste trinn som rekker å varme opp før forventet bruk.
+- **Borte** holder minste reserve og kan vente på lavere pris eller forvarme før planlagt Hjem.
+
+Trenger en prioritert bil mer strøm, kan berederen bruke laveste trinn. Når bilen har nådd ladegrensen, kan berederen bruke ledig effekt igjen.
+
+Et tomt **normalsettpunkt** bruker berederens innstilling. Ved en pristopp og nok varmtvann kan PG med prisstyring senke settpunktet midlertidig med opptil 5 °C, ned til 60 °C. Det normale målet kommer tilbake ved varmebehov eller når pristoppen er over.
+
+Med **ekstra varme ved billig strøm** kan du velge 1–3 °C ekstra. PG må ha nok data til å forutse at reserven blir for liten før neste like billige periode. Besparelsen må dekke anslått varmetap. Berederens egne sikkerhetsprogrammer har fortsatt forrang.

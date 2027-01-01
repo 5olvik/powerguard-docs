@@ -26,3 +26,5 @@ Alle laderne med samme installasjons-ID må være identifisert i Homey, lagt til
 Power Guard setter én felles strømgrense per fase. Zaptec fordeler strømmen og bestemmer hvilken bil som starter først. En begrensning for én bil kan holde igjen hele gruppen. Du kan ikke starte eller stoppe gruppemedlemmer uavhengig med denne styringen. Dette oppsettet omfatter ikke Zaptec Sense.
 
 Se [Hvorfor lader ikke bilen?](./charging-paused.md) for å tolke målt strøm og ventemeldinger.
+
+[Se Zaptec i Homey App Store](https://homey.app/en-gb/app/com.zaptec/Zaptec/).

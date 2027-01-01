@@ -68,6 +68,8 @@ For starts and current changes, check and pass on **Command ID** and **Command e
 
 Send fresh readings with **Report charging power in watts**, including 0 W when charging stops. For kWh plans, Power Guard needs a new reading about once a minute, even if the value stays the same.
 
+Use **Report charging power and optional current** if you have amps and watts from the same observation. Use **Report EV connection status** for cable changes. Report actual readings, including zero at a stop. Never send the current limit or repeat a stale observation as a new measurement.
+
 ### Inspect or test the setup
 
 **Charger → Managed Chargers → Inspect charger setup (read-only)** sends no charging commands.
@@ -75,3 +77,7 @@ Send fresh readings with **Report charging power in watts**, including 0 W when 
 For dynamic Flow charging, you can also use **Settings → Test charging setup** with a connected car that needs charging. Once confirmed, the test can start, adjust and pause charging for up to 15 minutes. It temporarily overrides prices, planned starts and battery targets. Select **Cancel test** to stop it. Closing the window leaves the test running.
 
 If the car keeps waiting, see [Charging paused](./charging-paused.md).
+
+## Want a Homey shortcut?
+
+[Add a Charging panel](./charging-panel.md) to change charging choices from a tile. The guide also covers starting current, power limits, confirmation and retries.

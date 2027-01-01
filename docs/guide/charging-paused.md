@@ -30,3 +30,9 @@ Med [OCPP Bridge](./ocpp.md) kan du også se **Lader tilbyr** og **Sist målt**.
 ## Hvis bilen fortsatt venter
 
 Åpne **Mer → Hendelseslogg** og noter tidspunkt og melding. Se guiden for [Zaptec](./zaptec.md), [Futurehome](./futurehome.md) eller [lading via Flow](./charging.md#lading-via-flow). Trenger du mer hjelp, [send en privat støtterapport](./support.md).
+
+## Hvor gammelt er anslaget? {#estimate}
+
+Åpne **Ladedata** på riktig lader. Batteriprosenten kan være uendret selv om bilen er tilkoblet. Se når PG sist observerte en endring. Å lese samme verdi på nytt bekrefter ikke at bilen nettopp sendte en måling.
+
+PG trenger fem minutter med stabile målinger før ladefarten fra laderen oppdaterer anslaget. Anslaget beholdes gjennom pauser under samme tilkobling. Når flere biler deler effekt, kan ladefarten variere gjennom planen. Sjekk [grensene og ventetidene](./charging-panel.md#orders) hvis bilen fortsatt står stille.

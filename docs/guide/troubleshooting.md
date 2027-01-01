@@ -1,4 +1,16 @@
+<script setup>
+import FindCause from '../.vitepress/theme/FindCause.vue'
+</script>
+
 # Feilsøking
+
+## Finn årsaken steg for steg {#guide}
+
+Velg det du ser i appen. Veiviseren bruker bare svarene dine og har ingen forbindelse til Homey.
+
+<FindCause />
+
+## Sjekk hendelsesloggen
 
 Start med **Mer → Styringsoversikt**. Trykk på enheten og les hva den venter på. Sjekk deretter tidspunktet i **Mer → Hendelseslogg**. Velg symptomet under.
 
@@ -31,3 +43,7 @@ Sjekk [priskilde og nettleie](./prices.md) hvis prisgrafen er tom. Hvis ladingen
 ## Trenger du hjelp?
 
 Noter tidspunkt, enhet, hva du ventet og hva du så. [Send en privat sak til support](./support.md) fra appen. Del aldri nøkler eller logger offentlig.
+
+## Har du byttet enhet eller endret navn?
+
+Når Homey bekrefter sletting, kan PG avslutte gamle styringsoppgaver og frigjøre reservasjonene deres. Historikken beholdes. Et navnebytte eller et kort avbrudd regnes ikke som sletting. Kontroller eventuelle filtre på ladernavn i egne Flows.

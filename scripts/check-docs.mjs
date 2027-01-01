@@ -4,6 +4,8 @@ import { parse } from 'parse5'
 import { release, appLink } from '../docs/.vitepress/release.mjs'
 import { chapters } from '../docs/.vitepress/chapters.mjs'
 
+import { questions, answers } from '../docs/.vitepress/theme/troubleshooting.js'
+
 const { base, version } = release
 const dist = 'docs/.vitepress/dist'
 const host = 'https://example.invalid'
@@ -37,12 +39,13 @@ if (!/^\/[a-z0-9-]+\/$/.test(base)) error('Invalid project base')
 for (const file of files) {
   if (/(^|\/)(?:CNAME|\.env.*|env\.json|\.git|.*\.(?:log|pem|map|key|md))$/i.test(file)) error('Unexpected output: ' + file)
   if (!file.endsWith('.html')) continue
-  const page = { ids: new Set(), refs: [], headings: 0, words: 0, lang: '' }
+  const page = { ids: new Set(), sections: [], refs: [], headings: 0, words: 0, lang: '' }
   function collect(node, inMain = false) {
     const t = node.tagName
     const a = Object.fromEntries((node.attrs || []).map(({name,value}) => [name,value]))
     if (t === 'html') page.lang = a.lang
     if (a.id) page.ids.add(a.id)
+    if (a.id && (t === 'h2' || t === 'h3')) page.sections.push(a.id)
     if (t === 'h1') page.headings++
     if (t === 'img' && (a.alt === undefined || !a.src)) error(file + ' image missing src or alt')
     if (a.srcset) {
@@ -88,6 +91,41 @@ for (const [file, page] of pages) for (const [tag,ref] of page.refs) check(file,
 for (const file of files) {
   if (file.endsWith('.css')) {
     for (const [,ref] of read(join(dist,file)).matchAll(/url\(\s*['"]?([^)'"]+)['"]?\s*\)/g)) check(file,'css',ref)
+  }
+}
+// Follow the interactive paths as well as links in the initial HTML.
+const visited = new Set()
+function visitGuide(key, trail = []) {
+  if (trail.includes(key)) return error('Loop in guide: ' + key)
+  const step = questions[key] || answers[key]
+  if (!step) return error('Unknown guide step: ' + key)
+  visited.add(key)
+  for (const language of ['no','en']) {
+    const copy = step[language]
+    if (!copy?.title) error('Missing guide translation: ' + key)
+    if (answers[key]) {
+      if (!copy?.route || !copy?.text) error('Incomplete answer: ' + key)
+      const slug = (language === 'en' && step.englishGuide) || step.guide
+      const page = (language === 'en' ? 'en/' : '') + 'guide/troubleshooting.html'
+      check(page, 'a', slug.replace(/^([^#]+)/, '$1.html'))
+      if (key === 'flowSetup') check(page, 'a', 'widgets.html')
+    }
+  }
+  if (questions[key]) {
+    const options = lang => step[lang].options.map(([label,next]) => label && next)
+    if (options('no').join() !== options('en').join()) error('Guide options differ: ' + key)
+    for (const next of options('no')) visitGuide(next, [...trail,key])
+  }
+}
+visitGuide('root')
+for (const key of [...Object.keys(questions), ...Object.keys(answers)]) {
+  if (!visited.has(key)) error('Unreachable step: ' + key)
+}
+for (const slug of ['flow-cards','glossary']) {
+  const sections = lang => pages.get(lang + 'guide/' + slug + '.html')?.sections || []
+  const no = sections(''), en = sections('en/')
+  if (!no.length || new Set(no).size !== no.length || no.slice().sort().join() !== en.slice().sort().join()) {
+    error('Inconsistent or duplicate reference IDs: ' + slug)
   }
 }
 if (problems.size) {

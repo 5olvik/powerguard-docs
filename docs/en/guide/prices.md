@@ -43,3 +43,14 @@ All price-controlled chargers share a price profile. Enable price control separa
 ## If price data is missing
 
 Select **Refresh** under **Home → Electricity price**. Check the price source if the warning persists. Power Guard can still use saved prices that remain valid. An **Unknown** price level can mean part of the day is missing. [Charging](./charging-paused.md) can use known intervals but may have to wait. [Heating](./heating.md) uses the base setpoint when a price adjustment is unavailable.
+
+## Fine-tune price rules {#details}
+
+Open **More → Prices and grid tariff → Advanced price rules**. Each row summarises the current settings. Open **Fine-tune** to change individual values. **Custom** means you have your own combination. Selecting a profile saves it immediately. Also check that price control is enabled on the device.
+
+- **Price levels and colours** use the median for the full local day, weighted by the duration of each price. In NOK, the default distance on either side is 5% of the absolute median, with a minimum of 1 øre/kWh. A median of 80 øre gives a distance of 4 øre. Uniform total prices are Normal. Unknown has a neutral colour. The current time marker only shows the time.
+- **Heating** follows deviations from the daily average with its own thresholds. Check **Thermostats and limits**. On a thermostat with half-degree steps, a 0.2°C increase from 21°C can give 21.5°C. PG assumes whole degrees if the step is unknown.
+- **Hot water** has a strategy and minimum estimated saving per tank. The default is NOK 0.20 per regular price pause. **Save more** considers smaller differences too. PG accounts for the reserve, heating time and maximum off-time. [See Høiax and relays](./hot-water.md).
+- **Charging** shares one price profile. In NOK, Balanced can favour charging earlier if waiting would save less than 5 øre/kWh. Comfort uses 10 øre/kWh. Maximum savings looks for the cheapest hours. After two of eight hours have been charged, PG schedules the remaining six before the deadline. With battery control, PG uses an updated battery reading.
+
+A switch between **15 and 60 minutes** follows the confirmed price interval at the next full hour. The [power budget](./power.md) includes a buffer. At 10 kW, a typical budget can be 9.8 kWh per hour or 2.45 kWh per quarter-hour.

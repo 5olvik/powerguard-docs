@@ -18,6 +18,8 @@ For example, a 10 kW target with the usual buffer gives a budget of **9.8 kWh pe
 - **60 minutes** – After low consumption early in the hour, Power Guard can temporarily allow more than the target. After high consumption, the allowance can fall below the target.
 - **15 minutes** – The budget covers one quarter-hour. Low consumption gives no extra power above the fixed limit.
 
+For example, a 10 kW target can allow up to 16 kW with sufficient unused capacity in an hourly budget and a confirmed meter and installation. Installation and phase limits still apply.
+
 The period follows the confirmed interval from your [price source](./prices.md). A pending change takes effect at the top of the next hour. Power Guard never counts gaps in meter readings as energy saved.
 
 ## See why a device is waiting
@@ -37,3 +39,7 @@ For a supported grid contract, open **More → Prices and grid tariff → Grid t
 ## If the figures differ
 
 The control budget and [recorded history](./widgets.md#history) may update at different times. Check for partial hours and old readings. If the house stays over the limit, check **More → Event log** and [power alarm notifications](./notifications.md).
+
+## Adjusting delays
+
+See [Protection and control](./protection.md) for the difference between an alert, load shedding and waiting for a restart. The [glossary](./glossary.md) explains watts, amps and kWh.

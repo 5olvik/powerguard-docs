@@ -26,3 +26,5 @@ Every charger with the same installation ID must be identified in Homey, added t
 Power Guard sets one shared current limit per phase. Zaptec distributes the current and decides which car starts first. One car’s restrictions may hold back the group. You can’t start or stop individual group members independently with this method. It doesn’t provide Zaptec Sense control.
 
 See [Charging paused](./charging-paused.md) for help reading current and waiting messages.
+
+[Open the Zaptec app in the Homey App Store](https://homey.app/en-gb/app/com.zaptec/Zaptec/).

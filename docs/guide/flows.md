@@ -1,5 +1,7 @@
 # Styr én termostat med to Flows
 
+Leter du etter en annen handling eller utløser? [Søk i alle Flow-kortene til Power Guard](./flow-cards.md).
+
 Sett termostaten på badet til 22 °C i én time når huset bytter til **Hjem**. Går du ut før timen er over, kan en ny Flow avslutte overstyringen når profilen blir **Borte**.
 
 Bruk en [termostat som Power Guard styrer](./devices.md), og sjekk at den kan ta imot en ny temperatur. Slå på varmestyringen. Du kan bruke eksemplene selv om prisstyring er av.
@@ -26,7 +28,7 @@ Hvis profilen blir Borte etter ti minutter, forsvinner det midlertidige settpunk
 
 ## Oppdater eldre Flow-kort
 
-Du finner kortlisten under **Mer → Hjelp → Flow og widgeter → Flow-kort**. Når du redigerer en eldre Flow, velger du kort etter hva den skal gjøre.
+Se [eldre kort i lagrede Flows](./flow-cards.md#legacy) når du oppdaterer en eksisterende Flow.
 
 - Bruk **Sett temperaturprofil** og **Aktiv temperaturprofil er** for standardprofiler og egne profiler. Velg en ny profil i Flowen hvis du har slettet den gamle.
 - Bruk **Sett Power Guard** eller **Sett Varmeplan** og velg av eller på i kortet.
@@ -36,3 +38,17 @@ Du finner kortlisten under **Mer → Hjelp → Flow og widgeter → Flow-kort**.
 ## Hvis ingenting skjer
 
 Sjekk **Hjem → Aktiv modus**. **Modus endret** krever et faktisk profilbytte. Å åpne en profil for redigering under **Varme** utløser ingen Flow. Kontroller [varmeplanen](./heating.md) og se i **Mer → Styringsoversikt** om ledig effekt begrenser oppvarmingen.
+
+## Hent nytt batterinivå {#battery}
+
+Bruk **Batterinivået i bilen mangler oppdatering** under Når. Velg lader og antall minutter. **Ved tilkobling** sjekker alderen med en gang. **Under lading** krever faktisk strømtrekk i valgt tid.
+
+Velg bilappens oppdateringskort under Så. Selve varselet fra PG leser ikke av bilen. Med **Batteri via Flow** leverer du den nye verdien med **Rapporter elbil-batterinivå** for riktig lader.
+
+## Sett av effekt til en ekstern last {#reserve}
+
+1. Bruk **Reserver effekt til ekstern last** med et navn, effekt i watt og varighet i minutter.
+2. Vent på **Kapasitet til ekstern last er klar** med samme navn. Start enheten i egen Flow. PG forsøker å sende klarsignalet én gang per reservasjon.
+3. Sørg for at Flowen også stanser enheten. Bruk **Frigi reservasjon til ekstern last** når du er ferdig.
+
+Samme navn erstatter en reservasjon. Ulike navn summeres. Hele marginen holdes av til reservasjonen frigjøres eller utløper, også når husmåleren ser forbruket.

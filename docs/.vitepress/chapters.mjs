@@ -8,10 +8,12 @@ export const chapters = [
     ['devices','Legg til enheter','Add devices'],
     ['meter','Hovedmåler og reservemåler','Main and backup meters'],
     ['power','Effekt og nettleie','Power and grid fees'],
+    ['protection','Vern og regulering','Protection and control'],
     ['prices','Strømpris og prisstyring','Electricity prices']
   ]],
   ['Elbillading','EV charging', [
     ['charging','Sett opp lading','Set up charging'],
+    ['charging-panel','Ladepanel og ladegrenser','Charging panel and limits'],
     ['charging-paused','Hvorfor lader ikke bilen?','Charging paused'],
     ['easee','Easee','Easee'],
     ['zaptec','Zaptec','Zaptec'],
@@ -26,10 +28,15 @@ export const chapters = [
     ['hot-water','Varmtvann og VVB','Hot water tanks']
   ]],
   ['Tilpass Homey','Customise Homey', [
-    ['flows','Flow','Flows'],['widgets','Widgeter','Widgets'],['notifications','Varsler','Notifications']
+    ['flows','Flow','Flows'],
+    ['flow-cards','Alle Flow-kort','All Flow cards'],
+    ['widgets','Widgeter','Widgets'],
+    ['notifications','Varsler','Notifications']
   ]],
   ['Hjelp og nyheter','Help and updates', [
-    ['troubleshooting','Feilsøking','Troubleshooting'],['support','Privat support','Private support'],
+    ['troubleshooting','Feilsøking','Troubleshooting'],
+    ['glossary','Ordforklaringer','Glossary'],
+    ['support','Privat support','Private support'],
     ['news','Nyheter','What’s new']
   ]]
 ]

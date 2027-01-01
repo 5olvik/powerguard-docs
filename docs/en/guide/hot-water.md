@@ -36,3 +36,23 @@ With a tank probe, **Temperature priority boost** is on by default. Below 40 °C
 Open **Settings → Decisions and measurement details** on the heater card. Check **More → Control overview** for delays and available power. **On** confirms the switch position. A reading of 0 W can mean the thermostat has reached its target, but it cannot confirm water temperature.
 
 If you see **The water heater may still be off**, check availability and reported on/off state in Homey. Power Guard follows up the restart and blocks further automatic switch-offs and price pauses until it confirms restoration. [Send a private support report](./support.md) if the warning persists.
+
+## How long will heating take? {#duration}
+
+In **Settings** on the heater card, enter tank volume and check heating power. If PG has no target reading, enter the value set on the thermostat. With a fresh tank temperature, PG can estimate heating time and check whether it fits in a cheaper period. A surface sensor is for display only.
+
+If you have a dedicated meter, select it as the power source. It must measure only this heater. PG counts that power once and can fall back to the heater’s own watts when the external reading is missing.
+
+## How Høiax power steps work {#steps}
+
+Learning in External control needs consistent tank energy and electricity readings. A fresh low reserve reading can prioritise heating. When the price plan allows, Power Guard selects a step by profile.
+
+- **Home** uses the highest step that fits.
+- **Night** uses the lowest step that can finish heating before expected demand.
+- **Away** maintains the minimum reserve and can wait for a lower price or preheat before a scheduled return Home.
+
+While a priority car needs more power, the heater can use its lowest step. Once the car reaches its limit, the heater can use spare capacity again.
+
+Leaving the **normal setpoint** empty uses the heater’s own setting. During a price peak with enough hot water, price control can temporarily lower the setpoint by up to 5°C, down to 60°C. PG restores the normal target when heating is needed or the peak ends.
+
+For **extra heating at low prices**, choose a 1–3°C increase. PG needs enough data to predict a low reserve before the next equally cheap period. Savings must cover estimated heat loss. The heater’s own safety programs still take precedence.

@@ -2,6 +2,8 @@
 
 New to Power Guard? [Get started](./getting-started.md) or search for a message you see in the app.
 
+[Find the cause step by step](./troubleshooting.md#guide) · [Flow cards](./flow-cards.md) · [Glossary](./glossary.md)
+
 ## The basics
 
 - [Get started](./getting-started.md)
@@ -12,11 +14,13 @@ New to Power Guard? [Get started](./getting-started.md) or search for a message 
 - [Add devices](./devices.md)
 - [Main and backup meters](./meter.md)
 - [Power and grid fees](./power.md)
+- [Protection and control](./protection.md)
 - [Electricity prices](./prices.md)
 
 ## EV charging
 
 - [Set up charging](./charging.md)
+- [Charging panel and limits](./charging-panel.md)
 - [Charging paused](./charging-paused.md)
 - [Easee](./easee.md)
 - [Zaptec](./zaptec.md)
@@ -33,12 +37,14 @@ New to Power Guard? [Get started](./getting-started.md) or search for a message 
 
 ## Customise Homey
 
-- [Flows](./flows.md)
+- [Flow examples](./flows.md)
+- [All Flow cards](./flow-cards.md)
 - [Widgets](./widgets.md)
 - [Notifications](./notifications.md)
 
 ## Help and updates
 
 - [Troubleshooting](./troubleshooting.md)
+- [Glossary](./glossary.md)
 - [Private support](./support.md)
 - [What’s new](./news.md)

@@ -42,3 +42,19 @@ Vil du vise temperaturen over huset? Velg følere for **Inne** og **Ute** under 
 **Delvis** betyr at målinger mangler. **Ingen data** betyr at forbruket er ukjent. En tom måned kan derfor ikke tolkes som 0 kWh. [Sjekk husmåleren](./meter.md) hvis tallene er gamle.
 
 Husmåleren fanger også opp utstyr uten egne målinger. Derfor kan totalen avvike fra summen av enhetene. [Les om effekt og nettleie](./power.md).
+
+## Målinger og språk i widgetene
+
+I **Husoversikt** kan du vise tre biler per side. Gruppevisningen går tilbake etter ti sekunder uten berøring. Det gjelder ikke mens du redigerer eller lagrer. For **Inne** og **Ute** vises siste temperatur i opptil 18 timer. **Gammel måling** og **Mangler måling** betyr at du bør sjekke tidspunkt og tilgjengelighet i Homey.
+
+Ved gammel tittel etter språkbytte kan du åpne visningen på nytt og sjekke språket i Homey. Noen titler følger språket fra da du la til widgeten. Ta vare på valgene dine hvis du velger å legge til widgeten på nytt.
+
+## Virtuelle enheter i Homey
+
+- **Power Guard** viser appstatus og hovedbryter.
+- **[Ladepanel](./charging-panel.md)** gir hurtigvalg for én lader.
+- **EV Batteri** lar deg angi prosent manuelt. Enheten henter ingen verdier fra bilen på egen hånd.
+
+Disse enhetene bruker data i PG. De kan ikke brukes som en ekstra husmåler.
+
+Flow-kortet **Tilbakestill statistikk** tømmer effektbuffer, tellere og tiltakshistorikk i minnet. Det beholder energihistorikken.

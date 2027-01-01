@@ -18,6 +18,8 @@ Med et mål på 10 kW og vanlig buffer er budsjettet eksempelvis **9,8 kWh per t
 - **60 minutter** – Etter lavt forbruk tidlig i timen kan Power Guard tillate mer enn målet en stund. Etter høyt forbruk kan tillatt effekt bli lavere.
 - **15 minutter** – Budsjettet gjelder ett kvarter. Lavt forbruk gir ingen ekstra effekt over den faste grensen.
 
+Med nok ubrukt kapasitet i et timebudsjett og bekreftet målegrunnlag og anlegg kan et mål på 10 kW for eksempel tillate opptil 16 kW. Anleggs- og fasegrenser gjelder fortsatt.
+
 Perioden følger det bekreftede intervallet fra [priskilden](./prices.md). Et planlagt bytte trer i kraft ved neste timeskifte. Ved målehull regner ikke Power Guard ukjent forbruk som spart energi.
 
 ## Se hvorfor en enhet venter
@@ -37,3 +39,7 @@ Med en støttet nettavtale kan du åpne **Mer → Priser og nettleie → Nettlei
 ## Hvis tallene ikke stemmer
 
 Styringsbudsjettet og [historikken](./widgets.md#history) kan være oppdatert på ulike tidspunkt. Se etter delvise timer og gamle målinger. Ved vedvarende overskridelser, sjekk **Mer → Hendelseslogg** og [varsler for effektalarm og vern](./notifications.md).
+
+## Vil du endre ventetider?
+
+Se [Vern og regulering](./protection.md) for forskjellen mellom et varsel, en faktisk utkobling og venting før enheten kan starte igjen. [Ordforklaringer](./glossary.md) forklarer forskjellen på watt, ampere og kWh.
