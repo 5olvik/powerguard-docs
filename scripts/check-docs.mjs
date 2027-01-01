@@ -40,7 +40,7 @@ if (!/^\/[a-z0-9-]+\/$/.test(base)) error('Invalid project base')
 for (const file of files) {
   if (/(^|\/)(?:CNAME|\.env.*|env\.json|\.git|.*\.(?:log|pem|map|key|md))$/i.test(file)) error('Unexpected output: ' + file)
   if (!file.endsWith('.html')) continue
-  const page = { ids: new Set(), sections: [], refs: [], supportLinks: [], headings: 0, words: 0, lang: '' }
+  const page = { ids: new Set(), sections: [], refs: [], mainLinks: new Set(), supportLinks: [], headings: 0, words: 0, lang: '' }
   function collect(node, inMain = false, inSupport = false) {
     const t = node.tagName
     const a = Object.fromEntries((node.attrs || []).map(({name,value}) => [name,value]))
@@ -53,6 +53,10 @@ for (const file of files) {
       for (const candidate of a.srcset.split(',')) page.refs.push([t,candidate.trim().split(/\s+/)[0]])
     }
     if (t === 'a' && !a.href) error(file + ' empty link')
+    if (inMain && t === 'a' && a.href) {
+      const url = new URL(a.href, host + base + file)
+      if (url.origin === host) page.mainLinks.add(url.pathname)
+    }
     if (t === 'nav' && a.class?.split(/\s+/).includes('support-actions')) inSupport = true
     if (inSupport && t === 'a') page.supportLinks.push(a.href)
     for (const key of ['href','src','poster']) {
@@ -73,7 +77,12 @@ for (const file of files) {
 for (const [file, en] of [['index.html',false],['en/index.html',true]]) {
   if (!pages.has(file)) error('Missing home page: ' + file)
   else if (!pages.get(file).refs.some(([tag,url]) => tag==='a' && url===appLink(en))) error(file + ' wrong store link')
-  const support = (en ? 'en/' : '') + 'guide/support.html'
+  const guide = (en ? 'en/' : '') + 'guide/'
+  for (const slug of required) {
+    const path = base + guide + slug + '.html'
+    if (!pages.get(file)?.mainLinks.has(path)) error(file + ' missing direct link to ' + path)
+  }
+  const support = guide + 'support.html'
   const report = base + support + (en ? '#include-a-homey-report' : '#legg-ved-en-feilrapport-fra-homey')
   for (const page of [file, support]) {
     const links = pages.get(page)?.supportLinks || []
