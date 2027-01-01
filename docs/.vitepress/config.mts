@@ -14,11 +14,11 @@ const translations = {
 function menu(en = false) {
   const prefix = en ? '/en/guide/' : '/guide/'
   const nav = [
-    ['getting-started','Kom i gang','Get started'], ['manual','Manual','User guide'],
+    ['getting-started','Kom i gang','Get started'],
     ['troubleshooting','Feilsøking','Troubleshooting'], ['news','Nyheter','What’s new']
   ].map(([slug, noTitle, enTitle]) => ({ text: en ? enTitle : noTitle, link: prefix + slug }))
   return {
-    nav, sidebar: [nav[1], ...navigation(en)],
+    nav, sidebar: navigation(en),
     outline: { level: 2 as const, label: en ? 'On this page' : 'På denne siden' },
     docFooter: { prev: en ? 'Previous' : 'Forrige', next: en ? 'Next' : 'Neste' },
     returnToTopLabel: en ? 'Back to top' : 'Til toppen',
