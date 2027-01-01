@@ -2,6 +2,8 @@
 
 Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke etter en melding du ser i appen.
 
+I Power Guard 1.4.27 åpner **Mer → Brukermanual** [forsiden med huset](../). Trykk på **Varme**, **Varmtvann** eller **Elbillading** i bildet for å gå rett til temaet. Velg **Hele manualen** for å komme tilbake til denne innholdsfortegnelsen.
+
 [Finn årsaken steg for steg](./troubleshooting.md#guide) · [Flow-kort](./flow-cards.md) · [Ordforklaringer](./glossary.md)
 
 ## Grunnoppsett

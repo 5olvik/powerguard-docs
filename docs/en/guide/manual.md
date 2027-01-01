@@ -2,6 +2,8 @@
 
 New to Power Guard? [Get started](./getting-started.md) or search for a message you see in the app.
 
+In Power Guard 1.4.27, **More → User guide** opens the [home page with the house](../). Tap **Heating**, **Hot water** or **EV charging** on the house to go straight to that topic. Choose **All guides** to return to this table of contents.
+
 [Find the cause step by step](./troubleshooting.md#guide) · [Flow cards](./flow-cards.md) · [Glossary](./glossary.md)
 
 ## The basics
