@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, onMounted } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { questions, answers } from './troubleshooting.js'
 
@@ -10,6 +10,8 @@ const guide = slug => {
   const [chapter, section] = slug.split('#')
   return withBase(t('/guide/','/en/guide/') + chapter + '.html' + (section ? '#' + section : ''))
 }
+const ready = ref(false)
+onMounted(() => { ready.value = true })
 const trail = ref([])
 const heading = ref(null)
 const step = computed(() => trail.value.at(-1) || 'root')
@@ -34,7 +36,7 @@ async function move(next) {
       <a v-if="step==='flowSetup'" :href="guide('widgets')">{{ t('Se widgeter','Browse widgets') }} →</a>
     </template>
     <div v-else class="choices">
-      <button v-for="[label,id] in view.options" :key="id" type="button" @click="move([...trail,id])">
+      <button :disabled="!ready" v-for="[label,id] in view.options" :key="id" type="button" @click="move([...trail,id])">
         {{ label }}<span aria-hidden="true">›</span>
       </button>
     </div>
@@ -51,6 +53,7 @@ async function move(next) {
 .pg-wizard h3:focus{outline:none}
 .choices {display:grid;gap:9px}
 .choices button {text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.4;font-weight:580;background:var(--vp-c-bg);border-radius:11px;border:1px solid var(--pg-line);padding:13px 15px}
+.choices button:disabled {opacity:.6;cursor:wait}
 .choices button:hover {border-color:var(--vp-c-brand-1)}
 .choices span {color:var(--vp-c-brand-1);font-size:24px;line-height:1}
 .moves {display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}

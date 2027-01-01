@@ -45,7 +45,7 @@ function reset() {
   <div class="ref-search" ref="box" role="search" :aria-label="t('Søk på siden','Search this page')">
     <label>
       <span>{{ t('Finn i listen', 'Find in this list') }}</span>
-      <input ref="input" type="search" v-model.trim="query" maxlength="90" @keydown.esc="reset"
+      <input :disabled="!entries.length" ref="input" type="search" v-model.trim="query" maxlength="90" @keydown.esc="reset"
         :placeholder="groups.length ? t('F.eks. batteri eller varme','Try battery or heating') : t('F.eks. kWh','Try kWh')" />
     </label>
     <select v-if="groups.length" v-model="group" :aria-label="t('Velg korttype','Choose card type')">
@@ -69,6 +69,7 @@ function reset() {
 .ref-search label {font-weight:650;display:grid;gap:6px}
 .ref-search input,.ref-search select {font:inherit;font-weight:400;color:inherit;width:100%;min-width:0;border:1px solid var(--vp-c-border);background:var(--vp-c-bg);border-radius:9px;padding:10px}
 .ref-search select {appearance:auto}
+.ref-search input:disabled {opacity:.6;cursor:wait}
 .ref-status {display:flex;justify-content:space-between;align-items:center}
 .ref-status button {color:var(--vp-c-brand-1);font-weight:650;min-height:40px}
 .ref-links {max-height:40vh;overflow:auto;overscroll-behavior:contain;padding:6px}
