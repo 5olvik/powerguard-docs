@@ -1,8 +1,16 @@
+<script setup>
+import SupportActions from '../.vitepress/theme/SupportActions.vue'
+</script>
+
 # Meld en feil og følg saken privat
 
-Åpne **Mer → Feilsøking og støtte** i Power Guard. Velg **Meld en feil** for å opprette en sak. Har du et spørsmål uten behov for logger, velger du **Jeg har et spørsmål**.
+<SupportActions />
+
+**Kontakt support** åpner skjemaet for Power Guard i NorthGuard Support. Du får svar på e-post. Har du allerede en sak, kan du også svare på e-posten med saksnummeret.
 
 ## Send en supportsak
+
+Åpne **Mer → Feilsøking og støtte** i Power Guard. Velg **Meld en feil** for å opprette en sak. Har du et spørsmål uten behov for logger, velger du **Jeg har et spørsmål**.
 
 1. Finn gjerne tidspunktet i **Mer → Hendelseslogg** først. Under **Hva skjedde?** beskriver du enheten og det du så. Du kan for eksempel skrive «Bilen stoppet kl. 05.10 med 62 % batteri. Målet var 80 % innen kl. 07.00.»
 2. Under **Når skjedde det?** velger du **Nå** eller **Velg tidspunkt**. Åpne **Flere opplysninger (valgfritt)** for å forklare hva du forventet.
@@ -10,6 +18,8 @@
 4. Velg **Send til support** for å sende saken uten logger. Vil du legge ved en rapport, følger du trinnene nedenfor før du sender.
 
 ### Legg ved en feilrapport fra Homey
+
+Åpne **Mer → Feilsøking og støtte → Meld en feil** i Power Guard og fyll ut skjemaet. Har du allerede en sak, kan du [legge til rapporten i den](#finn-svaret-eller-legg-til-opplysninger).
 
 1. Velg **Ta med feilrapport fra Homey** hvis valget vises. Dette krever at du har installert Power Guard fra Homey App Store.
 2. **Ta med oppsett og status** er valgt på forhånd. Fjern avkryssingen hvis du vil utelate denne delen, som kan inneholde enhetsnavn og målinger.
