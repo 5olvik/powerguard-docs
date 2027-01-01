@@ -25,6 +25,10 @@ Begge planene stopper ved målet eller fristen, avhengig av hva som kommer førs
 
 På **Hjem** viser **Batteri nå** siste kjente prosent. Sjekk alderen under **Ladedata**. Uten oppdaterte batteridata kan Power Guard bruke lagrede reservetimer.
 
+**Hvorfor endrer ladetiden seg?** To biler på samme lader kan bruke ulikt antall faser. I automatisk modus tar Power Guard utgangspunkt i én fase inntil den har grunnlag for å regne med tre. Etter fem minutter med stabil lading kan målt effekt gi et bedre anslag.
+
+Et batteri på 60 kWh trenger 18 kWh for å gå fra 50 til 80 %. Ved 16 A og 10 % anslått ladetap setter Power Guard av omtrent **5 t 27 min på én fase**, **3 t 9 min på tre faser ved 230 V** eller **1 t 49 min på tre faser ved 400 V**. Lavere strømgrense, delt kapasitet og pauser kan forlenge tiden.
+
 <ExampleShot shot="charging" />
 
 ## Når starter ladingen?
