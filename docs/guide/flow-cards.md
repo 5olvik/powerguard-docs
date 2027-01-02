@@ -42,7 +42,7 @@ Utfør støttet start med Startstrøm (A). Avvis en utløpt ordre.
 
 ### Power Guard ber om oppdatert batterinivå {#when-8}
 
-**Forhåndsvisning 1.4.27.** Velg lader og minutter (standard 60). Bruk bilappens oppdateringshandling under Så. [Én Flow for tilkobling, ladestart og lading](./flows.md#battery). Bruker du 1.4.26, se [det eldre kortet](./flows.md#battery-legacy).
+**Forhåndsvisning 1.4.27.** Velg bil og minutter (standard 60). Bruk oppdateringshandlingen for samme bil under **Så**. [Én Flow per bil](./flows.md#battery) følger bilen når du bytter lader i PG. Se også [Batteri via Flow](./flows.md#battery-report) og [det eldre kortet i 1.4.26](./flows.md#battery-legacy).
 
 ### Ladeplan beregnet {#when-9}
 

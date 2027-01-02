@@ -37,7 +37,7 @@ Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke ette
 
 ## Tilpass Homey
 
-- [Oppdater bilbatteriet med én Flow per lader](./flows.md#battery) · Forhåndsvisning 1.4.27
+- [Oppdater batteriprosenten med én Flow per bil](./flows.md#battery) · Forhåndsvisning 1.4.27
 - [Eksempler på Flow](./flows.md)
 - [Alle Flow-kort](./flow-cards.md)
 - [Widgeter](./widgets.md)

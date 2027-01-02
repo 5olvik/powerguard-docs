@@ -2,7 +2,7 @@
 
 [Car battery](#battery) · [Thermostat](#control-one-thermostat-with-two-flows) · [Reserve capacity](#reserve) · [All Flow cards](./flow-cards.md)
 
-## Refresh the car battery reading with one Flow per charger {#battery}
+## Refresh the battery reading with one Flow per car {#battery}
 
 ::: info PG 1.4.27 preview
 Only see **EV battery level is overdue for an update**? Follow the [instructions for the older card](#battery-legacy).
@@ -13,21 +13,27 @@ Use this Flow if your car stays plugged in for hours before charging starts and 
 ### Set up the Flow
 
 1. In Power Guard, open **Charger → Charge plan**. Choose the car in Homey as the **Battery source** for the right charger. Keep your [usual charging controls](./charging.md). You can use this Flow without switching to a Flow-controlled charger.
-2. Create a regular Flow in Homey. Under **When**, select **Power Guard → Power Guard requests a battery update**. Choose the charger. Enter **60** minutes or leave the field empty for the same interval.
-3. Leave **And** empty. Under **Then**, choose the **car** in its app and the action that refreshes its status. For MyNissan, choose **Refresh vehicle status**. Avoid actions that start charging.
-4. Save and enable the Flow. For multiple chargers, create one Flow per charger and check the car selected under **Then** each time.
+2. Create a regular Flow in Homey. Under **When**, select **Power Guard → Power Guard requests a battery update**. Choose the vehicle in the **Car** field. Enter **60** minutes or leave the field empty for the same interval.
+3. Leave **And** empty. Under **Then**, choose the **same car** in its app and the action that refreshes its status. For MyNissan, choose **Refresh vehicle status**. Avoid actions that start charging.
+4. Save and enable the Flow. If two cars need updates, create one Flow for each car.
 
 > **MyNissan example**
 >
-> **When** Power Guard requests a battery update for *Garage* after *60 min* without an update
+> **When** Power Guard requests a battery update for *Leaf* after *60 min* without an update
 >
 > **Then** *Leaf* → **Refresh vehicle status**
+
+### When you switch chargers {#battery-move}
+
+If you move the Leaf from the garage to another charger, just change **Battery source** in the charge plans. Select **None** or the correct car on the old charger and **Leaf** on the new one. Keep the Flow as it is. PG uses your selection to identify the connected car. If you select the same car on two chargers, both can request updates and share the car's waiting interval.
+
+Can't find the car under **When**? Check that you selected it as the battery source on an active charger in PG. If this card still shows a **charger name** from an earlier preview, edit it once, select the car and save. Check that **Then** still targets the same car.
 
 ### When does PG request an update?
 
 - **At plug-in**, PG checks the age immediately, even at 0 W. A reading at least 60 minutes old can trigger the Flow.
 - **At charging start**, PG checks again when the car actually draws power. If you plug in at 18:00 with a fresh reading and charging starts at 01:00, the Flow can run at 01:00 if the last reading is still from 18:00.
-- **While charging**, PG can request another update if readings stop arriving. A 60-minute interval leaves at least 60 minutes between requests, even after a restart. A new reading postpones the next request.
+- **While charging**, PG can request another update if readings stop arriving. A 60-minute interval leaves at least 60 minutes between requests for the same car, even after a restart or a charger change. A new reading postpones the next request.
 - **During a pause**, PG waits until the car draws power again. Unplugging ends monitoring.
 
 ### Check the result
@@ -42,13 +48,15 @@ Choose **Battery via Flow** as the source only when you want to send the percent
 
 1. Under **When**, choose the car app's trigger for a battery level change or a new battery report.
 2. Under **Then**, select **Power Guard → [Report EV battery level](./flow-cards.md#then-17)**. Choose the correct charger and drag the battery percentage tag into the number field.
-3. Check for a new percentage under **Charging data**. If the car app also needs a request to refresh its status, use this reporting Flow alongside the refresh Flow.
+3. Check for a new percentage under **Charging data**. If the car app also needs a request to refresh its status, create a separate refresh Flow as shown above. In the **Car** field, select the **charger name (Flow)**.
+
+A percentage alone cannot identify the car. If you switch chargers, update the selected charger in these Flows.
 
 ### Move from two Flows to one {#battery-legacy}
 
 In PG 1.4.26, choose **EV battery level is overdue for an update** under **When**. For both checks, use two Flows with the same charger, minutes and refresh action. Select **When plugged in** in one and **During charging** in the other. The latter waits for actual power draw throughout the interval.
 
-Saved Flows still work in the new version. When switching to the new card, disable both old Flows for that charger to avoid duplicate requests.
+Saved Flows still work in the new version. When switching to the new card, disable the car's old refresh Flows to avoid duplicate requests.
 
 ## Control one thermostat with two Flows {#control-one-thermostat-with-two-flows}
 

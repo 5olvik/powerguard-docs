@@ -25,7 +25,7 @@ Begge planene stopper ved målet eller fristen, avhengig av hva som kommer førs
 
 På **Hjem** viser **Batteri nå** siste kjente prosent. Sjekk alderen under **Ladedata**. Uten oppdaterte batteridata kan Power Guard bruke lagrede reservetimer.
 
-Blir prosenten gammel før nattlading? [Se oppsettet for én oppdaterings-Flow per lader](./flows.md#battery) i forhåndsvisningen av PG 1.4.27. Der finner du også fremgangsmåten for 1.4.26 og [rapportering med en Flow-tag](./flows.md#battery-report).
+Blir prosenten gammel før nattlading? [Sett opp én Flow per bil](./flows.md#battery) i forhåndsvisningen av PG 1.4.27. Velger du bilen som batterikilde på en annen lader, følger Flowen med. Se også oppsettet for [1.4.26](./flows.md#battery-legacy) og [rapportering med en Flow-tag](./flows.md#battery-report).
 
 <ExampleShot shot="charging" />
 
