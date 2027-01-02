@@ -1,6 +1,16 @@
 # Choose who gets notifications
 
+[Look up an alert](./messages.md) · [Create an API key](#api-key)
+
 You can get a push notification if charging may finish late while someone else receives only power alarms. Push is off by default. You choose recipients independently of the people used for [presence and Holiday](./holiday.md).
+
+<div class="pg-short">
+
+1. [Choose recipients and notification type.](#set-push-notifications-for-each-person)
+2. [Check permissions and API key.](#api-key)
+3. [Test on one phone.](#if-the-phone-stays-silent)
+
+</div>
 
 ## Set push notifications for each person
 
@@ -26,10 +36,14 @@ Go to **More → Power Guard setup → Features** and change **Timeline notifica
 
 Try **Check access** under push notifications first. If you have saved a key, choose **More → Power Guard setup → Shared Homey API key → Check saved key**. If Power Guard still lacks **Flows** permission, you can create a key.
 
+<ExampleShot name="guide-key-en" size="796x1056" alt="Shared Homey API key with Open my.homey.app, an empty key field and Verify and save." marks="63,78,89" />
+
 1. Choose **Open my.homey.app** in the key settings and select the correct Homey.
 2. Go to **Settings → API Keys → New API Key**. Name it **Power Guard**, select **Flows** for push and choose **Create**. Grant only the permissions you need.
 3. Copy the key before closing the window. Homey shows it only once. Paste it into **New Homey API key** in Power Guard and choose **Verify and save**. Keep the key out of screenshots and support reports.
 4. Return to **Access and testing** and try **Test normal**.
+
+[Homey’s guide to API keys](https://support.homey.app/hc/en-us/articles/8178797067292-Create-and-use-API-Keys-on-Homey-Pro).
 
 **Flows** permission also covers [Futurehome](./futurehome.md), [OCPP Bridge](./ocpp.md) and program changes for [Høiax](./hot-water.md). [Zaptec](./zaptec.md) requires different permissions.
 

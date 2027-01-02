@@ -1,5 +1,13 @@
 # PG Smart Score og PG Smart League
 
+<div class="pg-short">
+
+1. [Se hva som gir poeng.](#hvordan-far-jeg-bedre-smart-score)
+2. [Bli med i PG Smart League hvis du vil.](#league)
+3. [Se tidligere vinnere i Hall of Fame.](#hall-of-fame)
+
+</div>
+
 Åpne **Hjem** og trykk på **PG Smart Score** over ladekortene. Du trenger en lader i Power Guard og en norsk prisprofil. Alle fem norske prisområder støttes. Poengberegningen foregår lokalt og endrer ingen ladeplaner. Du velger selv om husstanden skal delta i ligaen.
 
 ## Hvordan får jeg bedre Smart Score?

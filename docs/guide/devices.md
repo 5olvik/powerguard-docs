@@ -1,5 +1,13 @@
 # Velg hvilke enheter Power Guard skal styre
 
+<div class="pg-short">
+
+1. [Åpne Enheter → Styrte enheter.](#legg-til-eller-fjern-en-enhet)
+2. [Velg rom og trykk + Legg til.](#legg-til-eller-fjern-en-enhet)
+3. [Sjekk effektstyringen for enheten.](#endre-effektstyring)
+
+</div>
+
 Start med en enhet som allerede er tilgjengelig i Homey. Du kan legge til én enhet om gangen og senere endre hvordan Power Guard får frigjøre effekt.
 
 ## Legg til eller fjern en enhet

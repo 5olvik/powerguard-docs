@@ -6,9 +6,11 @@ import FindCause from '../../.vitepress/theme/FindCause.vue'
 
 ## Find the cause step by step {#guide}
 
-Choose what you see in the app. This guide only uses your answers. It has no connection to your Homey.
+Got an alert? [Find the message from PG](./messages.md) or choose your problem below.
 
 <FindCause />
+
+The guide uses only your answers and has no connection to Homey.
 
 ## Check the event log
 

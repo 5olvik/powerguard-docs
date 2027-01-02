@@ -1,12 +1,28 @@
 # Charging paused – why isn’t my car charging?
 
+<div class="pg-links">
+
+[Look up a charger alert](./messages.md#charging)
+
+</div>
+
+<div class="pg-short">
+
+1. [Read the waiting message on Home.](#what-does-the-waiting-message-mean)
+2. [Check the deadline and car schedule.](#check-the-plan-and-connection)
+3. [Compare allowed and measured current.](#how-much-current-is-the-car-drawing)
+
+<ExampleShot name="detail-en" alt="The car is waiting for capacity. It needs another 1,225 W to start." />
+
+</div>
+
 Open **Home** and read the message on the correct charger card. If it says **Waiting for scheduled start**, check the time first. The car can be waiting even when price control is off.
 
 ## Check the plan and connection
 
 1. Open **Charger → Charge plan**. Check the target and **Finish by**. Plans in hours or kWh end at the target or deadline.
 2. Open **Charger → Settings** and check **Price control**. When it’s on, Power Guard may wait for [lower prices or new price data](./prices.md). With price control off, an hours plan counts back from the deadline. Four hours by 07:00 normally means a 03:00 start.
-3. Did you use **Allowed charging times** before updating? If you see **Confirm the plan under Charger**, review the times and price setting. Select **Confirm plan** in **Charge plan** to allow automatic charging again.
+3. If you see **Confirm the plan under Charger**, review the times and price setting. Select **Confirm plan** in **Charge plan** to allow automatic charging again.
 4. Check that the car is plugged in and authorised to charge. Check the car’s own schedule, battery limit and any card authorisation. Look for a manual pause in Homey or a Flow.
 
 ## What does the waiting message mean?

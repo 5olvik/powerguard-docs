@@ -1,5 +1,13 @@
 # Hvordan setter jeg opp Zaptec?
 
+<div class="pg-short">
+
+1. [Sjekk tilgang til installasjonen.](#koble-til-en-lader)
+2. [Legg til laderen og kontroller tilgang.](#koble-til-en-lader)
+3. [Sjekk felles grenser ved flere ladere.](#flere-ladere-pa-samme-installasjon)
+
+</div>
+
 Direkte styring krever Zaptec-appen i Homey fra versjon 1.12.0. Laderen må vise ladestatus og la Homey endre installasjonsstrømmen. Sjekk at Zaptec-kontoen har eier- eller servicetilgang til installasjonen.
 
 ## Koble til én lader

@@ -1,5 +1,15 @@
 # How Power Guard decides
 
+<div class="pg-short">
+
+1. [Find out which devices need power.](#who-gets-power-first)
+2. [Try the reservation example.](#example)
+3. [Check what is needed to restart.](#restart)
+
+<ExampleShot shot="devices" />
+
+</div>
+
 The hob is on, the water heater wants to start and the car is plugged in. Why does the car have to wait when the home is still below the power limit? Open **More → Control overview** to see which devices need power at the same time.
 
 ## Who gets power first?

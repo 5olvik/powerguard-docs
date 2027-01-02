@@ -1,12 +1,28 @@
 # Kom i gang med Power Guard
 
-Med en husmåler og én styrbar enhet kan du se hvordan Power Guard (PG) fordeler effekten hjemme. Legg først til måleren og utstyret i Homey med appene fra leverandørene.
+<div class="pg-links">
 
-<ReleaseNote install />
+[Har du PG fra før og trenger hjelp?](./troubleshooting.md#guide)
+
+</div>
+
+<div class="pg-short">
+
+1. [Installer PG og åpne innstillingene.](#installer-og-apne-veiviseren)
+2. [Velg husmåler, avtale og enheter.](#ga-gjennom-de-fire-trinnene)
+3. [Sjekk at tallene på Hjem endrer seg.](#sjekk-at-det-virker)
+
+<ExampleShot shot="house" />
+
+</div>
+
+Med en husmåler og én styrbar enhet kan du se hvordan Power Guard (PG) fordeler effekten hjemme. Legg først til måleren og utstyret i Homey med appene fra leverandørene.
 
 Usikker på om det passer hjemme hos deg? Sjekk [støttet utstyr](./equipment.md) og se [en dag med Power Guard](./a-day.md).
 
 ## Installer og åpne veiviseren
+
+<ReleaseNote install />
 
 1. Åpne Homey App Store fra lenken over. Velg riktig Homey og installer **Power Guard**.
 2. Åpne Power Guard under **Apper** i Homey og gå til appens innstillinger. Velg **Kom i gang** når oppstartsveiviseren vises.

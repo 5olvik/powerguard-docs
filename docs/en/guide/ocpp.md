@@ -1,5 +1,13 @@
 # How do I connect a charger through OCPP Bridge?
 
+<div class="pg-short">
+
+1. [Check the current limit in OCPP Bridge.](#add-the-charger)
+2. [Choose the charger model in PG.](#choose-the-right-model)
+3. [Look for measured current on Home.](#check-that-charging-starts)
+
+</div>
+
 Use OCPP Bridge on the same Homey as Power Guard. You need a compatible OCPP 1.6 JSON charger that supports remote start, stop and current limits and reports measured current and power.
 
 ## Add the charger
@@ -23,3 +31,7 @@ The pencil on the charger card on **Home** changes only the car or charger pictu
 3. Look for measured power. If the card says the car draws 10 A of 12 A available, the car is using 10 A. **Last measured** shows the age of a previous current reading. **Charger offers** appears when the offer differs from the limit set by Power Guard.
 
 If the maximum current is missing, Power Guard waits before starting or increasing the current. Check the setting in Bridge. If the car stopped drawing power on its own, check the car’s battery limit and schedule before trying **Charge now** again. See also [Charging paused](./charging-paused.md).
+
+## Why can heating and hot water continue while charging? {#capacity}
+
+Once PG has confirmed that the car is drawing its maximum, heating and hot water already running can continue for up to 70 seconds while PG waits for fresh charger readings. New loads still have to meet the usual [start conditions](./protection.md#restore). Power and phase protection remain active.

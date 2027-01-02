@@ -1,5 +1,15 @@
 # Bruk tilstedeværelse, Ferie og forvarming
 
+<div class="pg-short">
+
+1. [Velg hvem som teller ved tilstedeværelse.](#velg-hvem-som-teller)
+2. [Aktiver Ferie manuelt eller automatisk.](#start-og-avslutt-ferie)
+3. [Planlegg varme og varmtvann til hjemkomst.](#planlegg-hjemkomst)
+
+<ExampleShot name="guide-return-no" size="772x316" alt="Planlagt hjemkomst 10. januar 2027 kl. 17.00 i Homeys tidssone." />
+
+</div>
+
 La Homey velge temperaturprofil når noen kommer hjem, drar eller sovner. Skal du på tur, kan du planlegge oppvarming av rom og varmtvann før hjemkomst. Både manuell og automatisk **Ferie** fungerer uten ukeplan.
 
 ## Velg hvem som teller

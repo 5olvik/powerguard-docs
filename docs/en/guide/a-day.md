@@ -1,5 +1,13 @@
 # A day with Power Guard
 
+<div class="pg-short">
+
+1. [See how the bathroom warms up.](#morning)
+2. [Follow how spare power is shared.](#evening)
+3. [Plan a charge for tomorrow morning.](#night)
+
+</div>
+
 On Monday the household wants a warm bathroom in the morning, a charged car and hot water for the evening. Follow along in Power Guard. These examples show the app with fictional readings and prices.
 
 ## 06:00 · A warmer bathroom {#morning}

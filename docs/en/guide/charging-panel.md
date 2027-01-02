@@ -1,5 +1,13 @@
 # Charging panel and limits
 
+<div class="pg-short">
+
+1. [Add a charging panel in Homey.](#panel)
+2. [Check the start current and limit.](#limits)
+3. [See what happens after a request.](#orders)
+
+</div>
+
 Want a shortcut on a Homey tile? The **Charging panel** is a separate device linked to one charger you already manage in Power Guard.
 
 ## Add a panel {#panel}

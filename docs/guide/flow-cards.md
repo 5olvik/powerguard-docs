@@ -4,11 +4,13 @@ import ReferenceSearch from '../.vitepress/theme/ReferenceSearch.vue'
 
 # Alle Flow-kort i Power Guard
 
-Søk på navn eller det du vil gjøre. **Når** starter en Flow, **Og** tester et vilkår og **Så** utfører handlingen. Den siste gruppen viser eldre kort som kan ligge i lagrede Flows.
+Søk på navn eller det du vil gjøre. **Når** starter en Flow, **Og** tester et vilkår og **Så** utfører handlingen.
 
 [Oppdater bilbatteriet](./flows.md#battery) · [Prøv to Flows for en termostat](./flows.md#styr-en-termostat-med-to-flows) · [Styr en lader](./charging.md#lading-via-flow)
 
 <ReferenceSearch />
+
+Får du en feilmelding? [Sjekk meldingen fra PG](./messages.md) eller [se hvorfor en Flow ikke starter](./flows.md#hvis-ingenting-skjer).
 
 ## NÅR – utløsere {#when}
 
@@ -42,7 +44,7 @@ Utfør støttet start med Startstrøm (A). Avvis en utløpt ordre.
 
 ### Power Guard ber om oppdatert batterinivå {#when-8}
 
-**Forhåndsvisning 1.4.27.** Velg bil og minutter (standard 60). Bruk oppdateringshandlingen for samme bil under **Så**. [Én Flow per bil](./flows.md#battery) følger bilen når du bytter lader i PG. Se også [Batteri via Flow](./flows.md#battery-report) og [det eldre kortet i 1.4.26](./flows.md#battery-legacy).
+Velg bil og minutter (standard 60). Bruk oppdateringshandlingen for samme bil under **Så**. [Én Flow per bil](./flows.md#battery) følger bilen når du bytter lader i PG. Se også [Batteri via Flow](./flows.md#battery-report).
 
 ### Ladeplan beregnet {#when-9}
 
@@ -216,84 +218,64 @@ Sett PG-termostatene i det valgte Homey-rommet på pause. [Se Flowene for et åp
 
 Fjern rompausen og vurder varmebehovet på nytt. [Vent til alle vinduene er lukket](./heating.md#window).
 
-## Eldre kort i lagrede Flows {#legacy}
-
+<!-- saved-flow-links
 ### Batterinivået i bilen mangler oppdatering {#legacy-20}
-
-Tilgjengelig i 1.4.26. Velg Ved tilkobling eller Under lading. Lagrede Flows fortsetter å virke i 1.4.27. [Slik går du fra to Flows til én](./flows.md#battery-legacy).
+#when-8
 
 ### Effektmål endret {#legacy-1}
-
-Utgått effektmålshendelse. Brukes ikke for temperaturprofiler og sendes ikke av dagens faste effektmål.
+#when
 
 ### Power Guard ber om et Høiax-program {#legacy-2}
-
-Utgått. Bruk «Styr berederen med Power Guard» under Varmtvann.
+#then
 
 ### Effektmål er {#legacy-3}
-
-Kompatibilitet: fast effektmål er 100 %. Dette velger ikke varmeprofil.
+#and
 
 ### Aktivt modus er {#legacy-4}
-
-Sjekker fortsatt standardprofiler i lagrede Flows. Bytt til «Aktiv temperaturprofil er» for egne profiler.
+#and-8
 
 ### Utgått: felles prisstyring av varme {#legacy-5}
-
-Utgått fellesvalg. Handlingen gir feilmelding med beskjed om å velge prisstyring per termostat. Erstatt kortet i eksisterende Flow.
+#then-4
 
 ### Aktiver Power Guard {#legacy-6}
-
-Slå PGs hovedstyring på.
+#then-9
 
 ### Deaktiver Power Guard {#legacy-7}
-
-Pause PGs hovedstyring. Dette er ikke en fysisk utkobling av alle laster.
+#then-9
 
 ### Sett effektmål {#legacy-8}
-
-Utgått effektmål. Handlingen endrer ingen innstillinger. Bruk «Sett temperaturprofil» for varme.
+#then
 
 ### Sett modus {#legacy-9}
-
-Velger fortsatt standardprofiler i lagrede Flows. Bytt til «Sett temperaturprofil» for egne profiler.
+#then-10
 
 ### Aktiver Varmeplan {#legacy-10}
-
-Eldre kort som fortsatt aktiverer Varmeplan. Bruk «Sett Varmeplan» i nye Flows.
+#then-20
 
 ### Aktiver Varmeplan {#legacy-11}
-
-Aktiver valgt varmeplanmetode. Rom-/fellesplanens innhold beholdes.
+#then-20
 
 ### Deaktiver Varmeplan {#legacy-12}
-
-Deaktiver Varmeplan med planvalg. Sletter ikke planen.
+#then-20
 
 ### Deaktiver Varmeplan {#legacy-13}
-
-Deaktiver Varmeplan uten planargument. Sletter ikke planen.
+#then-20
 
 ### Lad nå uansett pris {#legacy-14}
-
-Aktiver det globale Flow-valget Lad nå. Dette er en annen kilde enn Hjem-knappen.
+#then-23
 
 ### Avbryt 'Lad nå' {#legacy-15}
-
-Avbryt det globale Flow-valget Lad nå.
+#then-24
 
 ### Lad nå — velg lader {#legacy-16}
-
-Aktiver Flow-overstyring for én lader. Erstatter ikke en aktiv Hjem-knapp.
+#then-23
 
 ### Avbryt 'Lad nå' — velg lader {#legacy-17}
-
-Avbryt laderens Flow-overstyring. En aktiv Hjem-knapp må slås av på Hjem.
+#then-24
 
 ### Lad nå kun for denne økten {#legacy-18}
-
-Global Flow-overstyring som tilbakestilles ved neste ladeøkt, uten vanlig tidsutløp.
+#then-23
 
 ### Lad nå på valgt lader for denne økten {#legacy-19}
-
-Laderspesifikk Flow-overstyring med tilbakestilling ved neste ladeøkt.
+#then-23
+-->

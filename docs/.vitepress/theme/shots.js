@@ -6,7 +6,7 @@ export const shots = {
   prices: [796,928,
     'Prisgraf med 105 øre per kWh nå og 28 øre mellom kl. 03 og 04.',
     'Electricity chart showing 105 øre per kWh now and 28 øre from 03:00 to 04:00.'],
-  charging: [792,816,
+  charging: [792,1178,
     'Ladeplan for Garasje med bilbatteri på 75 kWh, mål på 80 prosent og frist kl. 07.',
     'Garage charge plan with a 75 kWh battery, an 80 percent target and a 07:00 deadline.'],
   house: [780,1432,

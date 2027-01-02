@@ -1,5 +1,13 @@
 # Ladepanel og ladegrenser
 
+<div class="pg-short">
+
+1. [Legg til et ladepanel i Homey.](#panel)
+2. [Kontroller startstrøm og maksgrense.](#limits)
+3. [Se hva som skjer etter en ladeordre.](#orders)
+
+</div>
+
 Vil du styre lading fra en flis i Homey? **Ladepanel** er en egen enhet som følger én av laderne du allerede har lagt til i Power Guard.
 
 ## Legg til et ladepanel {#panel}

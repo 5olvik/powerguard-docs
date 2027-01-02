@@ -6,11 +6,9 @@ import FlowExample from '../.vitepress/theme/FlowExample.vue'
 
 [Oppdater bilen](#battery) · [Batteri via Flow](#battery-report) · [Termostat](#styr-en-termostat-med-to-flows) · [Åpent vindu](./heating.md#window) · [Reserver effekt](#reserve) · [Alle Flow-kort](./flow-cards.md)
 
-## Oppdater batteriprosenten med én Flow per bil {#battery}
+<div class="flow-anchor" id="battery-legacy"></div>
 
-::: info Forhåndsvisning av PG 1.4.27
-Ser du bare **Batterinivået i bilen mangler oppdatering**? Følg [oppskriften for det eldre kortet](#battery-legacy).
-:::
+## Oppdater batteriprosenten med én Flow per bil {#battery}
 
 Bruk denne Flowen hvis bilen kan stå tilkoblet i flere timer før ladingen begynner, og batteriprosenten i Homey blir gammel. Bilappen må ha en handling som henter ny status. Hvis den allerede oppdaterer seg selv, trenger du vanligvis ingen Flow.
 
@@ -39,7 +37,7 @@ Bruk denne Flowen hvis bilen kan stå tilkoblet i flere timer før ladingen begy
 
 Flytter du Leaf fra garasjen til en annen lader, endrer du bare **Batterikilde** i ladeplanene. Velg **Ingen** eller riktig bil på den gamle laderen og **Leaf** på den nye. Behold Flowen som den er. PG bruker valget ditt for å vite hvilken bil som er tilkoblet. Velger du samme bil på to ladere, kan begge be om status, med én felles ventetid for bilen.
 
-Finner du ikke bilen i **Når**? Kontroller at den er valgt som batterikilde på en aktiv lader i PG. Har du allerede en Flow med **laderens navn** i dette kortet fra en tidligere forhåndsvisning, åpner du kortet én gang, velger bilen og lagrer. Sjekk at **Så** fortsatt gjelder samme bil.
+Finner du ikke bilen i **Når**? Kontroller at den er valgt som batterikilde på en aktiv lader i PG. Sjekk at **Så** gjelder samme bil. Unngå flere Flows som ber om samme oppdatering.
 
 ### Når ber PG om ny status?
 
@@ -71,12 +69,6 @@ Har du valgt bilen som batterikilde i PG, kan du hoppe over dette. Hvis bilappen
 Sjekk **Ladedata** neste gang bilen rapporterer. Hvis bilappen også trenger en forespørsel om ny status, lager du en egen [oppdaterings-Flow](#battery). I feltet **Bil** velger du da **laderens navn (Flow)**.
 
 En prosentverdi alene forteller ikke PG hvilken bil den gjelder. Ved laderbytte må du derfor oppdatere ladervalget i disse Flowene.
-
-### Fra to Flows til én {#battery-legacy}
-
-I PG 1.4.26 bruker du **Batterinivået i bilen mangler oppdatering** under **Når**. For begge sjekkene lager du to Flows med samme lader, minutter og oppdateringshandling. Velg **Ved tilkobling** i den ene og **Under lading** i den andre. Sistnevnte venter på strømtrekk i hele tidsrommet.
-
-Lagrede Flows virker fortsatt i den nye utgaven. Når du bytter til det nye kortet, deaktiver de gamle oppdaterings-Flowene for bilen for å unngå doble forespørsler.
 
 <div class="flow-anchor" id="control-one-thermostat-with-two-flows"></div>
 
@@ -114,14 +106,12 @@ Opprett en egen Flow med disse kortene fra **Power Guard**.
 
 Hvis profilen blir Borte etter ti minutter, forsvinner det midlertidige settpunktet allerede da. Har du satt 18 °C i Borte-profilen, er det igjen utgangspunktet for styringen. Kortet avslutter også et eventuelt temperaturhold uten tidsfrist på denne termostaten.
 
-## Oppdater eldre Flow-kort
-
-Se [eldre kort i lagrede Flows](./flow-cards.md#legacy) når du oppdaterer en eksisterende Flow.
+## Velg kort til en ny Flow {#oppdater-eldre-flow-kort}
 
 - Bruk **Sett temperaturprofil** og **Aktiv temperaturprofil er** for standardprofiler og egne profiler. Velg en ny profil i Flowen hvis du har slettet den gamle.
 - Bruk **Sett Power Guard** eller **Sett Varmeplan** og velg av eller på i kortet.
 - Bruk **Lad nå** og **Avbryt Lad nå** med samme valg av lader. **Alle ladere** avslutter bare det felles ladeønsket ved avbrudd. Et ladeønske fra **Hjem** avslutter du på **Hjem**. [Les om lading](./charging.md).
-- Velg prisstyring per termostat under **Varme → Temperaturer**. Det gamle felleskortet for prisstyring av varme er utgått. For Høiax bruker du [styring av varmtvann](./hot-water.md) i stedet for den gamle programutløseren.
+- Velg prisstyring per termostat under **Varme → Temperaturer**. Bruk [Varmtvann](./hot-water.md) for Høiax.
 
 ## Hvis ingenting skjer
 

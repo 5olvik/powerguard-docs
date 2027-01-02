@@ -1,5 +1,13 @@
 # Hvordan kobler jeg en lader til OCPP Bridge?
 
+<div class="pg-short">
+
+1. [Sjekk maksstrømmen i OCPP Bridge.](#legg-til-laderen)
+2. [Velg ladermodell i PG.](#velg-riktig-modell)
+3. [Se etter målt strøm på Hjem.](#kontroller-at-ladingen-kommer-i-gang)
+
+</div>
+
 Bruk OCPP Bridge på samme Homey som Power Guard. Du trenger en kompatibel OCPP 1.6 JSON-lader som støtter fjernstart, stopp og strømgrenser, og som rapporterer målt strøm og effekt.
 
 ## Legg til laderen
@@ -23,3 +31,7 @@ Blyanten på ladekortet på **Hjem** endrer bare bildet av bilen eller laderen. 
 3. Se etter målt effekt. Viser kortet at bilen trekker 10 A av 12 A tilgjengelig, er det 10 A bilen bruker. **Sist målt** viser alderen på en eldre strømmåling. **Lader tilbyr** vises når tilbudet avviker fra grensen Power Guard har satt.
 
 Hvis maksstrømmen mangler, venter Power Guard med start eller økning. Sjekk innstillingen i Bridge. Har bilen selv sluttet å trekke strøm, sjekk batterigrensen og tidsplanen i bilen før du prøver **Lad nå** på nytt. Se også [Hvorfor lader ikke bilen?](./charging-paused.md)
+
+## Hvorfor fortsetter varme og varmtvann mens bilen lader? {#capacity}
+
+Når PG har bekreftet at bilen trekker maksimalt, kan varme og varmtvann som allerede er i gang, fortsette i opptil 70 sekunder mens PG venter på nye målinger fra laderen. En ny enhet må fortsatt oppfylle de vanlige [kravene til oppstart](./protection.md#restore). Effekt- og fasevern gjelder hele tiden.

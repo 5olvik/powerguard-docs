@@ -37,7 +37,7 @@ New to Power Guard? [Get started](./getting-started.md) or search for a message 
 
 ## Customise Homey
 
-- [Refresh the battery reading with one Flow per car](./flows.md#battery) · 1.4.27 preview
+- [Refresh the battery reading with one Flow per car](./flows.md#battery)
 - [Flow examples](./flows.md) · [Battery level](./flows.md#battery-report) · [Thermostat](./flows.md#control-one-thermostat-with-two-flows) · [Open window](./heating.md#window) · [Reserve capacity](./flows.md#reserve)
 - [All Flow cards](./flow-cards.md)
 - [Widgets](./widgets.md)
@@ -46,6 +46,7 @@ New to Power Guard? [Get started](./getting-started.md) or search for a message 
 ## Help and updates
 
 - [Troubleshooting](./troubleshooting.md)
+- [Alerts and errors](./messages.md)
 - [Glossary](./glossary.md)
 - [Private support](./support.md)
 - [What’s new](./news.md)

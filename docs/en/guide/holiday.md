@@ -1,5 +1,15 @@
 # Use presence, Holiday and preheating
 
+<div class="pg-short">
+
+1. [Select whose presence counts.](#choose-whose-presence-counts)
+2. [Start Holiday manually or automatically.](#start-and-end-holiday)
+3. [Plan heating and hot water for your return.](#plan-your-return)
+
+<ExampleShot name="guide-return-en" size="772x316" alt="Return scheduled for 10 January 2027 at 17:00 in Homey’s time zone." />
+
+</div>
+
 Let Homey choose a temperature profile when someone arrives, leaves or falls asleep. When you travel, you can plan to heat rooms and hot water before you get back. Both manual and automatic **Holiday** work without a weekly plan.
 
 ## Choose whose presence counts

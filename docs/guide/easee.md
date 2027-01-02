@@ -1,5 +1,13 @@
 # Hvordan setter jeg opp Easee?
 
+<div class="pg-short">
+
+1. [Legg til Easee med Dynamisk lading.](#sla-pa-direkte-styring)
+2. [Sjekk hvem som styrer laderen.](#sla-pa-direkte-styring)
+3. [Kontroller Equalizer hvis bilen venter.](#venter-pa-equalizer)
+
+</div>
+
 Bruk denne guiden når laderen er lagt til i Homey med Easee-appen. Har du koblet den til via [OCPP Bridge](./ocpp.md), følger du den guiden i stedet. Velg én styring per fysisk lader.
 
 ## Slå på direkte styring

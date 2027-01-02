@@ -34,6 +34,7 @@ export const chapters = [
     ['notifications','Varsler','Notifications']
   ]],
   ['Hjelp og nyheter','Help and updates', [
+    ['messages','Varsler og feilmeldinger','Alerts and errors'],
     ['troubleshooting','Feilsøking','Troubleshooting'],
     ['glossary','Ordforklaringer','Glossary'],
     ['support','Privat support','Private support'],

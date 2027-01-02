@@ -1,5 +1,13 @@
 # PG Smart Score and PG Smart League
 
+<div class="pg-short">
+
+1. [See how to earn points.](#how-can-i-improve-my-smart-score)
+2. [Join PG Smart League if you like.](#league)
+3. [See past winners in the Hall of Fame.](#hall-of-fame)
+
+</div>
+
 Open **Home** and tap **PG Smart Score** above the charger cards. You need a charger in Power Guard and a Norwegian price profile. All five Norwegian price areas are supported. The local score does not change your charging schedule. Joining the league is optional.
 
 ## How can I improve my Smart Score?

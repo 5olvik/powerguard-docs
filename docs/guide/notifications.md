@@ -1,6 +1,16 @@
 # Velg hvem som får varsler
 
+[Slå opp et varsel](./messages.md) · [Slik oppretter du en API-nøkkel](#api-key)
+
 Du kan få et pushvarsel på telefonen hvis bilen står i fare for å bli ferdig for sent, mens en annen i huset bare får effektalarmer. Push er av fra start. Du velger mottakere uavhengig av hvem som styrer [tilstedeværelse og Ferie](./holiday.md).
+
+<div class="pg-short">
+
+1. [Velg mottakere og type pushvarsel.](#velg-pushvarsler-per-person)
+2. [Sjekk tilgang og API-nøkkel.](#api-key)
+3. [Test på én telefon.](#hvis-telefonen-fortsatt-er-stille)
+
+</div>
 
 ## Velg pushvarsler per person
 
@@ -26,10 +36,14 @@ Gå til **Mer → Power Guard-oppsett → Funksjoner** og endre **Tidslinjevarsl
 
 Prøv først **Kontroller tilgang** under pushvarslene. Har du allerede lagret en nøkkel, velger du **Mer → Power Guard-oppsett → Felles Homey API-nøkkel → Kontroller lagret nøkkel**. Hvis Power Guard fortsatt mangler **Flows**-tilgang, kan du opprette en nøkkel.
 
+<ExampleShot name="guide-key-no" size="796x1094" alt="Felles Homey API-nøkkel med Åpne my.homey.app, tomt nøkkelfelt og Kontroller og lagre." marks="63,78,89" />
+
 1. Velg **Åpne my.homey.app** i nøkkelinnstillingene og velg riktig Homey.
 2. Gå til **Innstillinger → API-nøkler → Ny API-nøkkel**. Kall nøkkelen **Power Guard**, velg **Flows** for push og trykk **Opprett**. Gi bare tilganger du trenger.
 3. Kopier nøkkelen før du lukker vinduet. Homey viser den bare én gang. Lim den inn i **Ny Homey API-nøkkel** i Power Guard og trykk **Kontroller og lagre**. Hold nøkkelen utenfor bilder og støtterapporter.
 4. Gå tilbake til **Tilgang og test** og prøv **Test vanlig**.
+
+[Se også Homeys veiledning om API-nøkler](https://support.homey.app/hc/en-us/articles/8178797067292-Create-and-use-API-Keys-on-Homey-Pro).
 
 **Flows** kan også brukes til [Futurehome](./futurehome.md), [OCPP Bridge](./ocpp.md) og programbytte for [Høiax](./hot-water.md). [Zaptec](./zaptec.md) krever andre rettigheter.
 

@@ -4,11 +4,13 @@ import ReferenceSearch from '../../.vitepress/theme/ReferenceSearch.vue'
 
 # All Power Guard Flow cards
 
-Find a card by name or purpose. **When** starts a Flow, **And** checks a condition and **Then** performs an action. The last group lists older cards you may see in saved Flows.
+Find a card by name or purpose. **When** starts a Flow, **And** checks a condition and **Then** performs an action.
 
 [Refresh the car battery reading](./flows.md#battery) · [Try two Flows for a thermostat](./flows.md#control-one-thermostat-with-two-flows) · [Control a charger](./charging.md#charging-via-flow)
 
 <ReferenceSearch />
+
+Seeing an error? [Look up the message from PG](./messages.md) or [check why a Flow does not start](./flows.md#if-nothing-happens).
 
 ## WHEN – triggers {#when}
 
@@ -42,7 +44,7 @@ Apply supported start with Starting current (A). Reject an expired command.
 
 ### Power Guard requests a battery update {#when-8}
 
-**1.4.27 preview.** Select a car and minutes (default 60). Choose the refresh action for the same car under **Then**. [One Flow per car](./flows.md#battery) follows the car when you change chargers in PG. See also [Battery via Flow](./flows.md#battery-report) and [the older card in 1.4.26](./flows.md#battery-legacy).
+Select a car and minutes (default 60). Choose the refresh action for the same car under **Then**. [One Flow per car](./flows.md#battery) follows the car when you change chargers in PG. See also [Battery via Flow](./flows.md#battery-report).
 
 ### Charging plan calculated {#when-9}
 
@@ -216,84 +218,64 @@ Pause PG thermostats in the selected Homey room. [See the window Flows](./heatin
 
 End the room pause and reassess heat demand. [Wait until all windows are closed](./heating.md#window).
 
-## Older cards in saved Flows {#legacy}
-
+<!-- saved-flow-links
 ### EV battery level is overdue for an update {#legacy-20}
-
-Available in 1.4.26. Choose When plugged in or During charging. Saved Flows still work in 1.4.27. [Move from two Flows to one](./flows.md#battery-legacy).
+#when-8
 
 ### Power target changed {#legacy-1}
-
-Retired power-target event. It is not a temperature-profile trigger and the fixed target does not emit it.
+#when
 
 ### Power Guard requests a Høiax program {#legacy-2}
-
-Retired. Use “Control with Power Guard” in Hot water.
+#then
 
 ### Power target is {#legacy-3}
-
-Compatibility: the fixed power target is 100%. This does not select a heating profile.
+#and
 
 ### Active mode is {#legacy-4}
-
-Still checks standard profiles in saved Flows. Use “Active temperature profile is” for custom profiles.
+#and-8
 
 ### Retired: shared heating price control {#legacy-5}
-
-Retired shared choice. The action returns an error directing you to per-thermostat price control. Replace it in existing Flows.
+#then-4
 
 ### Enable Power Guard {#legacy-6}
-
-Enable PG’s main control.
+#then-9
 
 ### Disable Power Guard {#legacy-7}
-
-Pause PG’s main control. It does not physically switch every load off.
+#then-9
 
 ### Set power target {#legacy-8}
-
-Retired power target. The action changes no settings. Use “Set temperature profile” for heating.
+#then
 
 ### Set mode {#legacy-9}
-
-Still selects standard profiles in saved Flows. Use “Set temperature profile” for custom profiles.
+#then-10
 
 ### Enable Heat Plan {#legacy-10}
-
-Older card that still enables Heat Plan. Use “Set Heat Plan” in new Flows.
+#then-20
 
 ### Enable Heat Plan {#legacy-11}
-
-Enable the selected heating-plan method. Room/shared plan contents are retained.
+#then-20
 
 ### Disable Heat Plan {#legacy-12}
-
-Disable Heat Plan using a plan selection. It does not delete the plan.
+#then-20
 
 ### Disable Heat Plan {#legacy-13}
-
-Disable Heat Plan without a plan argument. It does not delete the plan.
+#then-20
 
 ### Charge now regardless of price {#legacy-14}
-
-Enable the global Flow Charge now override. It is a different source from the Home button.
+#then-23
 
 ### Cancel 'Charge now' {#legacy-15}
-
-Cancel the global Flow Charge now override.
+#then-24
 
 ### Charge now — select charger {#legacy-16}
-
-Enable a Flow override for one charger. It does not replace an active Home button.
+#then-23
 
 ### Cancel 'Charge now' — select charger {#legacy-17}
-
-Cancel that charger’s Flow override. Turn an active Home button off on Home.
+#then-24
 
 ### Charge now for this session only {#legacy-18}
-
-Global Flow override that reverts at the next charging session, without an ordinary timed expiry.
+#then-23
 
 ### Charge now on a selected charger for this session {#legacy-19}
-
-Per-charger Flow override that reverts at the next charging session.
+#then-23
+-->

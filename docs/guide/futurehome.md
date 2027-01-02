@@ -1,5 +1,13 @@
 # Hvordan setter jeg opp Futurehome Charge?
 
+<div class="pg-short">
+
+1. [Finn laderen i Futurehome-appen.](#bruk-futurehome-appen)
+2. [Kontroller tilgang til Flows.](#hvis-tilgangen-blir-avvist)
+3. [Bruker du OCPP? Velg riktig modell.](#hvis-laderen-kommer-fra-ocpp-bridge)
+
+</div>
+
 Sjekk først hvilken app som har lagt til laderen i Homey. Bruk trinnene nedenfor hvis den kommer fra Futurehome-appen. Kommer den fra OCPP Bridge, gå til [oppsett for OCPP Bridge](./ocpp.md).
 
 ## Bruk Futurehome-appen

@@ -1,5 +1,13 @@
 # Hvilket utstyr støtter Power Guard?
 
+<div class="pg-short">
+
+1. [Finn en måler for hele boligen.](#meters)
+2. [Sjekk hvordan laderen kan styres.](#chargers)
+3. [Kontroller enhetene i Homey.](#check)
+
+</div>
+
 For å holde huset under en [effektgrense](./power.md) trenger du en måler for hele boligen og minst én enhet Power Guard kan regulere. Har du allerede en måler og en lader i Homey? Da kan du begynne med bilen og legge til varme senere.
 
 Merkene under er eksempler. Hvilke funksjoner du får, avhenger av modellen og hva appen til leverandøren lar Homey måle og styre.
@@ -35,7 +43,7 @@ Et vanlig av/på-relé uten egen wattmåler er som standard unntatt fra effektst
 
 ## Varmtvannsberedere {#hot-water}
 
-**Høiax Connected** bruker den offisielle myUplink-appen. Den eldre, uoffisielle Høiax-appen støttes ikke. Du kan velge om Power Guard skal styre berederen eller bare vise målinger.
+**Høiax Connected** bruker den offisielle myUplink-appen. Du kan velge om Power Guard skal styre berederen eller bare vise målinger.
 
 **Bereder med relé** kan styres av/på uten egen wattmåling. Berederens termostat bestemmer temperaturen. Har du en **Fibaro Smart Implant** med ekstern føler, velger du inngangen som viser temperaturen fra den tilkoblede føleren. Se [oppsett av bereder og tankføler](./hot-water.md).
 

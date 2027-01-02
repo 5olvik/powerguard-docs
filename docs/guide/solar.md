@@ -1,5 +1,13 @@
 # Hvordan lader jeg bilen med soloverskudd?
 
+<div class="pg-short">
+
+1. [Sjekk produksjon, kjøp og salg.](#bekreft-malingene)
+2. [Velg solmodus for laderen.](#velg-solmodus-for-hver-lader)
+3. [Sjekk hvorfor bilen eventuelt venter.](#hvorfor-venter-bilen-selv-om-sola-skinner)
+
+</div>
+
 Du trenger solproduksjon som Homey kan måle, en hovedmåler som viser både kjøp og salg, og en lader med justerbar strøm. Et hjemmebatteri kan også sende strøm ut på nettet. Derfor trenger Power Guard egne produksjonstall for å finne soloverskuddet.
 
 ## Bekreft målingene
