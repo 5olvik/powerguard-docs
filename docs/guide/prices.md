@@ -38,6 +38,8 @@ Under **Mer → Priser og nettleie → Nettleie** velger du **Nettleiegrunnlag**
 
 Bekreft opplysningene hvis du blir bedt om det, og trykk **Lagre**. Åpne **Hjem → Strømpris → Prisgrunnlag og detaljer** for å sjekke hva som inngår.
 
+**Mangler nettavtalen din?** Power Guard viser bare avtaler som gjelder i dag for bolig eller fritidsbolig. Hvis den valgte avtalen er utløpt, prøver PG å hente nye satser. Mangler de fortsatt, kan du prøve igjen etter 30 minutter. Kontroller avtalen hos nettselskapet før du velger en annen eller legger inn manuelle satser.
+
 ## Bruk Norgespris
 
 Har du allerede Norgespris, kan du bruke veiviseren. Den endrer oppsettet i Power Guard. Påmelding til strømavtalen skjer utenfor appen.

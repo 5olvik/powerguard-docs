@@ -38,6 +38,8 @@ Under **More → Prices and grid tariff → Grid tariff**, choose a **Grid-price
 
 Confirm the details if prompted and select **Save**. Open **Home → Electricity price → Price basis and details** to check what is included.
 
+**Can’t find your grid contract?** Power Guard lists only contracts valid today for a household or cabin. If your selected contract has expired, PG checks for new rates. If they are still missing, try again after 30 minutes. Check your contract with the grid operator before choosing a different one or entering manual rates.
+
 ## Use Norgespris
 
 If you already have the Norwegian Norgespris agreement, use the wizard to configure Power Guard. Enrolment in the agreement takes place outside the app.
