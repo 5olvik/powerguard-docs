@@ -17,11 +17,19 @@ Bruk denne Flowen hvis bilen kan stå tilkoblet i flere timer før ladingen begy
 3. La **Og** stå tomt. Under **Så** velger du **samme bil** i bilappen og handlingen som henter oppdatert status. Med MyNissan heter den **Refresh vehicle status**. Unngå handlinger som starter lading.
 4. Lagre og aktiver Flowen. Har du to biler som trenger oppdatering, lager du én Flow for hver bil.
 
-> **Eksempel med MyNissan**
->
-> **Når** Power Guard ber om oppdatert batterinivå for *Leaf* etter *60 min* uten oppdatering
->
-> **Så** *Leaf* → **Refresh vehicle status**
+### Eksempel med MyNissan {#battery-example}
+
+<div class="flow-example">
+  <ExampleShot class="leaf-flow" name="leaf-battery-flow.jpg" alt="Flow i Homey. Power Guard ber om oppdatert batterinivå for Leaf etter 60 minutter uten oppdatering. Og er tomt. Så kjører Leaf handlingen Refresh vehicle status." />
+  <dl>
+    <dt>Når</dt>
+    <dd>Power Guard ber om oppdatert batterinivå for <strong>Leaf</strong> etter <strong>60 min</strong> uten oppdatering.</dd>
+    <dt>Og</dt>
+    <dd>La feltet stå tomt. PG sjekker selv om bilen er tilkoblet eller lader.</dd>
+    <dt>Så</dt>
+    <dd>Velg <strong>Leaf → Refresh vehicle status</strong>. Sjekk at du har valgt samme bil i begge kortene.</dd>
+  </dl>
+</div>
 
 ### Når bilen bytter lader {#battery-move}
 
