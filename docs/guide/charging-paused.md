@@ -1,12 +1,28 @@
 # Hvorfor lader ikke bilen?
 
+<div class="pg-links">
+
+[Søk etter varselet fra laderen](./messages.md#charging)
+
+</div>
+
+<div class="pg-short">
+
+1. [Les ventemeldingen på Hjem.](#hva-betyr-ventemeldingen)
+2. [Sjekk fristen og bilens egen plan.](#sjekk-planen-og-tilkoblingen)
+3. [Sammenlign tillatt og målt strøm.](#hvor-mye-strøm-trekker-bilen)
+
+<ExampleShot name="detail-no" alt="Bilen venter på kapasitet. Den trenger 1 225 W mer for å starte." />
+
+</div>
+
 Åpne **Hjem** og les meldingen på kortet til riktig lader. Står det **Venter på planlagt ladestart**, sjekk klokkeslettet først. Bilen kan vente selv om prisstyringen er av.
 
 ## Sjekk planen og tilkoblingen
 
 1. Åpne **Lader → Ladeplan**. Sjekk målet og **Ferdig innen**. Planer i timer eller kWh avsluttes når målet er nådd eller fristen er passert.
 2. Åpne **Lader → Innstillinger** og se om **Prisstyring** er på. Da kan Power Guard vente på [rimeligere timer eller nye priser](./prices.md). Med prisstyring av teller en timeplan bakover fra fristen. Fire timer innen kl. 07.00 gir normalt start kl. 03.00.
-3. Brukte du **Tillatte ladetider** før oppdateringen? Hvis du ser **Bekreft ladeplanen under Lader**, gå gjennom tidene og prisvalget. Trykk **Bekreft ladeplan** i **Ladeplan** for å tillate automatisk lading igjen.
+3. Hvis du ser **Bekreft ladeplanen under Lader**, gå gjennom tidene og prisvalget. Trykk **Bekreft ladeplan** i **Ladeplan** for å tillate automatisk lading igjen.
 4. Sjekk at bilen er tilkoblet og godkjent for lading. Kontroller bilens egen tidsplan, batterigrense og eventuell kortgodkjenning. Se etter en manuell pause i Homey eller en Flow.
 
 ## Hva betyr ventemeldingen?

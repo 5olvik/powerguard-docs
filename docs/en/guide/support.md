@@ -6,6 +6,16 @@ import SupportActions from '../../.vitepress/theme/SupportActions.vue'
 
 <SupportActions />
 
+<div class="pg-short">
+
+1. [Describe the issue and when it happened.](#submit-a-support-case)
+2. [Decide whether to include a report.](#include-a-homey-report)
+3. [Use the case number to follow up.](#find-a-reply-or-add-information)
+
+<ExampleShot name="guide-support-en" size="796x384" alt="Report a problem under Troubleshooting and support." />
+
+</div>
+
 **Contact support** opens the Power Guard form in NorthGuard Support. You'll get a reply by email. If you already have a case, you can also reply to the email with your case number.
 
 ## Submit a support case
@@ -18,6 +28,8 @@ Open **More → Troubleshooting and support** in Power Guard. Choose **Report a 
 4. Choose **Send to support** to submit the case without logs. To include a report, follow the steps below before sending.
 
 ### Include a Homey report
+
+<ExampleShot name="guide-report-en" size="796x564" alt="Optional Homey report with settings and status selected and the preview button." marks="10,36,85" />
 
 Open **More → Troubleshooting and support → Report a problem** in Power Guard and fill in the form. If you already have a case, [add the report to it](#find-a-reply-or-add-information).
 
@@ -50,6 +62,8 @@ Select **Check submission** if available. Check your email and existing cases be
 
 Check the saved choice under **More → Troubleshooting and support**. It requires an App Store installation and separate consent on that Homey. For selected serious or recurring faults, PG can send a report to the developer via Homey. Homey includes app logs. Ordinary waiting does not trigger a report.
 
+::: details How often can PG send a report?
 PG attempts at most three reports in 24 hours and only one per issue and device in that period. Uncertain delivery blocks new automatic attempts. Choose **Report a problem** separately if you want a support reply.
 
 After an update, check the app version in Homey. Avoid uninstalling as a first troubleshooting step because it can erase app data.
+:::

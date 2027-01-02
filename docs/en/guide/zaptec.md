@@ -1,5 +1,13 @@
 # How do I set up Zaptec?
 
+<div class="pg-short">
+
+1. [Check access to the installation.](#connect-one-charger)
+2. [Add the charger and verify permissions.](#connect-one-charger)
+3. [Check shared limits for multiple chargers.](#multiple-chargers-on-one-installation)
+
+</div>
+
 Direct control requires version 1.12.0 or later of the Zaptec app in Homey. The charger must report charging status and let Homey change the installation current. Check that your Zaptec account has owner or service access to the installation.
 
 ## Connect one charger

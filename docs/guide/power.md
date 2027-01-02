@@ -1,5 +1,13 @@
 # Hold forbruket innenfor effektgrensen
 
+<div class="pg-short">
+
+1. [Kontroller effektgrensen i kW.](#velg-effektgrense)
+2. [Sjekk hvor mye PG tillater nå.](#hvorfor-endrer-tillatt-effekt-seg)
+3. [Se hva som holder enheten igjen.](#se-hvorfor-en-enhet-venter)
+
+</div>
+
 Power Guard bruker [husmåleren](./meter.md) til å avgjøre hvor mye strøm enhetene kan bruke samtidig. Kontroller at målingen oppdateres og at Power Guard kan [styre enhetene](./devices.md) du vil regulere.
 
 **kW** viser effekten akkurat nå. **kWh** viser hvor mye energi du har brukt over tid. En lader som trekker 4 kW i 15 minutter, bruker 1 kWh. Du trenger begge tallene for å forstå hvorfor ladeeffekten kan endre seg i løpet av en time.

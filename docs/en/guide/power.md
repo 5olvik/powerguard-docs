@@ -1,5 +1,13 @@
 # Keep consumption within your power limit
 
+<div class="pg-short">
+
+1. [Check the power limit in kW.](#choose-a-power-limit)
+2. [Check the current allowance.](#why-does-the-allowance-change)
+3. [Find what is holding back the device.](#see-why-a-device-is-waiting)
+
+</div>
+
 Power Guard uses the [household meter](./meter.md) to decide how much power devices can use at the same time. Check that readings are updating and Power Guard can [control your devices](./devices.md).
 
 **kW** measures power at a particular moment. **kWh** measures energy used over time. A charger drawing 4 kW for 15 minutes uses 1 kWh. Both figures help explain why charging power can change during an hour.

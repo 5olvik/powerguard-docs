@@ -4,6 +4,22 @@ import FlowExample from '../.vitepress/theme/FlowExample.vue'
 
 # Lag og kopier en varmeplan
 
+<div class="pg-links">
+
+[Det er kaldt i huset](./troubleshooting.md#det-blir-ikke-varmt) · [Feil temperatur](#hvorfor-viser-termostaten-en-annen-temperatur)
+
+</div>
+
+<div class="pg-short">
+
+1. [Velg ønsket temperatur per profil.](#still-inn-temperaturprofilene)
+2. [Lag en ukeplan for hele huset.](#lag-en-felles-ukeplan)
+3. [Tilpass ett rom om gangen ved behov.](#gi-ett-rom-andre-tider)
+
+<ExampleShot shot="heating" />
+
+</div>
+
 Vil du ha det varmere om morgenen og kjøligere om natten? En profil angir temperaturen for hver termostat. Ukeplanen bestemmer når huset bytter profil. [Legg til termostatene](./devices.md) først.
 
 ## Still inn temperaturprofilene
@@ -12,9 +28,11 @@ Vil du ha det varmere om morgenen og kjøligere om natten? En profil angir tempe
 2. Bruk **−** og **+** ved hver termostat for å stille inn **Profiltemperatur**. Velg deretter **Natt** og still inn nattemperaturene.
 3. Sjekk **Hjem → Aktiv modus** for å se hvilken profil som gjelder nå. Du kan redigere **Hjem**, **Natt**, **Borte** og **Ferie** uten å aktivere dem.
 
+::: details Opprett eller kopier en profil
 Under **Administrer profiler** kan du opprette opptil seks egne profiler. Velg navn, ikon, hvilke temperaturer du vil kopiere og hvordan profilen skal reagere på strømprisen.
 
 Vil du kopiere temperaturer til en eksisterende profil? Velg **målprofilen først**. Åpne **Administrer profiler**, velg kilden under **Kopier temperaturer fra** og trykk **Kopier temperaturer → Ja, kopier**. Dette erstatter temperaturene i målprofilen. Ukeplanen og prisvalgene beholdes.
+:::
 
 ## Lag en felles ukeplan
 
@@ -30,8 +48,6 @@ En tom mandag vil tømme alle dagene du merker. En dag uten tidspunkter gir inge
 I eksemplet bytter profilen til **Hjem** kl. 06:00 i Homeys tidssone. Skal rommet være varmt allerede da, kan du velge [forvarming før profilbytte](./holiday.md).
 
 Vil du bytte profil frem til neste tidspunkt i fellesplanen? Med tilstedeværelse av kan du åpne Power Guard-enheten i Homey og velge **Temperaturprofil**.
-
-<ExampleShot shot="heating" />
 
 ## Gi ett rom andre tider
 

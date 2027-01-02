@@ -1,5 +1,21 @@
 # How do I choose a primary and backup meter?
 
+<div class="pg-links">
+
+[Old meter readings](#if-the-readings-are-old) · [Meter alerts](./messages.md#meter)
+
+</div>
+
+<div class="pg-short">
+
+1. [Select a specific primary meter.](#select-a-primary-meter)
+2. [Optionally select a backup for the same home.](#add-a-backup)
+3. [Confirm with Enable backup.](#add-a-backup)
+
+<ExampleShot name="guide-meter-en" size="796x762" alt="Primary meter Tibber Pulse, backup meter Equalizer and the Enable backup button." marks="19,37,71" />
+
+</div>
+
 Power Guard uses a whole-home reading to determine how much power is available. Find the meter in Homey and check that it reports power in watts. A meter dedicated to a charger or water heater covers only part of your consumption.
 
 ## Select a primary meter

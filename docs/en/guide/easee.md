@@ -1,5 +1,13 @@
 # How do I set up Easee?
 
+<div class="pg-short">
+
+1. [Add Easee with dynamic charging.](#enable-direct-control)
+2. [Check who controls the charger.](#enable-direct-control)
+3. [Check Equalizer if charging waits.](#waiting-for-equalizer)
+
+</div>
+
 Use this guide when you’ve added the charger to Homey through the Easee app. If you paired it through [OCPP Bridge](./ocpp.md), follow that guide instead. Use one controller per physical charger.
 
 ## Enable direct control

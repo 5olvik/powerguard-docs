@@ -1,5 +1,13 @@
 # En dag med Power Guard
 
+<div class="pg-short">
+
+1. [Se hvordan badet blir varmt.](#morning)
+2. [Følg fordelingen av ledig effekt.](#evening)
+3. [Planlegg neste morgens lading.](#night)
+
+</div>
+
 En mandag skal badet være varmt fra morgenen, bilen skal lades og familien trenger varmtvann til kvelden. Slik kan du følge med i Power Guard. Bildene viser eksempler fra appen med fiktive målinger og priser.
 
 ## 06.00 · Morgen på badet {#morning}

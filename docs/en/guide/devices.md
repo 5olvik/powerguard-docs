@@ -1,5 +1,13 @@
 # Choose which devices Power Guard controls
 
+<div class="pg-short">
+
+1. [Open Devices → Controlled devices.](#add-or-remove-a-device)
+2. [Choose a room and select + Add.](#add-or-remove-a-device)
+3. [Check power control for the device.](#change-power-control)
+
+</div>
+
 Start with a device already available in Homey. You can add one device at a time and later change how Power Guard can reduce its power use.
 
 ## Add or remove a device

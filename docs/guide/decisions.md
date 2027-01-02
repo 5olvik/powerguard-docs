@@ -1,5 +1,15 @@
 # Slik tenker Power Guard
 
+<div class="pg-short">
+
+1. [Finn ut hvem som trenger strøm.](#hvem-far-strøm-først)
+2. [Prøv regnestykket for reservert effekt.](#example)
+3. [Sjekk hva som må til for ny start.](#restart)
+
+<ExampleShot shot="devices" />
+
+</div>
+
 Komfyren er på, berederen vil varme og bilen er koblet til. Hvorfor må bilen vente når huset fremdeles er under effektgrensen? Åpne **Mer → Styringsoversikt** og se hvilke enheter som trenger effekt samtidig.
 
 ## Hvem får strøm først?

@@ -1,5 +1,21 @@
 # Hvordan velger jeg hovedmåler og reservemåler?
 
+<div class="pg-links">
+
+[Husmålingen er gammel](#hvis-maledataene-er-gamle) · [Feilmeldinger](./messages.md#meter)
+
+</div>
+
+<div class="pg-short">
+
+1. [Velg en fast hovedmåler.](#velg-hovedmaler)
+2. [Velg eventuelt en reserve for samme hus.](#legg-til-en-reserve)
+3. [Bekreft med Aktiver reserve.](#legg-til-en-reserve)
+
+<ExampleShot name="guide-meter-no" size="796x722" alt="Hovedmåler Tibber Pulse, reservemåler Equalizer og knappen Aktiver reserve." marks="19,37,71" />
+
+</div>
+
 Power Guard trenger en måling av hele boligens forbruk for å vite hvor mye effekt som er ledig. Finn måleren i Homey og sjekk at den viser effekt i watt. Måleren til én lader eller bereder dekker bare en del av forbruket.
 
 ## Velg hovedmåler

@@ -1,5 +1,21 @@
 # How do I set up EV charging?
 
+<div class="pg-links">
+
+[Why isn’t my car charging?](./charging-paused.md) · [Wrong battery level](#battery-updates)
+
+</div>
+
+<div class="pg-short">
+
+1. [Set a target and deadline in Charge plan.](#choose-the-charger-and-target)
+2. [Select the car for a percentage target.](#battery-percentage)
+3. [Check when the reading updates.](#battery-updates)
+
+<ExampleShot shot="charging" marks="16,33,64" />
+
+</div>
+
 With a charger in Homey, you can plan in hours or kWh. To charge to a percentage, Power Guard also needs a battery reading.
 
 ## Choose the charger and target
@@ -23,6 +39,8 @@ Both plans stop at the target or deadline, whichever comes first.
 2. Confirm **Use this battery for charging** if prompted. If the plan still shows hours or kWh, select **Use battery source**.
 3. Check that **Battery size** matches the car’s usable capacity in kWh. Set **Charge to**, for example to 80%. Check the car’s own charging limit too.
 
+**Estimated charging time** depends on current limits, how many phases the car uses and charging losses. A lower actual charging rate can make it take longer.
+
 ### When does the battery percentage update? {#battery-updates}
 
 With the car as the battery source, Power Guard normally reads the percentage from Homey **every 15 minutes while charging**. The charge plan may therefore show an older value than Homey. PG can also read the percentage when you plug in and when PG starts.
@@ -33,9 +51,7 @@ With **Battery via Flow**, PG receives the percentage when the Flow runs. You do
 
 On **Home**, **Battery now** shows the last known percentage. Check the age of the reading under **Charging data**. Without recent battery data, Power Guard may use saved fallback hours.
 
-Does the reading go stale before overnight charging? [Set up one Flow per car](./flows.md#battery) in the PG 1.4.27 preview. When you select the car as the battery source on another charger, the Flow follows it. See also [1.4.26](./flows.md#battery-legacy) and [reporting a percentage via a Flow tag](./flows.md#battery-report).
-
-<ExampleShot shot="charging" />
+Does the reading go stale before overnight charging? [Set up one Flow per car](./flows.md#battery). When you select the car as the battery source on another charger, the Flow follows it. See also [reporting a percentage via a Flow tag](./flows.md#battery-report).
 
 ## When does charging start?
 
@@ -48,7 +64,7 @@ Open **Charger → Settings** for the right charger.
 
 With [solar charging](./solar.md), you can also let the car wait for surplus production.
 
-**Did you use Allowed charging times?** Power Guard converts older time windows into a deadline and duration where possible. Conflicting times, special days or previous minimum charging settings can put automatic charging on hold. Check the target, deadline and price control, then select **Confirm plan** under **Charge plan** if prompted.
+See **Confirm plan**? Check the target, deadline and price control before confirming. Automatic charging may wait for confirmation.
 
 ## Two cars sharing available power
 
@@ -66,6 +82,7 @@ Turn off **Charge now** to return to the plan. The button also switches off afte
 
 With direct control, Power Guard sends commands to the charger. Select **Charger → Settings → Flow-controlled charger** only if you need your own Flows and the option is available. You can report battery percentage by Flow with either control method.
 
+::: details Control charging current with your own Flows
 Create three [Flows](./flows.md) for dynamic charging. Filter each by the exact **Charger name**.
 
 | Power Guard trigger | Action in the charger app |
@@ -79,6 +96,7 @@ For starts and current changes, check and pass on **Command ID** and **Command e
 Send fresh readings with **Report charging power in watts**, including 0 W when charging stops. For kWh plans, Power Guard needs a new reading about once a minute, even if the value stays the same.
 
 Use **Report charging power and optional current** if you have amps and watts from the same observation. Use **Report EV connection status** for cable changes. Report actual readings, including zero at a stop. Never send the current limit or repeat a stale observation as a new measurement.
+:::
 
 ### Inspect or test the setup
 

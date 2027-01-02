@@ -1,5 +1,13 @@
 # How do I set up Futurehome Charge?
 
+<div class="pg-short">
+
+1. [Find the charger in the Futurehome app.](#use-the-futurehome-app)
+2. [Check Flows permission.](#if-access-is-denied)
+3. [Using OCPP? Check the model.](#if-the-charger-came-from-ocpp-bridge)
+
+</div>
+
 First check which app added the charger to Homey. Follow the steps below if it came from the Futurehome app. If it came from OCPP Bridge, go to [OCPP Bridge setup](./ocpp.md).
 
 ## Use the Futurehome app

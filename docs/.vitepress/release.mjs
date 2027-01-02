@@ -1,5 +1,5 @@
 export const release = {
-  version: '1.4.26',
+  version: '1.4.27',
   checked: '2027-01-02',
   preview: true,
   base: '/powerguard-docs/'

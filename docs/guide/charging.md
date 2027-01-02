@@ -1,5 +1,21 @@
 # Hvordan setter jeg opp elbillading?
 
+<div class="pg-links">
+
+[Hvorfor lader ikke bilen?](./charging-paused.md) · [Feil batteriprosent](#battery-updates)
+
+</div>
+
+<div class="pg-short">
+
+1. [Sett mål og frist i Ladeplan.](#velg-lader-og-mal)
+2. [Velg bil ved lading til prosent.](#batteriprosent)
+3. [Sjekk når prosenten oppdateres.](#battery-updates)
+
+<ExampleShot shot="charging" marks="16,33,64" />
+
+</div>
+
 Med en lader i Homey kan du planlegge i timer eller kWh. For å lade til en bestemt prosent trenger Power Guard også bilens batterinivå.
 
 ## Velg lader og mål
@@ -23,6 +39,8 @@ Begge planene stopper ved målet eller fristen, avhengig av hva som kommer førs
 2. Bekreft **Bruk batteriet til lading** hvis du blir spurt. Viser planen fortsatt timer eller kWh, trykk **Bruk batterikilde**.
 3. Sjekk at **Batteristørrelse** er bilens brukbare kapasitet i kWh. Sett **Lad til**, for eksempel 80 %. Sjekk også bilens egen ladegrense.
 
+**Anslått ladetid** avhenger av strømgrensene, hvor mange faser bilen bruker og ladetap. Ved lavere faktisk ladeeffekt kan det ta lengre tid.
+
 ### Når oppdateres batteriprosenten? {#battery-updates}
 
 Med bilen som batterikilde leser Power Guard normalt batteriprosenten fra Homey **hvert 15. minutt under lading**. Ladeplanen kan derfor vise en eldre verdi enn Homey. PG kan også lese prosenten ved tilkobling og når appen starter.
@@ -33,9 +51,7 @@ Med **Batteri via Flow** får PG prosenten når Flowen kjører. Da trenger du ik
 
 På **Hjem** viser **Batteri nå** siste kjente prosent. Sjekk alderen under **Ladedata**. Uten oppdaterte batteridata kan Power Guard bruke lagrede reservetimer.
 
-Blir prosenten gammel før nattlading? [Sett opp én Flow per bil](./flows.md#battery) i forhåndsvisningen av PG 1.4.27. Velger du bilen som batterikilde på en annen lader, følger Flowen med. Se også oppsettet for [1.4.26](./flows.md#battery-legacy) og [rapportering med en Flow-tag](./flows.md#battery-report).
-
-<ExampleShot shot="charging" />
+Blir prosenten gammel før nattlading? [Sett opp én Flow per bil](./flows.md#battery). Velger du bilen som batterikilde på en annen lader, følger Flowen med. Se også oppsettet for [rapportering med en Flow-tag](./flows.md#battery-report).
 
 ## Når starter ladingen?
 
@@ -48,7 +64,7 @@ Uten batterikilde, lagrede valg eller fellesverdier fra Flow er utgangspunktet �
 
 Med [solstyrt lading](./solar.md) kan du i tillegg la bilen vente på soloverskudd.
 
-**Har du brukt Tillatte ladetider?** Power Guard gjør om tidligere tidsvinduer til frist og varighet der det er mulig. Ved motstridende tider, egne regler for bestemte dager eller tidligere minimumslading kan automatisk lading vente. Sjekk mål, frist og prisstyring, og trykk **Bekreft ladeplan** under **Ladeplan** når knappen vises.
+Ser du **Bekreft ladeplan**? Kontroller mål, frist og prisstyring før du bekrefter. Automatisk lading kan vente på bekreftelsen.
 
 ## To biler deler ledig effekt
 
@@ -66,6 +82,7 @@ Slå av **Lad nå** for å gå tilbake til planen. Knappen slås også av når b
 
 Ved direkte styring sender Power Guard kommandoene til laderen. Velg **Lader → Innstillinger → Flyt-styrt lader** bare hvis du trenger egne Flows og valget finnes. Du kan rapportere batteriprosent via Flow uavhengig av styringsmåten.
 
+::: details Sett opp strømstyring med egne Flows
 Lag tre [Flows](./flows.md) for dynamisk lading. Filtrer hver på nøyaktig **Ladernavn**.
 
 | Når Power Guard melder | Handling i laderappen |
@@ -79,6 +96,7 @@ Ved start og endring må du sjekke og videreføre **Ordre-ID** og **Ordre utløp
 Send ferske målinger med **Rapporter ladeeffekt i watt**, også 0 W ved stopp. For kWh-planer trenger Power Guard en ny måling omtrent hvert minutt, også når verdien er uendret.
 
 Med **Rapporter ladeeffekt med valgfri strømmåling** kan du levere ampere og watt fra samme avlesning. Bruk **Rapporter om bilen er tilkoblet** når kabelstatus endres. Send faktisk målt verdi, også null ved stopp. Ikke send strømgrensen eller gjenta en gammel avlesning som en ny måling.
+:::
 
 ### Kontroller eller test oppsettet
 

@@ -6,11 +6,9 @@ import FlowExample from '../../.vitepress/theme/FlowExample.vue'
 
 [Refresh the car](#battery) · [Battery via Flow](#battery-report) · [Thermostat](#control-one-thermostat-with-two-flows) · [Open window](./heating.md#window) · [Reserve capacity](#reserve) · [All Flow cards](./flow-cards.md)
 
-## Refresh the battery reading with one Flow per car {#battery}
+<div class="flow-anchor" id="battery-legacy"></div>
 
-::: info PG 1.4.27 preview
-Only see **EV battery level is overdue for an update**? Follow the [instructions for the older card](#battery-legacy).
-:::
+## Refresh the battery reading with one Flow per car {#battery}
 
 Use this Flow if your car stays plugged in for hours before charging starts and Homey shows an old battery percentage. The car app must provide a status refresh action. If it already keeps the reading current, you usually don't need a Flow.
 
@@ -39,7 +37,7 @@ Use this Flow if your car stays plugged in for hours before charging starts and 
 
 If you move the Leaf from the garage to another charger, just change **Battery source** in the charge plans. Select **None** or the correct car on the old charger and **Leaf** on the new one. Keep the Flow as it is. PG uses your selection to identify the connected car. If you select the same car on two chargers, both can request updates and share the car's waiting interval.
 
-Can't find the car under **When**? Check that you selected it as the battery source on an active charger in PG. If this card still shows a **charger name** from an earlier preview, edit it once, select the car and save. Check that **Then** still targets the same car.
+Can't find the car under **When**? Check that you selected it as the battery source on an active charger in PG. Check that **Then** uses the same car. Avoid multiple Flows requesting the same update.
 
 ### When does PG request an update?
 
@@ -71,12 +69,6 @@ Skip this if you have selected the car as the battery source in PG. If your car 
 Check **Charging data** the next time the car reports. If the app also needs a request to fetch a new reading, create a separate [refresh Flow](#battery). In the **Car** field, select the **charger name (Flow)**.
 
 A percentage alone cannot identify the car. If you switch chargers, update the selected charger in these Flows.
-
-### Move from two Flows to one {#battery-legacy}
-
-In PG 1.4.26, choose **EV battery level is overdue for an update** under **When**. For both checks, use two Flows with the same charger, minutes and refresh action. Select **When plugged in** in one and **During charging** in the other. The latter waits for actual power draw throughout the interval.
-
-Saved Flows still work in the new version. When switching to the new card, disable the car's old refresh Flows to avoid duplicate requests.
 
 <div class="flow-anchor" id="styr-en-termostat-med-to-flows"></div>
 
@@ -114,14 +106,12 @@ Create a separate Flow with these **Power Guard** cards.
 
 If the profile changes to Away after ten minutes, the temporary setpoint ends then. If you set 18 °C in the Away profile, that becomes the starting point for heating control again. This card also clears an indefinite temperature hold on the same thermostat.
 
-## Update older Flow cards
-
-See [older cards in saved Flows](./flow-cards.md#legacy) when editing an existing Flow.
+## Choose cards for a new Flow {#update-older-flow-cards}
 
 - Use **Set temperature profile** and **Active temperature profile is** for built-in and custom profiles. If you deleted a profile, choose a replacement in the Flow.
 - Use **Set Power Guard** or **Set Heat Plan** and select on or off in the card.
 - Choose the same charger in **Charge now** and **Cancel Charge now**. Selecting **All chargers** when cancelling clears only the shared request. End requests started on **Home** from **Home**. [Read about charging](./charging.md).
-- Choose price control for each thermostat under **Heat → Temperatures**. The old shared heating price card has been retired. For Høiax, use [hot water control](./hot-water.md) in place of the old program trigger.
+- Choose price control for each thermostat under **Heat → Temperatures**. Use [Hot water](./hot-water.md) for Høiax.
 
 ## If nothing happens
 

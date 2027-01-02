@@ -1,8 +1,24 @@
 # Vern og regulering
 
+<div class="pg-links">
+
+[Hva betyr varselet?](./messages.md) · [Hvorfor venter enheten?](./overview.md)
+
+</div>
+
+<div class="pg-short">
+
+1. [Les grensene for varsel og utkobling.](#power)
+2. [Sjekk husmålingen og fasene.](#meter)
+3. [Se når enheten kan starte igjen.](#restore)
+
+</div>
+
 Åpne **Mer → Power Guard-oppsett → Vern og regulering**. Hvis en enhet venter, start med **Mer → Styringsoversikt** og trykk på enheten. Se deretter hva som skjedde i **Mer → Hendelseslogg**. Ett vern kan fortsatt holde igjen enheten etter at et annet har sluppet.
 
 ## Husets effekt {#power}
+
+<ExampleShot name="guide-protection-no" size="788x694" alt="Husets effekt viser 300 sekunder før varsel og 600 sekunder før full utkobling." marks="50,77" />
 
 Power Guard regulerer forbruket med én gang det er behov. To ekstra tidsgrenser gjelder når målingene bekrefter at huset fortsetter å bruke for mye.
 
@@ -24,7 +40,9 @@ Ved full utkobling prøver PG å stanse styrbare laster. Unntak, minste driftsti
 
 **HAN rapporterer ikke L2** er bare beregnet for bekreftet 230 V IT med tre ledere der måleren mangler L2. PG bruker L1 + L3 som et øvre anslag med det eldste av de to tidspunktene. En reell L2-måling har forrang. Anslaget kan begrense en start eller økning. Bare målt strøm kan utløse fasevernet.
 
+::: details Ventetid med to målere
 Har du to målere, kan et nytt livstegn fra hovedmåleren utsette byttet med inntil 60 sekunder ekstra ved standardinnstillingene når målerne er enige og forbruket er innenfor grensen. Effektøkninger venter i mellomtiden. Manglende fasedata i 60 sekunder kan gi et eget pushvarsel også når wattmålingen er i orden.
+:::
 
 ## Når må ladingen ta pause? {#charging}
 

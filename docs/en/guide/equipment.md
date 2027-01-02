@@ -1,5 +1,13 @@
 # Which devices does Power Guard support?
 
+<div class="pg-short">
+
+1. [Find a meter for your whole home.](#meters)
+2. [Check how to control your charger.](#chargers)
+3. [Verify the devices in Homey.](#check)
+
+</div>
+
 To manage a [household power limit](./power.md), you need a whole-home meter and at least one device Power Guard can control. Already have a meter and a charger in Homey? Start with EV charging and add heating later.
 
 The brands below are examples. The features available depend on your model and what its Homey app lets you measure and control.
@@ -35,7 +43,7 @@ An ordinary on/off relay without a power meter is excluded from power control by
 
 ## Water heaters {#hot-water}
 
-**Høiax Connected** uses the official myUplink app. The older unofficial Høiax app is unsupported. Choose whether Power Guard controls the tank or just displays readings.
+**Høiax Connected** uses the official myUplink app. Choose whether Power Guard controls the tank or just displays readings.
 
 **Relay-controlled heaters** can switch on and off without a dedicated power meter. The heater’s thermostat regulates water temperature. If you use a **Fibaro Smart Implant** with an external probe, choose the input reporting the connected probe’s temperature. See [water heater and tank probe setup](./hot-water.md).
 

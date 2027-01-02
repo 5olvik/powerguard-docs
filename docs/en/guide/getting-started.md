@@ -1,12 +1,28 @@
 # Get started with Power Guard
 
-With a whole-home meter and one controllable device you can see how Power Guard (PG) shares the available power. Add the meter and equipment to Homey through their suppliers’ apps first.
+<div class="pg-links">
 
-<ReleaseNote install />
+[Already using PG and need help?](./troubleshooting.md#guide)
+
+</div>
+
+<div class="pg-short">
+
+1. [Install PG and open settings.](#install-and-open-the-wizard)
+2. [Select a meter, agreement and devices.](#complete-the-four-steps)
+3. [Check that the readings on Home change.](#check-that-it-works)
+
+<ExampleShot shot="house" />
+
+</div>
+
+With a whole-home meter and one controllable device you can see how Power Guard (PG) shares the available power. Add the meter and equipment to Homey through their suppliers’ apps first.
 
 Wondering if it will work in your home? Check [supported equipment](./equipment.md) and explore [a day with Power Guard](./a-day.md).
 
 ## Install and open the wizard
+
+<ReleaseNote install />
 
 1. Follow the Homey App Store link above, select your Homey and install **Power Guard**.
 2. Find Power Guard under **Apps** in Homey and open its app settings. Select **Get started** when the startup wizard appears.

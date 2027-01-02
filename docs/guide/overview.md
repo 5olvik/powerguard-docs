@@ -1,5 +1,13 @@
 # Hvorfor venter enheten?
 
+<div class="pg-short">
+
+1. [Les Hva skjer nå? på Hjem.](#følg-en-beslutning)
+2. [Trykk på enheten i Styringsoversikt.](#følg-en-beslutning)
+3. [Sammenlign behov og ledig effekt.](#capacity)
+
+</div>
+
 Bruk **Hjem** for et raskt svar. Gå til **Mer → Styringsoversikt** når du vil se hvilke enheter som bruker eller har fått reservert kapasitet.
 
 ## Følg en beslutning

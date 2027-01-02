@@ -39,9 +39,12 @@ const tasks=[
           <p>{{t('Power Guard fordeler ledig effekt mellom elbillading, varme og varmtvann i hjemmet ditt.', 'Power Guard shares the power available in your home between EV charging, heating and hot water.')}}</p>
           <div class="pg-buttons">
             <a :href="guide('getting-started')" class="pg-start">{{t('Kom i gang','Get started')}} <SymbolIcon name="arrow"/></a>
-            <a :href="appLink(lang==='en')">{{t('Installer i Homey','Install on Homey')}} <SymbolIcon name="out"/></a>
+            <a :href="guide('troubleshooting')+'#guide'">{{t('Jeg trenger hjelp','I need help')}} <SymbolIcon name="arrow"/></a>
           </div>
-          <a class="pg-equipment" :href="guide('equipment')">{{t('Se støttet utstyr','Check supported equipment')}} <SymbolIcon name="arrow"/></a>
+          <div class="pg-more-links">
+            <a class="pg-equipment" :href="guide('equipment')">{{t('Se støttet utstyr','Supported devices')}} <SymbolIcon name="arrow"/></a>
+            <a class="pg-equipment" :href="appLink(lang==='en')">{{t('Installer i Homey','Install on Homey')}} <SymbolIcon name="out"/></a>
+          </div>
         </div>
         <div class="pg-house">
           <picture>
@@ -65,6 +68,7 @@ const tasks=[
         </a>
       </div>
       <div class="pg-quick">
+        <a :href="guide('messages')">{{t('Hva betyr varselet?', 'What does this alert mean?')}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('charging-paused')">{{t('Hvorfor lader ikke bilen?','Why isn’t my car charging?')}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('decisions')">{{t('Slik tenker Power Guard','How Power Guard decides')}} <SymbolIcon name="arrow"/></a>
         <a :href="guide('glossary')">{{t(...titles.get('glossary'))}} <SymbolIcon name="arrow"/></a>
@@ -92,7 +96,7 @@ const tasks=[
     <LeagueFeature />
     <footer><div class="pg-wrap pg-row">
       <a :href="guide('news')">Power Guard {{release.version}} · {{t('Nyheter','What’s new')}}</a>
-      <a v-if="release.preview" :href="appLink(lang==='en',true)">{{t('Se testversjonen','View test version')}} <SymbolIcon name="out"/></a>
+      <a v-if="release.preview" :href="appLink(lang==='en',true)">{{t('Homeys testkanal','Homey test channel')}} <SymbolIcon name="out"/></a>
       <a :href="guide('troubleshooting')">{{t('Feilsøking','Troubleshooting')}}</a>
       <a :href="contactForm" target="_blank" rel="noopener noreferrer">{{t('Kontakt support privat','Get private support')}} <SymbolIcon name="out"/></a>
     </div></footer>

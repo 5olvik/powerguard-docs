@@ -4,12 +4,24 @@ export const questions = {
       "title": "Hva trenger du hjelp med?",
       "options": [
         [
-          "Lading kommer ikke i gang",
+          "Bilen lader ikke",
           "charging"
         ],
         [
-          "Varmtvannet venter",
+          "Det er kaldt i huset",
+          "heat"
+        ],
+        [
+          "Jeg har ikke varmtvann",
           "water"
+        ],
+        [
+          "Jeg mangler strømpriser",
+          "prices"
+        ],
+        [
+          "Batteriprosenten er feil",
+          "battery"
         ],
         [
           "Jeg vil forstå strømforbruket",
@@ -25,15 +37,27 @@ export const questions = {
       "title": "What do you need help with?",
       "options": [
         [
-          "Charging does not start",
+          "My car isn’t charging",
           "charging"
         ],
         [
-          "Hot water is waiting",
+          "My home is cold",
+          "heat"
+        ],
+        [
+          "I have no hot water",
           "water"
         ],
         [
-          "Understand electricity consumption",
+          "Electricity prices are missing",
+          "prices"
+        ],
+        [
+          "The battery reading is wrong",
+          "battery"
+        ],
+        [
+          "Understand electricity use",
           "usage"
         ],
         [
@@ -89,8 +113,12 @@ export const questions = {
   },
   "water": {
     "no": {
-      "title": "Hva vil du forstå?",
+      "title": "Hva ser du på berederkortet?",
       "options": [
+        [
+          "Berederen varmer ikke eller viser 0 W",
+          "coldWater"
+        ],
         [
           "Forskjellen på prisstrategiene",
           "savings"
@@ -106,8 +134,12 @@ export const questions = {
       ]
     },
     "en": {
-      "title": "What would you like to understand?",
+      "title": "What do you see on the heater card?",
       "options": [
+        [
+          "The heater is off or shows 0 W",
+          "coldWater"
+        ],
         [
           "Difference between price strategies",
           "savings"
@@ -178,6 +210,10 @@ export const questions = {
         [
           "Flow eller widget",
           "flowSetup"
+        ],
+        [
+          "Homey API-nøkkel",
+          "access"
         ]
       ]
     },
@@ -199,6 +235,118 @@ export const questions = {
         [
           "A Flow or widget",
           "flowSetup"
+        ],
+        [
+          "Homey API key",
+          "access"
+        ]
+      ]
+    }
+  },
+  "heat": {
+    "no": {
+      "title": "Hvor mangler du varme?",
+      "options": [
+        [
+          "I ett rom, for eksempel på badet",
+          "oneRoom"
+        ],
+        [
+          "I flere rom samtidig",
+          "manyRooms"
+        ],
+        [
+          "Når jeg kommer hjem fra ferie",
+          "afterHoliday"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Where is it cold?",
+      "options": [
+        [
+          "In one room, such as the bathroom",
+          "oneRoom"
+        ],
+        [
+          "In several rooms",
+          "manyRooms"
+        ],
+        [
+          "When I return from holiday",
+          "afterHoliday"
+        ]
+      ]
+    }
+  },
+  "battery": {
+    "no": {
+      "title": "Hvor ser du feil prosent?",
+      "options": [
+        [
+          "Homey viser mer enn ladeplanen",
+          "pgBattery"
+        ],
+        [
+          "Også i bilappen i Homey",
+          "carBattery"
+        ],
+        [
+          "Jeg sender prosenten via Flow",
+          "viaFlow"
+        ]
+      ]
+    },
+    "en": {
+      "title": "Where is the reading wrong?",
+      "options": [
+        [
+          "Homey is more up to date than the plan",
+          "pgBattery"
+        ],
+        [
+          "In the car app in Homey too",
+          "carBattery"
+        ],
+        [
+          "I send the percentage through a Flow",
+          "viaFlow"
+        ]
+      ]
+    }
+  },
+  "prices": {
+    "no": {
+      "title": "Hva mangler?",
+      "options": [
+        [
+          "Prisgrafen er tom",
+          "chart"
+        ],
+        [
+          "Nettleien eller totalprisen",
+          "tariff"
+        ],
+        [
+          "Jeg finner ikke prisenheten",
+          "source"
+        ]
+      ]
+    },
+    "en": {
+      "title": "What is missing?",
+      "options": [
+        [
+          "The chart is empty",
+          "chart"
+        ],
+        [
+          "Grid charges or the total price",
+          "tariff"
+        ],
+        [
+          "I can’t find the price device",
+          "source"
         ]
       ]
     }
@@ -207,14 +355,14 @@ export const questions = {
 
 export const answers = {
   "capacity": {
-    "guide": "decisions#example",
+    "guide": "overview#capacity",
     "no": {
-      "title": "Kapasitet må vurderes før lading kan økes.",
+      "title": "Sjekk hvor mye effekt bilen mangler.",
       "text": "PG må ha plass til lading innen husets effekt- og eventuelle fasegrenser. Se Styringsoversikt for den aktuelle begrensningen. En lav pris betyr ikke automatisk ledig kapasitet.",
       "route": "Mer → Styringsoversikt"
     },
     "en": {
-      "title": "Capacity must be checked before charging can increase.",
+      "title": "Check how much more power the car needs.",
       "text": "PG needs room within household power and any phase limits. Check Control overview for the current limitation. A low price does not automatically mean spare capacity.",
       "route": "More → Control overview"
     }
@@ -377,6 +525,155 @@ export const answers = {
       "title": "Find the card for what you want to achieve.",
       "text": "Use the card list for automations. To see power, prices or consumption on a dashboard, open the widget guide.",
       "route": "Homey → Flow"
+    }
+  },
+  "oneRoom": {
+    "guide": "heating#resume",
+    "no": {
+      "title": "Sammenlign målt og valgt temperatur.",
+      "text": "Sjekk temperaturen i aktiv profil og om rommet har en egen plan, rompause eller overstyring. Trykk på termostaten i Styringsoversikt hvis den venter.",
+      "route": "Varme → Temperaturer"
+    },
+    "en": {
+      "title": "Compare actual and target temperatures.",
+      "text": "Check the active profile and look for a room schedule, pause or override. If the thermostat is waiting, select it in Control overview.",
+      "route": "Heat → Temperatures"
+    }
+  },
+  "manyRooms": {
+    "guide": "troubleshooting#det-blir-ikke-varmt",
+    "englishGuide": "troubleshooting#heating-doesn-t-come-on",
+    "no": {
+      "title": "Sjekk aktiv profil først.",
+      "text": "Se om Ferie, Borte eller Natt gjelder. Åpne Styringsoversikt og sjekk om effektgrensen eller et vern holder igjen varmen.",
+      "route": "Hjem → Aktiv modus"
+    },
+    "en": {
+      "title": "Check the active profile first.",
+      "text": "Look for Holiday, Away or Night. Open Control overview to check whether a power limit or protection is delaying heating.",
+      "route": "Home → Active mode"
+    }
+  },
+  "afterHoliday": {
+    "guide": "holiday#hvis-varmen-uteblir",
+    "englishGuide": "holiday#if-heating-does-not-start",
+    "no": {
+      "title": "Kontroller tidspunktet for hjemkomst.",
+      "text": "Sjekk dato, klokkeslett og valgte rom. Se etter planlagt start og om Ferie fortsatt er aktiv.",
+      "route": "Varme → Forvarming"
+    },
+    "en": {
+      "title": "Check your planned arrival.",
+      "text": "Verify the date, time and selected rooms. Check the planned start and whether Holiday is still active.",
+      "route": "Heat → Preheating"
+    }
+  },
+  "coldWater": {
+    "guide": "hot-water#hvis-vvb-ikke-varmer",
+    "englishGuide": "hot-water#if-the-water-stays-cold",
+    "no": {
+      "title": "Sjekk om berederen venter eller er avslått.",
+      "text": "Se etter prispause eller effektbegrensning. Kontroller rapportert program for Høiax eller av/på-status for releet i Homey. Null watt alene forteller ikke om vannet er varmt.",
+      "route": "Varme → Varmtvann"
+    },
+    "en": {
+      "title": "Check whether the heater is waiting or off.",
+      "text": "Look for a price pause or power limit. Check the reported Høiax program or the relay status in Homey. Zero watts alone cannot tell you if the water is hot.",
+      "route": "Heat → Hot water"
+    }
+  },
+  "pgBattery": {
+    "guide": "charging#battery-updates",
+    "no": {
+      "title": "PG leser normalt hvert kvarter under lading.",
+      "text": "Når bilen er batterikilde, kan verdien derfor ligge etter Homey. Sjekk alderen under Ladedata og at riktig bil er valgt i Ladeplan.",
+      "route": "Lader → Ladedata"
+    },
+    "en": {
+      "title": "PG normally checks every 15 minutes while charging.",
+      "text": "With a car as the source, the plan can lag behind Homey. Check the reading age in Charging data and the selected car in Charge plan.",
+      "route": "Charger → Charging data"
+    }
+  },
+  "carBattery": {
+    "guide": "flows#battery",
+    "no": {
+      "title": "Begynn med bilappen.",
+      "text": "Hvis verdien er gammel i Homey, kan PG lese samme prosent igjen. Har bilappen en handling for å hente ny status, kan du bruke én Flow per bil.",
+      "route": "Homey → Enheter → bilen"
+    },
+    "en": {
+      "title": "Start with the car app.",
+      "text": "If Homey has an old reading, PG may read the same value again. If the app offers a status refresh action, you can use one Flow per car.",
+      "route": "Homey → Devices → car"
+    }
+  },
+  "viaFlow": {
+    "guide": "flows#battery-report",
+    "no": {
+      "title": "Kontroller taggen og laderen.",
+      "text": "Velg Batteri via Flow i ladeplanen. Kontroller at Flowen rapporterer batteriprosenten til riktig lader. PG får verdien når Flowen kjører.",
+      "route": "Lader → Ladeplan → Batterikilde"
+    },
+    "en": {
+      "title": "Check the tag and charger.",
+      "text": "Select Battery via Flow in the plan. Check that the Flow reports the percentage to the right charger. PG receives it when the Flow runs.",
+      "route": "Charger → Charge plan → Battery source"
+    }
+  },
+  "chart": {
+    "guide": "prices#hvis-prisdata-mangler",
+    "englishGuide": "prices#if-price-data-is-missing",
+    "no": {
+      "title": "Trykk Oppdater under Strømpris.",
+      "text": "Se om priskilden i Homey har verdier for dagens timer eller kvarter. Sjekk deretter valgt kilde i PG.",
+      "route": "Hjem → Strømpris"
+    },
+    "en": {
+      "title": "Refresh the price chart.",
+      "text": "Check whether the source in Homey has prices for today’s hours or quarters. Then check the selected source in PG.",
+      "route": "Home → Electricity price"
+    }
+  },
+  "tariff": {
+    "guide": "prices#legg-til-nettleie-en-gang",
+    "englishGuide": "prices#include-grid-charges-once",
+    "no": {
+      "title": "Sjekk hva priskilden inkluderer.",
+      "text": "Kontroller nettavtale og avgifter. Legg bare til kostnader som mangler hos priskilden, og se etter en forespørsel om bekreftelse.",
+      "route": "Mer → Priser og nettleie → Nettleie"
+    },
+    "en": {
+      "title": "Check what the source includes.",
+      "text": "Review the grid tariff and taxes. Only add costs missing from the source and look for a confirmation request.",
+      "route": "More → Prices and grid tariff"
+    }
+  },
+  "source": {
+    "guide": "prices#velg-priskilde",
+    "englishGuide": "prices#choose-a-price-source",
+    "no": {
+      "title": "Sjekk kilden i Homey.",
+      "text": "Bruker du Power by the Hour, må prisenheten ligge på samme Homey. For Homey Energy, kontroller strømavtale og prisområde.",
+      "route": "Mer → Priser og nettleie"
+    },
+    "en": {
+      "title": "Check your source in Homey.",
+      "text": "For Power by the Hour, the price device needs to be on the same Homey. For Homey Energy, check the contract and price area.",
+      "route": "More → Prices and grid tariff"
+    }
+  },
+  "access": {
+    "guide": "notifications#api-key",
+    "no": {
+      "title": "Åpne my.homey.app og velg riktig Homey.",
+      "text": "Velg Innstillinger → API-nøkler → Ny API-nøkkel. Gi bare nødvendig tilgang og lagre nøkkelen i PG. Del aldri nøkkelen med support.",
+      "route": "Mer → Power Guard-oppsett → Felles Homey API-nøkkel"
+    },
+    "en": {
+      "title": "Open my.homey.app and select your Homey.",
+      "text": "Go to Settings → API Keys → New API Key. Grant only the permissions you need and save the key in PG. Never share the key with support.",
+      "route": "More → Power Guard setup → Shared Homey API key"
     }
   }
 }

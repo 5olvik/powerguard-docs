@@ -1,5 +1,13 @@
 # How do I charge my car with surplus solar power?
 
+<div class="pg-short">
+
+1. [Check production, import and export.](#confirm-your-readings)
+2. [Select a solar mode for the charger.](#choose-a-solar-mode-for-each-charger)
+3. [Find out why the car is waiting.](#why-is-the-car-waiting-in-bright-sunshine)
+
+</div>
+
 You need solar production readings in Homey, a main meter that measures both imports and exports, and a charger with adjustable current. A home battery can also export power. Power Guard uses separate production readings to work out the solar surplus.
 
 ## Confirm your readings

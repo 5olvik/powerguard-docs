@@ -1,5 +1,13 @@
 # Add widgets and check energy history
 
+<div class="pg-short">
+
+1. [Add a widget to your dashboard.](#add-a-widget-in-homey)
+2. [Select devices for the house view.](#show-a-custom-group-in-house-overview)
+3. [Compare energy use across days.](#history)
+
+</div>
+
 Choose **Power Guard** to see current household power or **Energy Overview** to track energy use in kWh. You need a Homey dashboard for widgets. You can also [check history directly in the app](#history).
 
 ## Add a widget in Homey

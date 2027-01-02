@@ -6,6 +6,7 @@ import { contactForm, portal } from '../docs/.vitepress/support.mjs'
 import { chapters } from '../docs/.vitepress/chapters.mjs'
 
 import { questions, answers } from '../docs/.vitepress/theme/troubleshooting.js'
+import { searchTerms } from '../docs/.vitepress/theme/search-terms.js'
 import { examples } from '../docs/.vitepress/theme/flow-examples.js'
 
 const { base, version } = release
@@ -41,7 +42,7 @@ if (!/^\/[a-z0-9-]+\/$/.test(base)) error('Invalid project base')
 for (const file of files) {
   if (/(^|\/)(?:CNAME|\.env.*|env\.json|\.git|.*\.(?:log|pem|map|key|md))$/i.test(file)) error('Unexpected output: ' + file)
   if (!file.endsWith('.html')) continue
-  const page = { ids: new Set(), sections: [], flows: [], refs: [], mainLinks: new Set(), supportLinks: [], headings: 0, words: 0, lang: '' }
+  const page = { ids: new Set(), sections: [], messages: [], flows: [], refs: [], mainLinks: new Set(), supportLinks: [], headings: 0, words: 0, lang: '' }
   function collect(node, inMain = false, inSupport = false) {
     const t = node.tagName
     const a = Object.fromEntries((node.attrs || []).map(({name,value}) => [name,value]))
@@ -49,6 +50,12 @@ for (const file of files) {
     if (a['data-flow-example']) page.flows.push(a['data-flow-example'])
     if (a.id) page.ids.add(a.id)
     if (a.id && (t === 'h2' || t === 'h3')) page.sections.push(a.id)
+    if (t === 'details' && a.class === 'pg-message') {
+      const title = node.childNodes.find(n => n.tagName === 'summary')?.childNodes[0]?.value?.trim()
+      if (!a.id || !title) error(file + ' incomplete message')
+      else if (searchTerms(title)[0]?.startsWith('pglookup')) error(file + ' search overrides alert ' + title)
+      page.messages.push(a.id)
+    }
     if (t === 'h1') page.headings++
     if (t === 'img' && (a.alt === undefined || !a.src)) error(file + ' image missing src or alt')
     if (a.srcset) {
@@ -91,6 +98,26 @@ for (const [file, en] of [['index.html',false],['en/index.html',true]]) {
     if (links.length !== 3 || links[0] !== contactForm || links[1] !== portal || links[2] !== report) {
       error(page + ' must link to the contact form, case portal and local report instructions in that order')
     }
+  }
+}
+// Keep visible help and search aligned across languages.
+const messages = lang => pages.get(lang + 'guide/messages.html')?.messages || []
+const ids = messages('')
+if (!ids.length || new Set(ids).size !== ids.length || ids.join() !== messages('en/').join()) {
+  error('Inconsistent or duplicate alert IDs')
+}
+for (const lang of ['', 'en/']) {
+  const cards = pages.get(lang + 'guide/flow-cards.html')
+  if (cards?.sections.some(id => id.startsWith('legacy'))) error('Retired Flow card in searchable headings')
+}
+for (const [topic, no, en] of [
+  ['water', 'kald dusj', 'no hot water'], ['heat', 'kaldt på badet', 'cold bathroom'],
+  ['car', 'bilen lader ikke', 'charging paused'], ['prices', 'ingen priser', 'no prices'],
+  ['battery', 'batteriet oppdaterer seg ikke', 'battery not updating'],
+  ['key', 'hvor finner jeg API-nøkkelen', 'where can I find my API key']
+]) {
+  for (const phrase of [no, en]) {
+    if (searchTerms(phrase)[0] !== 'pglookup' + topic) error('Wrong search topic for ' + phrase)
   }
 }
 // Every illustrated Flow should appear in the same chapter and order in both languages.
@@ -170,4 +197,4 @@ for (const slug of ['flow-cards','glossary']) {
 if (problems.size) {
   for (const error of problems) console.error(error)
   process.exitCode = 1
-} else console.log(required.length + ' article pairs, both home pages and ' + tested + ' references checked.')
+} else console.log(required.length + ' article pairs, ' + ids.length + ' alert pairs, both home pages and ' + tested + ' references checked.')

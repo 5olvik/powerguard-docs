@@ -4,6 +4,22 @@ import FlowExample from '../../.vitepress/theme/FlowExample.vue'
 
 # Create and copy a heating plan
 
+<div class="pg-links">
+
+[My home is cold](./troubleshooting.md#heating-doesn-t-come-on) · [Wrong temperature](#why-does-the-thermostat-show-a-different-temperature)
+
+</div>
+
+<div class="pg-short">
+
+1. [Set the temperature for each profile.](#set-your-temperature-profiles)
+2. [Set up a shared weekly plan.](#set-up-a-shared-weekly-plan)
+3. [Adjust individual rooms as needed.](#give-one-room-its-own-schedule)
+
+<ExampleShot shot="heating" />
+
+</div>
+
 Want a warmer room in the morning and a cooler one at night? A profile sets a temperature for each thermostat. The weekly plan tells the house when to switch profiles. [Add your thermostats](./devices.md) first.
 
 ## Set your temperature profiles
@@ -12,9 +28,11 @@ Want a warmer room in the morning and a cooler one at night? A profile sets a te
 2. Use **−** and **+** next to each thermostat to set its **Profile temperature**. Select **Night** and set the overnight temperatures.
 3. Check **Home → Active mode** to see which profile is in use. You can edit **Home**, **Night**, **Away** and **Holiday** without activating them.
 
+::: details Create or copy a profile
 Under **Manage profiles** you can create up to six custom profiles. Choose a name, an icon, which temperatures to copy and how the profile should respond to electricity prices.
 
 To copy temperatures into an existing profile, **select the destination profile first**. Open **Manage profiles**, choose the source under **Copy temperatures from** and select **Copy temperatures → Yes, copy**. This replaces the destination temperatures and keeps the weekly plan and price settings.
+:::
 
 ## Set up a shared weekly plan
 
@@ -30,8 +48,6 @@ Copying an empty Monday clears all the days you select. A day with no entries ma
 In this example the profile switches to **Home** at 06:00 in Homey’s time zone. If you want the room warm by then, try [preheating before profile changes](./holiday.md).
 
 Want to switch profiles until the next entry in the shared plan? With presence off, open the Power Guard device in Homey and choose **Temperature profile**.
-
-<ExampleShot shot="heating" />
 
 ## Give one room its own schedule
 

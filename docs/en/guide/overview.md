@@ -1,5 +1,13 @@
 # Why is my device waiting?
 
+<div class="pg-short">
+
+1. [Check Home for the current decision.](#follow-a-decision)
+2. [Select the device in Control overview.](#follow-a-decision)
+3. [Compare required and available power.](#capacity)
+
+</div>
+
 Start on **Home** for a quick explanation. Open **More → Control overview** to see which devices use power or have capacity reserved for them.
 
 ## Follow a decision

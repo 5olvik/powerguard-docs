@@ -1,5 +1,13 @@
 # Legg til widgeter og se forbrukshistorikk
 
+<div class="pg-short">
+
+1. [Legg til en widget på dashbordet.](#legg-til-en-widget-i-homey)
+2. [Velg enheter i Husoversikt.](#vis-en-egen-gruppe-i-husoversikt)
+3. [Sammenlign forbruk på ulike dager.](#history)
+
+</div>
+
 Vil du se husets effekt nå, velger du **Power Guard**. Vil du følge forbruket i kWh over tid, velger du **Energioversikt**. Du trenger et dashbord i Homey for å bruke widgeter. Du kan også [lese historikken direkte i appen](#history).
 
 ## Legg til en widget i Homey

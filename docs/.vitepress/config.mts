@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { renderSearch, resolveCardLinks } from './search.mjs'
 import { release } from './release.mjs'
 import { navigation } from './chapters.mjs'
 
@@ -34,6 +35,7 @@ function menu(en = false) {
 }
 export default defineConfig({
   title: 'Power Guard', base: release.base, cleanUrls: false, ignoreDeadLinks: false,
+  markdown: { config: resolveCardLinks },
   vite: {
     plugins: [{
       // In VitePress 1.6.4 a trailing scroll callback can outlive the article
@@ -54,6 +56,8 @@ export default defineConfig({
   },
   themeConfig: {
     i18nRouting: true, logo: { src:'/images/power.svg', alt:'' },
-    search: { provider:'local', options:{ locales: { root: { translations } }, detailedView:false } }
+    search: { provider:'local', options:{ locales: { root: { translations } }, detailedView:false, _render:renderSearch,
+      miniSearch: { searchOptions: { boost: { title: 6, text: 2, titles: 1 } } }
+    } }
   }
 })

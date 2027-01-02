@@ -6,9 +6,11 @@ import FindCause from '../.vitepress/theme/FindCause.vue'
 
 ## Finn årsaken steg for steg {#guide}
 
-Velg det du ser i appen. Veiviseren bruker bare svarene dine og har ingen forbindelse til Homey.
+Fått et varsel? [Søk etter meldingen fra PG](./messages.md). Du kan også velge problemet nedenfor.
 
 <FindCause />
+
+Veiviseren bruker bare svarene dine og har ingen forbindelse til Homey.
 
 ## Sjekk hendelsesloggen
 

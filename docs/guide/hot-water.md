@@ -1,10 +1,24 @@
 # Varmtvannsbereder (VVB) med Høiax eller relé
 
+<div class="pg-links">
+
+[Jeg har ikke varmtvann](#hvis-vvb-ikke-varmer) · [Se varsler om berederen](./messages.md#heat)
+
+</div>
+
+<div class="pg-short">
+
+1. [Høiax? Sjekk hvem som styrer.](#høiax-connected-via-myuplink)
+2. [Relé? Velg effekt og eventuell føler.](#bereder-via-rele)
+3. [Sjekk når PG kan ta en prispause.](#velg-prisstyring-og-tider)
+
+</div>
+
 Legg først til berederen eller det tilhørende releet under [Enheter → Styrte enheter](./devices.md). Åpne **Varme → Varmtvann** og finn kortet for varmtvannsberederen (VVB).
 
 ## Høiax Connected via myUplink
 
-Bruk berederen fra den offisielle myUplink-appen i Homey. Den gamle, uoffisielle Høiax-appen støttes ikke.
+Bruk berederen fra den offisielle myUplink-appen i Homey.
 
 1. Slå på **Styr berederen med Power Guard** på berederkortet. Power Guard kan da be myUplink bytte fra normal drift til **Ekstern styring**. Du trenger ingen egen Flow for programbyttet.
 2. Se etter **Rapportert program** under **Smart varmtvannsbereder** på kortet. Ved tilgangsvarsel velger du **Innstillinger → Tilgang til myUplink → Sjekk tilgang**. Se [Power Guard-oppsett](./getting-started.md) hvis appen ber om mer tilgang.
@@ -23,6 +37,8 @@ Her styrer Power Guard av/på. Berederens egen termostat bestemmer vanntemperatu
 1. Åpne **Innstillinger → Oppvarmingseffekt og tilkobling**. Hvis effekten er ukjent, oppgi samlet merkeeffekt under **Berederens effekt (W)**. Et relé kan brukes uten wattmåler.
 2. Har du en separat måler bare for berederen, velg den under **Effektkilde**. Måleren må stå utenfor **Styrte enheter**.
 3. Har du en ekstern føler, velg riktig inngang under **Temperaturkilde**. Velg **Type føler → Tankføler** hvis den måler vannet i tanken. **Overflateføler** brukes bare til visning.
+
+<ExampleShot name="guide-tank-no" size="800x626" alt="Temperaturkilde med ekstern VVB-føler, Tankføler og 200 liter tankvolum." />
 
 Med tankføler er **Temperaturstyrt prioritering** på som standard. Under 40 °C kan en prispause avsluttes tidligere hvis minste av-tid er over og det er ledig effekt. Du kan endre grensen. Ved manglende måling eller en måling som er minst 90 minutter gammel, gjelder vanlig styring.
 
@@ -47,6 +63,7 @@ Har du en egen wattmåler for berederen, velg den som **Effektkilde**. Den skal 
 
 Ved Ekstern styring trenger læringen målinger av energi i tanken og strømforbruk som stemmer overens. Lave, ferske reserveverdier kan gi oppvarming prioritet. Når prisplanen tillater det, velger Power Guard trinn etter profil.
 
+::: details Effekttrinn, temperatur og reserve per profil
 - **Hjem** bruker høyeste trinn det er plass til.
 - **Natt** bruker laveste trinn som rekker å varme opp før forventet bruk.
 - **Borte** holder minste reserve og kan vente på lavere pris eller forvarme før planlagt Hjem.
@@ -56,3 +73,4 @@ Trenger en prioritert bil mer strøm, kan berederen bruke laveste trinn. Når bi
 Et tomt **normalsettpunkt** bruker berederens innstilling. Ved en pristopp og nok varmtvann kan PG med prisstyring senke settpunktet midlertidig med opptil 5 °C, ned til 60 °C. Det normale målet kommer tilbake ved varmebehov eller når pristoppen er over.
 
 Med **ekstra varme ved billig strøm** kan du velge 1–3 °C ekstra. PG må ha nok data til å forutse at reserven blir for liten før neste like billige periode. Besparelsen må dekke anslått varmetap. Berederens egne sikkerhetsprogrammer har fortsatt forrang.
+:::

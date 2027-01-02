@@ -1,8 +1,24 @@
 # Protection and control
 
+<div class="pg-links">
+
+[What does the alert mean?](./messages.md) · [Why is a device waiting?](./overview.md)
+
+</div>
+
+<div class="pg-short">
+
+1. [Check the alert and shedding delays.](#power)
+2. [Check the meter and phase readings.](#meter)
+3. [Find out when a load can restart.](#restore)
+
+</div>
+
 Open **More → Power Guard setup → Protection and control**. If a device is waiting, select it under **More → Control overview**, then check **More → Event log**. A device can still be waiting for one check after another has cleared.
 
 ## Household power {#power}
+
+<ExampleShot name="guide-protection-en" size="788x694" alt="Household power shows 300 seconds to alert and 600 seconds to full load shedding." marks="50,77" />
 
 Power Guard starts regulating as needed. Two additional delays apply when readings confirm that the home stays above its limit.
 
@@ -24,7 +40,9 @@ During full load shedding, PG tries to stop controllable loads. Exemptions, mini
 
 **HAN does not report L2** is only for a confirmed 230 V IT three-wire supply where the meter omits L2. PG uses L1 + L3 as an upper estimate with the older timestamp. A real L2 reading takes precedence. The estimate can limit a start or increase. Only measured current can trigger phase protection.
 
+::: details Waiting time with two meters
 With two meters, fresh signs of activity from the main meter can delay a switch by up to 60 extra seconds at default settings if readings agree and consumption is within the limit. Increases wait in the meantime. Missing phase readings for 60 seconds can trigger a separate push notification even with fresh watts.
+:::
 
 ## When does charging pause? {#charging}
 

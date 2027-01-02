@@ -6,6 +6,16 @@ import SupportActions from '../.vitepress/theme/SupportActions.vue'
 
 <SupportActions />
 
+<div class="pg-short">
+
+1. [Beskriv problemet og oppgi tidspunktet.](#send-en-supportsak)
+2. [Velg selv om du vil dele en rapport.](#legg-ved-en-feilrapport-fra-homey)
+3. [Bruk saksnummeret når du følger opp.](#finn-svaret-eller-legg-til-opplysninger)
+
+<ExampleShot name="guide-support-no" size="796x384" alt="Meld en feil under Feilsøking og støtte." />
+
+</div>
+
 **Kontakt support** åpner skjemaet for Power Guard i NorthGuard Support. Du får svar på e-post. Har du allerede en sak, kan du også svare på e-posten med saksnummeret.
 
 ## Send en supportsak
@@ -18,6 +28,8 @@ import SupportActions from '../.vitepress/theme/SupportActions.vue'
 4. Velg **Send til support** for å sende saken uten logger. Vil du legge ved en rapport, følger du trinnene nedenfor før du sender.
 
 ### Legg ved en feilrapport fra Homey
+
+<ExampleShot name="guide-report-no" size="796x524" alt="Frivillig feilrapport med avkryssing for oppsett og status og knapp for forhåndsvisning." marks="10,36,85" />
 
 Åpne **Mer → Feilsøking og støtte → Meld en feil** i Power Guard og fyll ut skjemaet. Har du allerede en sak, kan du [legge til rapporten i den](#finn-svaret-eller-legg-til-opplysninger).
 
@@ -50,6 +62,8 @@ Trykk **Sjekk sending** hvis knappen vises. Se etter e-post og sjekk eksisterend
 
 Sjekk valget under **Mer → Feilsøking og støtte**. Funksjonen krever App Store-installasjon og eget samtykke på Homeyen. Ved utvalgte alvorlige eller gjentatte feil kan PG sende en rapport til utvikleren via Homey. Homey legger ved applogger. Vanlig venting utløser ingen rapport.
 
+::: details Hvor ofte kan PG sende en rapport?
 PG forsøker høyst tre ganger på 24 timer og høyst én gang per feil og enhet i samme tidsrom. Hvis levering er uavklart, holder PG igjen nye automatiske forsøk. Velg **Meld en feil** separat hvis du ønsker svar fra support.
 
 Ved oppdatering kan du kontrollere appversjonen i Homey. Unngå avinstallering som første feilsøkingstiltak fordi det kan slette appdata.
+:::
