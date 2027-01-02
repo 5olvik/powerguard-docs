@@ -66,7 +66,7 @@ PG har ikke flere aktuelle laster å redusere mens grensen fortsatt overskrides.
 
 ### Kapasitet til ekstern last er klar {#when-14}
 
-Start den eksterne lasten først etter klarsignal for samme reservasjonsnavn.
+Start den eksterne lasten først etter klarsignal for samme reservasjonsnavn. [Se Flowen som slår på lyset](./flows.md#reserve-ready).
 
 ## OG – betingelser {#and}
 
@@ -122,7 +122,7 @@ Fjern prisjusteringen midlertidig for én varmeenhet. Effektvernet gjelder.
 
 ### Sett midlertidig temperatur på termostat {#then-5}
 
-Bruk ønsket temperatur på én termostat i valgt antall minutter.
+Bruk ønsket temperatur på én termostat i valgt antall minutter. [Sett badet til 22 °C i én time](./flows.md#styr-en-termostat-med-to-flows).
 
 ### Hold temperaturen på en termostat inntil videre {#then-6}
 
@@ -130,7 +130,7 @@ Hold én termostat på valgt temperatur inntil automatisk styring gjenopptas.
 
 ### Gjenoppta automatisk styring av termostat {#then-7}
 
-Fjern individuelt temperaturhold og beregn gjeldende automatikk på nytt.
+Avslutt temperaturholdet og la PG beregne temperaturen på nytt. [Avslutt når du drar hjemmefra](./flows.md#styr-en-termostat-med-to-flows).
 
 ### Varm opp VVB nå {#then-8}
 
@@ -202,19 +202,19 @@ Velg samme lader eller «Alle ladere» som ved start. «Alle ladere» fjerner ba
 
 ### Reserver effekt til ekstern last {#then-25}
 
-Hold ekstra wattmargin til en navngitt ekstern last i valgt tid. Vent på klarsignal.
+Sett av effekt til en navngitt ekstern last i valgt tid. Vent på klarsignal. [Se alle tre Flowene](./flows.md#reserve).
 
 ### Frigi reservasjon til ekstern last {#then-26}
 
-Frigi bare navngitt ekstra margin. Den eksterne lasten stoppes ikke av PG.
+Frigi bare den navngitte reservasjonen. PG stopper ikke den eksterne lasten. [Frigi når lyset er av](./flows.md#reserve-release).
 
 ### Pause varme i rom {#then-27}
 
-Pause PG-termostater i nøyaktig valgt Homey-rom, til gjenopptakelse.
+Sett PG-termostatene i det valgte Homey-rommet på pause. [Se Flowene for et åpent vindu](./heating.md#window).
 
 ### Gjenoppta varme i rom {#then-28}
 
-Fjern rompausen og vurder automatikk på nytt uten å tvinge varme på.
+Fjern rompausen og vurder varmebehovet på nytt. [Vent til alle vinduene er lukket](./heating.md#window).
 
 ## Eldre kort i lagrede Flows {#legacy}
 

@@ -66,7 +66,7 @@ PG has no further eligible loads to reduce while consumption remains over the li
 
 ### Capacity for an external load is ready {#when-14}
 
-Start the external load only after readiness for the same reservation name.
+Start the external load only after the ready signal for the same reservation name. [See the Flow that turns on the light](./flows.md#reserve-ready).
 
 ## AND – conditions {#and}
 
@@ -122,7 +122,7 @@ Temporarily remove the price adjustment for one heater. Power protection applies
 
 ### Set temporary heater temperature {#then-5}
 
-Apply a chosen temperature to one thermostat for the selected minutes.
+Apply a chosen temperature to one thermostat for the selected minutes. [Set the bathroom to 22 °C for an hour](./flows.md#control-one-thermostat-with-two-flows).
 
 ### Hold thermostat temperature {#then-6}
 
@@ -130,7 +130,7 @@ Hold one thermostat at a chosen temperature until automatic control resumes.
 
 ### Resume automatic control for heater {#then-7}
 
-Remove the individual temperature hold and recalculate current automation.
+Clear the temperature hold and let PG recalculate the setpoint. [End the override when you leave](./flows.md#control-one-thermostat-with-two-flows).
 
 ### Heat hot water now {#then-8}
 
@@ -202,19 +202,19 @@ Choose the same charger or “All chargers” as at start. “All chargers” cl
 
 ### Reserve power for an external load {#then-25}
 
-Reserve extra watt headroom for a named external load for a duration. Await readiness.
+Reserve capacity for a named load for a set time. Wait for the ready signal. [See all three Flows](./flows.md#reserve).
 
 ### Release an external load reservation {#then-26}
 
-Release only the named extra margin. PG does not stop the external load.
+Release only the named reservation. PG does not stop the external load. [Release when the light is off](./flows.md#reserve-release).
 
 ### Pause room heating {#then-27}
 
-Pause PG thermostats in the exact selected Homey room until resumed.
+Pause PG thermostats in the selected Homey room. [See the window Flows](./heating.md#window).
 
 ### Resume room heating {#then-28}
 
-Remove the room pause and reevaluate automation without forcing heating on.
+End the room pause and reassess heat demand. [Wait until all windows are closed](./heating.md#window).
 
 ## Older cards in saved Flows {#legacy}
 

@@ -1,6 +1,10 @@
+<script setup>
+import FlowExample from '../.vitepress/theme/FlowExample.vue'
+</script>
+
 # Flow for bil, varme og andre laster
 
-[Batteri i bilen](#battery) · [Termostat](#styr-en-termostat-med-to-flows) · [Reserver effekt](#reserve) · [Alle Flow-kort](./flow-cards.md)
+[Oppdater bilen](#battery) · [Batteri via Flow](#battery-report) · [Termostat](#styr-en-termostat-med-to-flows) · [Åpent vindu](./heating.md#window) · [Reserver effekt](#reserve) · [Alle Flow-kort](./flow-cards.md)
 
 ## Oppdater batteriprosenten med én Flow per bil {#battery}
 
@@ -52,11 +56,17 @@ Hvis tallet står stille, sjekk at bilappen kan hente ny status og at Flowen bru
 
 ### Hvis prosenten bare finnes som en Flow-tag {#battery-report}
 
-Velg **Batteri via Flow** som batterikilde bare når du skal sende inn selve prosenten. Har du allerede valgt bilen i PG, kan du hoppe over dette.
+Har du valgt bilen som batterikilde i PG, kan du hoppe over dette. Hvis bilappen bare gir deg prosenten som en tagg, velger du **Batteri via Flow** i ladeplanen. Da sender bilappen tallet til PG.
 
-1. Under **Når** velger du bilappens kort for endret batterinivå eller ny batterirapport.
-2. Under **Så** velger du **Power Guard → [Rapporter elbil-batterinivå](./flow-cards.md#then-17)**. Velg riktig lader og dra taggen med batteriprosenten inn i tallfeltet.
-3. Sjekk at en ny prosent dukker opp under **Ladedata**. Hvis bilappen også må bes om å hente status, lager du en egen oppdaterings-Flow som vist over. I feltet **Bil** velger du da **laderens navn (Flow)**.
+<FlowExample name="battery">
+
+1. **Når** – velg bilappens kort for ny batteriprosent. Kortet og taggen kan ha andre navn i din bilapp.
+2. **Og** – la stå tomt.
+3. **Så** – velg **Power Guard → [Rapporter elbil-batterinivå](./flow-cards.md#then-17)** og riktig lader. Dra talltaggen fra **Når** inn i prosentfeltet. Da får PG ny verdi hver gang Flowen kjører.
+
+</FlowExample>
+
+Sjekk **Ladedata** neste gang bilen rapporterer. Hvis bilappen også trenger en forespørsel om ny status, lager du en egen [oppdaterings-Flow](#battery). I feltet **Bil** velger du da **laderens navn (Flow)**.
 
 En prosentverdi alene forteller ikke PG hvilken bil den gjelder. Ved laderbytte må du derfor oppdatere ladervalget i disse Flowene.
 
@@ -65,6 +75,8 @@ En prosentverdi alene forteller ikke PG hvilken bil den gjelder. Ved laderbytte 
 I PG 1.4.26 bruker du **Batterinivået i bilen mangler oppdatering** under **Når**. For begge sjekkene lager du to Flows med samme lader, minutter og oppdateringshandling. Velg **Ved tilkobling** i den ene og **Under lading** i den andre. Sistnevnte venter på strømtrekk i hele tidsrommet.
 
 Lagrede Flows virker fortsatt i den nye utgaven. Når du bytter til det nye kortet, deaktiver de gamle oppdaterings-Flowene for bilen for å unngå doble forespørsler.
+
+<div class="flow-anchor" id="control-one-thermostat-with-two-flows"></div>
 
 ## Styr én termostat med to Flows {#styr-en-termostat-med-to-flows}
 
@@ -76,9 +88,13 @@ Bruk en [termostat som Power Guard styrer](./devices.md), og sjekk at den kan ta
 
 Opprett en Flow i Homey. Velg kortene fra **Power Guard** i hvert trinn.
 
+<FlowExample name="home">
+
 1. **Når** – velg **Modus endret**.
 2. **Og** – velg **Aktiv temperaturprofil er** og deretter **Hjemme**. Denne profilen heter **Hjem** i appen.
 3. **Så** – velg **Sett midlertidig temperatur på termostat**. Velg termostaten på badet, sett temperaturen til **22 °C** og varigheten til **60 minutter**. Lagre Flowen.
+
+</FlowExample>
 
 Neste gang profilen skifter til Hjem, viser **Varme → Temperaturer** et midlertidig settpunkt og et sluttidspunkt. Rommet kan bruke tid på å bli varmt. Etter én time følger termostaten igjen profilen som gjelder da.
 
@@ -86,9 +102,13 @@ Neste gang profilen skifter til Hjem, viser **Varme → Temperaturer** et midler
 
 Opprett en egen Flow med disse kortene fra **Power Guard**.
 
+<FlowExample name="away">
+
 1. **Når** – velg **Modus endret**.
 2. **Og** – velg **Aktiv temperaturprofil er** og deretter **Borte**.
 3. **Så** – velg **Gjenoppta automatisk styring av termostat**. Velg samme termostat og lagre.
+
+</FlowExample>
 
 Hvis profilen blir Borte etter ti minutter, forsvinner det midlertidige settpunktet allerede da. Har du satt 18 °C i Borte-profilen, er det igjen utgangspunktet for styringen. Kortet avslutter også et eventuelt temperaturhold uten tidsfrist på denne termostaten.
 
@@ -107,8 +127,38 @@ Sjekk **Hjem → Aktiv modus**. **Modus endret** krever et faktisk profilbytte. 
 
 ## Sett av effekt til en ekstern last {#reserve}
 
-1. Bruk **Reserver effekt til ekstern last** med et navn, effekt i watt og varighet i minutter.
-2. Vent på **Kapasitet til ekstern last er klar** med samme navn. Start enheten i egen Flow. PG forsøker å sende klarsignalet én gang per reservasjon.
-3. Sørg for at Flowen også stanser enheten. Bruk **Frigi reservasjon til ekstern last** når du er ferdig.
+Her skal en veggknapp be om strøm til et arbeidslys på 300 W. Lyset skal først tennes når PG gir klarsignal. Lag tre Flows i Homey og bruk **Arbeidslys** som reservasjonsnavn i alle tre. Bytt ut knappen og lyset med dine egne enheter.
+
+### 1. Be om effekt {#reserve-request}
+
+<FlowExample name="reserve">
+
+Velg veggknappen under **Når**. Under **Så** velger du **Power Guard → [Reserver effekt til ekstern last](./flow-cards.md#then-25)**.
+
+Sett **300 W** i **30 minutter**. Tiden løper fra du trykker på knappen. Lyset skal fortsatt være av.
+
+</FlowExample>
+
+### 2. Slå på lyset når det er plass {#reserve-ready}
+
+<FlowExample name="ready">
+
+Velg **Power Guard → [Kapasitet til ekstern last er klar](./flow-cards.md#when-14)** under **Når**. PG forsøker å gi klarsignal én gang per reservasjon.
+
+Legg inn to handlinger for lyset under **Så**. Slå det på straks og legg **10 minutters forsinkelse** bare på **Slå av**.
+
+</FlowExample>
+
+### 3. Frigi effekten når lyset er av {#reserve-release}
+
+<FlowExample name="release">
+
+Bruk lysets eget **Når**-kort for avslått lys. Velg **Power Guard → [Frigi reservasjon til ekstern last](./flow-cards.md#then-26)** under **Så**.
+
+Slår du av lyset tidligere, frigjør Flowen effekten med én gang lyset melder at det er av.
+
+</FlowExample>
+
+**Husk å styre avslåingen selv.** PG slår ikke av lyset når reservasjonen utløper eller frigis. Beregn tid til både venting og bruk. Kommer klarsignalet etter 25 minutter, gjenstår bare 5 minutter av reservasjonen.
 
 Samme navn erstatter en reservasjon. Ulike navn summeres. Hele marginen holdes av til reservasjonen frigjøres eller utløper, også når husmåleren ser forbruket.

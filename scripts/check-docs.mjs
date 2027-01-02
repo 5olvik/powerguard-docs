@@ -6,6 +6,7 @@ import { contactForm, portal } from '../docs/.vitepress/support.mjs'
 import { chapters } from '../docs/.vitepress/chapters.mjs'
 
 import { questions, answers } from '../docs/.vitepress/theme/troubleshooting.js'
+import { examples } from '../docs/.vitepress/theme/flow-examples.js'
 
 const { base, version } = release
 const dist = 'docs/.vitepress/dist'
@@ -40,11 +41,12 @@ if (!/^\/[a-z0-9-]+\/$/.test(base)) error('Invalid project base')
 for (const file of files) {
   if (/(^|\/)(?:CNAME|\.env.*|env\.json|\.git|.*\.(?:log|pem|map|key|md))$/i.test(file)) error('Unexpected output: ' + file)
   if (!file.endsWith('.html')) continue
-  const page = { ids: new Set(), sections: [], refs: [], mainLinks: new Set(), supportLinks: [], headings: 0, words: 0, lang: '' }
+  const page = { ids: new Set(), sections: [], flows: [], refs: [], mainLinks: new Set(), supportLinks: [], headings: 0, words: 0, lang: '' }
   function collect(node, inMain = false, inSupport = false) {
     const t = node.tagName
     const a = Object.fromEntries((node.attrs || []).map(({name,value}) => [name,value]))
     if (t === 'html') page.lang = a.lang
+    if (a['data-flow-example']) page.flows.push(a['data-flow-example'])
     if (a.id) page.ids.add(a.id)
     if (a.id && (t === 'h2' || t === 'h3')) page.sections.push(a.id)
     if (t === 'h1') page.headings++
@@ -88,6 +90,23 @@ for (const [file, en] of [['index.html',false],['en/index.html',true]]) {
     const links = pages.get(page)?.supportLinks || []
     if (links.length !== 3 || links[0] !== contactForm || links[1] !== portal || links[2] !== report) {
       error(page + ' must link to the contact form, case portal and local report instructions in that order')
+    }
+  }
+}
+// Every illustrated Flow should appear in the same chapter and order in both languages.
+const illustrated = new Set()
+for (const slug of required) {
+  const file = 'guide/' + slug + '.html'
+  const no = pages.get(file)?.flows || []
+  const en = pages.get('en/' + file)?.flows || []
+  if (no.join() !== en.join()) error('Flow examples differ: ' + slug)
+  for (const name of no) illustrated.add(name)
+}
+for (const [name, flow] of Object.entries(examples)) {
+  if (!illustrated.has(name)) error('Missing Flow example: ' + name)
+  for (const card of [flow.when, ...(flow.and ? [flow.and] : []), ...flow.then]) {
+    for (const pair of [flow.title, card.source, card.text, ...(card.delay ? [card.delay] : [])]) {
+      if (!pair[0]?.trim() || !pair[1]?.trim()) error('Incomplete Flow translation: ' + name)
     }
   }
 }

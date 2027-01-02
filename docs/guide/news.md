@@ -11,6 +11,10 @@
 
 Innstillingen for tips på Hjem følger Homey på tvers av enhetene. Fra Hjem kan du også åpne [NorthGuard Support](./support.md). Ved direkte innsending får du et saksnummer og kan svare på e-post.
 
+## Nye eksempler i manualen
+
+Se hvilke kort du skal velge i åtte Flows for [batteriprosent](./flows.md#battery-report), [termostat](./flows.md#styr-en-termostat-med-to-flows), [åpne vinduer](./heating.md#window) og [reservasjon av effekt](./flows.md#reserve). Trykk på eksempelet for å forstørre det.
+
 ## Forhåndsvisning · 1.4.27
 
 [Én Flow per bil](./flows.md#battery) kan be bilappen om fersk batteriprosent ved tilkobling, ved ladestart og under lading. [Bytter du lader](./flows.md#battery-move), endrer du bare **Batterikilde** i ladeplanene. Der finner du også lenken til oppskriften.

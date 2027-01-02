@@ -1,3 +1,7 @@
+<script setup>
+import FlowExample from '../../.vitepress/theme/FlowExample.vue'
+</script>
+
 # Create and copy a heating plan
 
 Want a warmer room in the morning and a cooler one at night? A profile sets a temperature for each thermostat. The weekly plan tells the house when to switch profiles. [Add your thermostats](./devices.md) first.
@@ -48,10 +52,26 @@ Only one method runs at a time. Your shared plan stays saved. Thermostats withou
 ## After a restart, room pause or manual change {#resume}
 
 - **After a restart**, the shared schedule uses the most recent applicable entry if presence is off. With presence on, PG skips missed transitions. Holiday takes precedence over regular changes.
-- **Pause room heating** applies to PG thermostats in the selected Homey room. Child rooms and hot water retain their own settings. With multiple windows, have your [Flow](./flow-cards.md#then) wait until all are closed before resuming. PG reassesses heat demand and remembers individual holds.
+- **Pause room heating** applies to PG thermostats in the selected Homey room. Child rooms and hot water retain their own settings. [See the two window Flows](#window).
 - On **Namron Simplify**, PG uses Manual mode for thermostat control. Check that the device is configured as a thermostat. A percentage regulator cannot accept temperature setpoints in degrees.
 
 **Manage temperature profiles** lets you change the name and icon while retaining temperatures and schedule links. When copying, select the destination profile first. Only temperatures are copied. Switch away from an active profile and remove it from schedules before deleting it.
+
+## Pause heating while a window is open {#window}
+
+You need a window contact sensor and at least one thermostat managed by PG in the room. Create **two Flows** in Homey. Select the same sensor and Homey room in both. The names of the open and close triggers depend on the sensor.
+
+1. **When the window opens**, choose **Power Guard → [Pause room heating](./flow-cards.md#then-27)** under **Then**.
+2. **When the window closes**, choose **Power Guard → [Resume room heating](./flow-cards.md#then-28)** under **Then**.
+
+<div class="flow-pair">
+  <FlowExample name="open" />
+  <FlowExample name="closed" />
+</div>
+
+**Several windows in one room?** Create a pair of Flows for each window. In each Flow that resumes heating, add an **And** condition for every other window. All must be closed. For a single window, leave **And** empty.
+
+Try opening and closing the window. When the last window closes, PG reassesses heat demand and remembers individual temperature holds. The room may already be warm enough.
 
 ## Heat pump with a room sensor
 
