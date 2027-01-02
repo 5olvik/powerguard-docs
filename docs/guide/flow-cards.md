@@ -6,7 +6,7 @@ import ReferenceSearch from '../.vitepress/theme/ReferenceSearch.vue'
 
 Søk på navn eller det du vil gjøre. **Når** starter en Flow, **Og** tester et vilkår og **Så** utfører handlingen. Den siste gruppen viser eldre kort som kan ligge i lagrede Flows.
 
-[Prøv to Flows for en termostat](./flows.md) · [Styr en lader](./charging.md#lading-via-flow)
+[Oppdater bilbatteriet](./flows.md#battery) · [Prøv to Flows for en termostat](./flows.md#styr-en-termostat-med-to-flows) · [Styr en lader](./charging.md#lading-via-flow)
 
 <ReferenceSearch />
 
@@ -40,9 +40,9 @@ Utfør støttet pause for laderen som Ladernavn viser.
 
 Utfør støttet start med Startstrøm (A). Avvis en utløpt ordre.
 
-### Batterinivået i bilen mangler oppdatering {#when-8}
+### Power Guard ber om oppdatert batterinivå {#when-8}
 
-Velg lader, minutter og Under lading/Ved tilkobling. Kjør bilappens oppdateringskort under Så.
+**Forhåndsvisning 1.4.27.** Velg lader og minutter (standard 60). Bruk bilappens oppdateringshandling under Så. [Én Flow for tilkobling, ladestart og lading](./flows.md#battery). Bruker du 1.4.26, se [det eldre kortet](./flows.md#battery-legacy).
 
 ### Ladeplan beregnet {#when-9}
 
@@ -170,7 +170,7 @@ Rapporter faktisk kabeltilstand for Flow-styrt lader.
 
 ### Rapporter elbil-batterinivå {#then-17}
 
-Rapporter en ny batteriprosent fra riktig bil til riktig lader.
+Send bilens faktiske prosent til en lader med **Batteri via Flow**. [Slik bruker du prosenttaggen](./flows.md#battery-report).
 
 ### Rapporter gjenstående ladetid {#then-18}
 
@@ -217,6 +217,10 @@ Pause PG-termostater i nøyaktig valgt Homey-rom, til gjenopptakelse.
 Fjern rompausen og vurder automatikk på nytt uten å tvinge varme på.
 
 ## Eldre kort i lagrede Flows {#legacy}
+
+### Batterinivået i bilen mangler oppdatering {#legacy-20}
+
+Tilgjengelig i 1.4.26. Velg Ved tilkobling eller Under lading. Lagrede Flows fortsetter å virke i 1.4.27. [Slik går du fra to Flows til én](./flows.md#battery-legacy).
 
 ### Effektmål endret {#legacy-1}
 

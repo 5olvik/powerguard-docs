@@ -6,7 +6,7 @@ import ReferenceSearch from '../../.vitepress/theme/ReferenceSearch.vue'
 
 Find a card by name or purpose. **When** starts a Flow, **And** checks a condition and **Then** performs an action. The last group lists older cards you may see in saved Flows.
 
-[Try two Flows for a thermostat](./flows.md) · [Control a charger](./charging.md#charging-via-flow)
+[Refresh the car battery reading](./flows.md#battery) · [Try two Flows for a thermostat](./flows.md#control-one-thermostat-with-two-flows) · [Control a charger](./charging.md#charging-via-flow)
 
 <ReferenceSearch />
 
@@ -40,9 +40,9 @@ Apply supported pause to the charger identified by Charger name.
 
 Apply supported start with Starting current (A). Reject an expired command.
 
-### EV battery level is overdue for an update {#when-8}
+### Power Guard requests a battery update {#when-8}
 
-Choose charger, minutes and During charging/When plugged in. Run the car app’s refresh action under Then.
+**1.4.27 preview.** Select a charger and minutes (default 60). Choose the car app’s refresh action under Then. [One Flow for plug-in, charging start and ongoing charging](./flows.md#battery). For 1.4.26, see [the older card](./flows.md#battery-legacy).
 
 ### Charging plan calculated {#when-9}
 
@@ -170,7 +170,7 @@ Report actual cable state for a Flow-controlled charger.
 
 ### Report EV battery level {#then-17}
 
-Report a new battery percentage from the correct car to its charger.
+Send the actual percentage to a charger using **Battery via Flow**. [How to use the percentage tag](./flows.md#battery-report).
 
 ### Report remaining charging time {#then-18}
 
@@ -217,6 +217,10 @@ Pause PG thermostats in the exact selected Homey room until resumed.
 Remove the room pause and reevaluate automation without forcing heating on.
 
 ## Older cards in saved Flows {#legacy}
+
+### EV battery level is overdue for an update {#legacy-20}
+
+Available in 1.4.26. Choose When plugged in or During charging. Saved Flows still work in 1.4.27. [Move from two Flows to one](./flows.md#battery-legacy).
 
 ### Power target changed {#legacy-1}
 
