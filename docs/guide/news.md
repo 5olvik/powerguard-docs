@@ -17,6 +17,8 @@ Se hvilke kort du skal velge i åtte Flows for [batteriprosent](./flows.md#batte
 
 ## Forhåndsvisning · 1.4.27
 
+Ladeplanen forklarer nå [når batteriprosenten oppdateres](./charging.md#battery-updates) med bilen som batterikilde og med **Batteri via Flow**.
+
 [Én Flow per bil](./flows.md#battery) kan be bilappen om fersk batteriprosent ved tilkobling, ved ladestart og under lading. [Bytter du lader](./flows.md#battery-move), endrer du bare **Batterikilde** i ladeplanene. Der finner du også lenken til oppskriften.
 
 ## Tidligere utgave · 1.3.27

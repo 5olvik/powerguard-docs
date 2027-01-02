@@ -23,6 +23,14 @@ Begge planene stopper ved målet eller fristen, avhengig av hva som kommer førs
 2. Bekreft **Bruk batteriet til lading** hvis du blir spurt. Viser planen fortsatt timer eller kWh, trykk **Bruk batterikilde**.
 3. Sjekk at **Batteristørrelse** er bilens brukbare kapasitet i kWh. Sett **Lad til**, for eksempel 80 %. Sjekk også bilens egen ladegrense.
 
+### Når oppdateres batteriprosenten? {#battery-updates}
+
+Med bilen som batterikilde leser Power Guard normalt batteriprosenten fra Homey **hvert 15. minutt under lading**. Ladeplanen kan derfor vise en eldre verdi enn Homey. PG kan også lese prosenten ved tilkobling og når appen starter.
+
+Hvor fersk prosenten er, avhenger også av hvor ofte bilappen oppdaterer Homey. Hvis bilen fortsatt viser en gammel verdi i Homey, kan PG lese samme prosent flere ganger.
+
+Med **Batteri via Flow** får PG prosenten når Flowen kjører. Da trenger du ikke vente på neste kvartersavlesning.
+
 På **Hjem** viser **Batteri nå** siste kjente prosent. Sjekk alderen under **Ladedata**. Uten oppdaterte batteridata kan Power Guard bruke lagrede reservetimer.
 
 Blir prosenten gammel før nattlading? [Sett opp én Flow per bil](./flows.md#battery) i forhåndsvisningen av PG 1.4.27. Velger du bilen som batterikilde på en annen lader, følger Flowen med. Se også oppsettet for [1.4.26](./flows.md#battery-legacy) og [rapportering med en Flow-tag](./flows.md#battery-report).

@@ -33,6 +33,6 @@ Open **More → Event log** and note the time and message. See the guides for [Z
 
 ## How recent is the estimate? {#estimate}
 
-Open **Charging data** on the correct charger. A connected car can keep the same percentage. Check when PG last observed a change. Reading the same value again cannot confirm that the car just sent an update.
+Open **Charging data** on the correct charger. A connected car can keep the same percentage. Check when PG last observed a change. Reading the same value again cannot confirm that the car just sent an update. [See how often PG reads the battery percentage](./charging.md#battery-updates).
 
 PG needs five minutes of stable readings to update the estimate with the charger’s rate. The estimate persists through pauses during the same connection. When cars share capacity, their rates can change during the plan. Check the [limits and delays](./charging-panel.md#orders) if charging still has not started.
