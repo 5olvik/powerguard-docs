@@ -11,6 +11,10 @@
 
 Your Home tips preference follows the same Homey across devices. You can also open [NorthGuard Support](./support.md) from Home. With direct submission you get a case number and can reply by email.
 
+## Preview · 1.4.27
+
+[One Flow per charger](./flows.md#battery) can ask the car app for a fresh battery reading at plug-in, at charging start and during charging. Open the instructions next to **Battery source** in the charge plan.
+
 ## Earlier release · 1.3.27
 
 This release explained charging pauses in the app and widget. It made temperature reading age easier to see and improved confirmation of water heater startup.

@@ -11,6 +11,10 @@
 
 Innstillingen for tips på Hjem følger Homey på tvers av enhetene. Fra Hjem kan du også åpne [NorthGuard Support](./support.md). Ved direkte innsending får du et saksnummer og kan svare på e-post.
 
+## Forhåndsvisning · 1.4.27
+
+[Én Flow per lader](./flows.md#battery) kan be bilappen om fersk batteriprosent ved tilkobling, ved ladestart og under lading. Fra ladeplanen kan du åpne oppskriften ved **Batterikilde**.
+
 ## Tidligere utgave · 1.3.27
 
 Denne utgaven gjorde ladepauser tydeligere i appen og widgeten. Den viste også tydeligere hvor gammel en temperaturmåling var og forbedret hvordan PG bekreftet at en bereder hadde startet.
