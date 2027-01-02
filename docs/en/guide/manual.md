@@ -37,7 +37,7 @@ New to Power Guard? [Get started](./getting-started.md) or search for a message 
 
 ## Customise Homey
 
-- [Refresh the car battery reading with one Flow per charger](./flows.md#battery) · 1.4.27 preview
+- [Refresh the battery reading with one Flow per car](./flows.md#battery) · 1.4.27 preview
 - [Flow examples](./flows.md)
 - [All Flow cards](./flow-cards.md)
 - [Widgets](./widgets.md)

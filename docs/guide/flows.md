@@ -2,7 +2,7 @@
 
 [Batteri i bilen](#battery) · [Termostat](#styr-en-termostat-med-to-flows) · [Reserver effekt](#reserve) · [Alle Flow-kort](./flow-cards.md)
 
-## Oppdater bilbatteriet med én Flow per lader {#battery}
+## Oppdater batteriprosenten med én Flow per bil {#battery}
 
 ::: info Forhåndsvisning av PG 1.4.27
 Ser du bare **Batterinivået i bilen mangler oppdatering**? Følg [oppskriften for det eldre kortet](#battery-legacy).
@@ -13,21 +13,27 @@ Bruk denne Flowen hvis bilen kan stå tilkoblet i flere timer før ladingen begy
 ### Slik setter du den opp
 
 1. Åpne **Lader → Ladeplan** i Power Guard. Velg bilen i Homey som **Batterikilde** for riktig lader. Behold [den vanlige ladestyringen](./charging.md). Du trenger ikke slå på «Flyt-styrt lader» for dette.
-2. Lag en vanlig Flow i Homey. Under **Når** velger du **Power Guard → Power Guard ber om oppdatert batterinivå**. Velg laderen. Skriv **60** minutter eller la feltet stå tomt for samme grense.
-3. La **Og** stå tomt. Under **Så** velger du **bilen** i bilappen og handlingen som henter oppdatert status. Med MyNissan heter den **Refresh vehicle status**. Unngå handlinger som starter lading.
-4. Lagre og aktiver Flowen. Har du flere ladere, lager du én Flow for hver og passer på at riktig bil er valgt under **Så**.
+2. Lag en vanlig Flow i Homey. Under **Når** velger du **Power Guard → Power Guard ber om oppdatert batterinivå**. Velg **bilen** i feltet **Bil**. Skriv **60** minutter eller la feltet stå tomt for samme grense.
+3. La **Og** stå tomt. Under **Så** velger du **samme bil** i bilappen og handlingen som henter oppdatert status. Med MyNissan heter den **Refresh vehicle status**. Unngå handlinger som starter lading.
+4. Lagre og aktiver Flowen. Har du to biler som trenger oppdatering, lager du én Flow for hver bil.
 
 > **Eksempel med MyNissan**
 >
-> **Når** Power Guard ber om oppdatert batterinivå for *Garasje* etter *60 min* uten oppdatering
+> **Når** Power Guard ber om oppdatert batterinivå for *Leaf* etter *60 min* uten oppdatering
 >
 > **Så** *Leaf* → **Refresh vehicle status**
+
+### Når bilen bytter lader {#battery-move}
+
+Flytter du Leaf fra garasjen til en annen lader, endrer du bare **Batterikilde** i ladeplanene. Velg **Ingen** eller riktig bil på den gamle laderen og **Leaf** på den nye. Behold Flowen som den er. PG bruker valget ditt for å vite hvilken bil som er tilkoblet. Velger du samme bil på to ladere, kan begge be om status, med én felles ventetid for bilen.
+
+Finner du ikke bilen i **Når**? Kontroller at den er valgt som batterikilde på en aktiv lader i PG. Har du allerede en Flow med **laderens navn** i dette kortet fra en tidligere forhåndsvisning, åpner du kortet én gang, velger bilen og lagrer. Sjekk at **Så** fortsatt gjelder samme bil.
 
 ### Når ber PG om ny status?
 
 - **Ved tilkobling** sjekker PG alderen straks, også ved 0 W. En måling som er minst 60 minutter gammel kan utløse Flowen.
 - **Ved ladestart** sjekker PG på nytt når bilen faktisk trekker strøm. Kobler du til kl. 18 med en fersk måling og ladingen starter kl. 01, kan Flowen kjøre kl. 01 hvis målingen fortsatt er fra kl. 18.
-- **Under lading** kan PG be om ny status hvis oppdateringene uteblir. Med 60 minutter som grense går det minst 60 minutter mellom forespørslene, også etter omstart. En ny måling utsetter neste forespørsel.
+- **Under lading** kan PG be om ny status hvis oppdateringene uteblir. Med 60 minutter som grense går det minst 60 minutter mellom forespørslene for samme bil, også etter omstart og laderbytte. En ny måling utsetter neste forespørsel.
 - **I en pause** venter PG på nytt strømtrekk. Når du kobler fra, avsluttes oppfølgingen.
 
 ### Slik kontrollerer du resultatet
@@ -42,13 +48,15 @@ Velg **Batteri via Flow** som batterikilde bare når du skal sende inn selve pro
 
 1. Under **Når** velger du bilappens kort for endret batterinivå eller ny batterirapport.
 2. Under **Så** velger du **Power Guard → [Rapporter elbil-batterinivå](./flow-cards.md#then-17)**. Velg riktig lader og dra taggen med batteriprosenten inn i tallfeltet.
-3. Sjekk at en ny prosent dukker opp under **Ladedata**. Hvis bilappen også må bes om å hente status, kommer denne rapporterings-Flowen i tillegg til oppdaterings-Flowen.
+3. Sjekk at en ny prosent dukker opp under **Ladedata**. Hvis bilappen også må bes om å hente status, lager du en egen oppdaterings-Flow som vist over. I feltet **Bil** velger du da **laderens navn (Flow)**.
+
+En prosentverdi alene forteller ikke PG hvilken bil den gjelder. Ved laderbytte må du derfor oppdatere ladervalget i disse Flowene.
 
 ### Fra to Flows til én {#battery-legacy}
 
 I PG 1.4.26 bruker du **Batterinivået i bilen mangler oppdatering** under **Når**. For begge sjekkene lager du to Flows med samme lader, minutter og oppdateringshandling. Velg **Ved tilkobling** i den ene og **Under lading** i den andre. Sistnevnte venter på strømtrekk i hele tidsrommet.
 
-Lagrede Flows virker fortsatt i den nye utgaven. Når du bytter til det nye kortet, deaktiver begge de gamle Flowene for samme lader for å unngå doble forespørsler.
+Lagrede Flows virker fortsatt i den nye utgaven. Når du bytter til det nye kortet, deaktiver de gamle oppdaterings-Flowene for bilen for å unngå doble forespørsler.
 
 ## Styr én termostat med to Flows {#styr-en-termostat-med-to-flows}
 

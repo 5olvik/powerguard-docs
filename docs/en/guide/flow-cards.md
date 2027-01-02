@@ -42,7 +42,7 @@ Apply supported start with Starting current (A). Reject an expired command.
 
 ### Power Guard requests a battery update {#when-8}
 
-**1.4.27 preview.** Select a charger and minutes (default 60). Choose the car app’s refresh action under Then. [One Flow for plug-in, charging start and ongoing charging](./flows.md#battery). For 1.4.26, see [the older card](./flows.md#battery-legacy).
+**1.4.27 preview.** Select a car and minutes (default 60). Choose the refresh action for the same car under **Then**. [One Flow per car](./flows.md#battery) follows the car when you change chargers in PG. See also [Battery via Flow](./flows.md#battery-report) and [the older card in 1.4.26](./flows.md#battery-legacy).
 
 ### Charging plan calculated {#when-9}
 

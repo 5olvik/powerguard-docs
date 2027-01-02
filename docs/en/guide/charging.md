@@ -25,7 +25,7 @@ Both plans stop at the target or deadline, whichever comes first.
 
 On **Home**, **Battery now** shows the last known percentage. Check the age of the reading under **Charging data**. Without recent battery data, Power Guard may use saved fallback hours.
 
-Does the reading go stale before overnight charging? [Set up one refresh Flow per charger](./flows.md#battery) in the PG 1.4.27 preview. The guide also covers 1.4.26 and [reporting a percentage via a Flow tag](./flows.md#battery-report).
+Does the reading go stale before overnight charging? [Set up one Flow per car](./flows.md#battery) in the PG 1.4.27 preview. When you select the car as the battery source on another charger, the Flow follows it. See also [1.4.26](./flows.md#battery-legacy) and [reporting a percentage via a Flow tag](./flows.md#battery-report).
 
 <ExampleShot shot="charging" />
 

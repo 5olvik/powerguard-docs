@@ -13,7 +13,7 @@ Your Home tips preference follows the same Homey across devices. You can also op
 
 ## Preview · 1.4.27
 
-[One Flow per charger](./flows.md#battery) can ask the car app for a fresh battery reading at plug-in, at charging start and during charging. Open the instructions next to **Battery source** in the charge plan.
+[One Flow per car](./flows.md#battery) can ask the car app for a fresh battery reading at plug-in, at charging start and during charging. [Switching chargers](./flows.md#battery-move)? Just update **Battery source** in the charge plans. You'll also find a link to the instructions there.
 
 ## Earlier release · 1.3.27
 

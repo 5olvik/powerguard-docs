@@ -13,7 +13,7 @@ Innstillingen for tips på Hjem følger Homey på tvers av enhetene. Fra Hjem ka
 
 ## Forhåndsvisning · 1.4.27
 
-[Én Flow per lader](./flows.md#battery) kan be bilappen om fersk batteriprosent ved tilkobling, ved ladestart og under lading. Fra ladeplanen kan du åpne oppskriften ved **Batterikilde**.
+[Én Flow per bil](./flows.md#battery) kan be bilappen om fersk batteriprosent ved tilkobling, ved ladestart og under lading. [Bytter du lader](./flows.md#battery-move), endrer du bare **Batterikilde** i ladeplanene. Der finner du også lenken til oppskriften.
 
 ## Tidligere utgave · 1.3.27
 
