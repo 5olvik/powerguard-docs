@@ -50,13 +50,15 @@ Finner du ikke bilen i **Når**? Kontroller at den er valgt som batterikilde på
 
 ### Slik kontrollerer du resultatet
 
-Sjekk først batteriprosenten på bilen i Homey. Deretter ser du **Batteri nå** på Hjem og tidspunktet under **Ladedata**. PG leser vanligvis bilen i Homey hvert 15. minutt under lading. Det kan derfor gå litt tid før ladeplanen viser samme verdi.
+Sjekk først batteriprosenten på bilen i Homey. Deretter ser du **Batteri nå** på Hjem og tidspunktet under **Ladedata**.
+
+**15 minutter** er det vanlige intervallet mellom [PGs avlesninger fra Homey](./charging.md#battery-updates) under lading. **60 minutter** i Leaf-eksempelet er grensen for hvor gammel verdien kan bli før Flowen ber bilappen om ny status. Du kan endre grensen i Flowen uten å endre hvor ofte PG leser Homey.
 
 Hvis tallet står stille, sjekk at bilappen kan hente ny status og at Flowen bruker riktig bil. Noen handlinger vekker bilen. Velg en lengre grense om nødvendig. En kjørt Flow bekrefter bare at oppdatering er forespurt.
 
 ### Hvis prosenten bare finnes som en Flow-tag {#battery-report}
 
-Har du valgt bilen som batterikilde i PG, kan du hoppe over dette. Hvis bilappen bare gir deg prosenten som en tagg, velger du **Batteri via Flow** i ladeplanen. Da sender bilappen tallet til PG.
+Har du valgt bilen som batterikilde i PG, kan du hoppe over dette. Hvis bilappen bare gir deg prosenten som en tagg, velger du **Batteri via Flow** i ladeplanen. PG får prosenten når Flowen kjører.
 
 <FlowExample name="battery">
 

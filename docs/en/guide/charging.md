@@ -23,6 +23,14 @@ Both plans stop at the target or deadline, whichever comes first.
 2. Confirm **Use this battery for charging** if prompted. If the plan still shows hours or kWh, select **Use battery source**.
 3. Check that **Battery size** matches the car’s usable capacity in kWh. Set **Charge to**, for example to 80%. Check the car’s own charging limit too.
 
+### When does the battery percentage update? {#battery-updates}
+
+With the car as the battery source, Power Guard normally reads the percentage from Homey **every 15 minutes while charging**. The charge plan may therefore show an older value than Homey. PG can also read the percentage when you plug in and when PG starts.
+
+The reading also depends on how often the car app updates Homey. If Homey still shows an old value, PG may read the same percentage several times.
+
+With **Battery via Flow**, PG receives the percentage when the Flow runs. You don't have to wait for the next 15-minute check.
+
 On **Home**, **Battery now** shows the last known percentage. Check the age of the reading under **Charging data**. Without recent battery data, Power Guard may use saved fallback hours.
 
 Does the reading go stale before overnight charging? [Set up one Flow per car](./flows.md#battery) in the PG 1.4.27 preview. When you select the car as the battery source on another charger, the Flow follows it. See also [1.4.26](./flows.md#battery-legacy) and [reporting a percentage via a Flow tag](./flows.md#battery-report).

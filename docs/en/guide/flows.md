@@ -50,13 +50,15 @@ Can't find the car under **When**? Check that you selected it as the battery sou
 
 ### Check the result
 
-First check the battery percentage on the car in Homey. Then check **Battery now** on Home and the reading time under **Charging data**. PG normally reads the car in Homey every 15 minutes during charging. The charge plan may take a little time to catch up.
+First check the battery percentage on the car in Homey. Then check **Battery now** on Home and the reading time under **Charging data**.
+
+**15 minutes** is the usual interval between [PG's readings from Homey](./charging.md#battery-updates) while charging. **60 minutes** in the Leaf example is how old the reading can get before the Flow asks the car app for an update. Changing that threshold in the Flow leaves PG's reading interval unchanged.
 
 If the percentage stays the same, check that the car app can fetch a fresh status and that the Flow targets the right car. Some actions wake the car. Increase the interval if needed. A Flow run only confirms that an update was requested.
 
 ### If the percentage is only available as a Flow tag {#battery-report}
 
-Skip this if you have selected the car as the battery source in PG. If your car app only offers a percentage tag, select **Battery via Flow** in the charge plan. The car app then sends the value to PG.
+Skip this if you have selected the car as the battery source in PG. If your car app only offers a percentage tag, select **Battery via Flow** in the charge plan. PG receives the percentage when the Flow runs.
 
 <FlowExample name="battery">
 

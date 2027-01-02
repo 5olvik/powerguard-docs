@@ -17,6 +17,8 @@ See which cards to choose in eight Flows for [battery level](./flows.md#battery-
 
 ## Preview · 1.4.27
 
+The charge plan now explains [when the battery percentage updates](./charging.md#battery-updates) for a linked car and for **Battery via Flow**.
+
 [One Flow per car](./flows.md#battery) can ask the car app for a fresh battery reading at plug-in, at charging start and during charging. [Switching chargers](./flows.md#battery-move)? Just update **Battery source** in the charge plans. You'll also find a link to the instructions there.
 
 ## Earlier release · 1.3.27
