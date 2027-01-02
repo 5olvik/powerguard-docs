@@ -1,6 +1,10 @@
+<script setup>
+import FlowExample from '../../.vitepress/theme/FlowExample.vue'
+</script>
+
 # Flows for cars, heating and other loads
 
-[Car battery](#battery) · [Thermostat](#control-one-thermostat-with-two-flows) · [Reserve capacity](#reserve) · [All Flow cards](./flow-cards.md)
+[Refresh the car](#battery) · [Battery via Flow](#battery-report) · [Thermostat](#control-one-thermostat-with-two-flows) · [Open window](./heating.md#window) · [Reserve capacity](#reserve) · [All Flow cards](./flow-cards.md)
 
 ## Refresh the battery reading with one Flow per car {#battery}
 
@@ -52,11 +56,17 @@ If the percentage stays the same, check that the car app can fetch a fresh statu
 
 ### If the percentage is only available as a Flow tag {#battery-report}
 
-Choose **Battery via Flow** as the source only when you want to send the percentage to PG yourself. Skip this if you have already selected the car in PG.
+Skip this if you have selected the car as the battery source in PG. If your car app only offers a percentage tag, select **Battery via Flow** in the charge plan. The car app then sends the value to PG.
 
-1. Under **When**, choose the car app's trigger for a battery level change or a new battery report.
-2. Under **Then**, select **Power Guard → [Report EV battery level](./flow-cards.md#then-17)**. Choose the correct charger and drag the battery percentage tag into the number field.
-3. Check for a new percentage under **Charging data**. If the car app also needs a request to refresh its status, create a separate refresh Flow as shown above. In the **Car** field, select the **charger name (Flow)**.
+<FlowExample name="battery">
+
+1. **When** – choose the car app's trigger for a new battery reading. Card and tag names vary by app.
+2. **And** – leave empty.
+3. **Then** – choose **Power Guard → [Report EV battery level](./flow-cards.md#then-17)** and the correct charger. Drag the numeric tag from **When** into the percentage field so the value updates with the car.
+
+</FlowExample>
+
+Check **Charging data** the next time the car reports. If the app also needs a request to fetch a new reading, create a separate [refresh Flow](#battery). In the **Car** field, select the **charger name (Flow)**.
 
 A percentage alone cannot identify the car. If you switch chargers, update the selected charger in these Flows.
 
@@ -65,6 +75,8 @@ A percentage alone cannot identify the car. If you switch chargers, update the s
 In PG 1.4.26, choose **EV battery level is overdue for an update** under **When**. For both checks, use two Flows with the same charger, minutes and refresh action. Select **When plugged in** in one and **During charging** in the other. The latter waits for actual power draw throughout the interval.
 
 Saved Flows still work in the new version. When switching to the new card, disable the car's old refresh Flows to avoid duplicate requests.
+
+<div class="flow-anchor" id="styr-en-termostat-med-to-flows"></div>
 
 ## Control one thermostat with two Flows {#control-one-thermostat-with-two-flows}
 
@@ -76,9 +88,13 @@ Use a [thermostat managed by Power Guard](./devices.md) that accepts temperature
 
 Create a Flow in Homey. Choose **Power Guard** as the source of each card.
 
+<FlowExample name="home">
+
 1. **When** – select **Mode changed**.
 2. **And** – select **Active temperature profile is** and choose **Home**.
 3. **Then** – select **Set temporary heater temperature**. Choose the bathroom thermostat, enter **22 °C** and set the duration to **60 minutes**. Save the Flow.
+
+</FlowExample>
 
 The next time the profile changes to Home, **Heat → Temperatures** shows a temporary setpoint and an end time. The room may take time to warm up. After an hour, the thermostat follows whichever profile is active then.
 
@@ -86,9 +102,13 @@ The next time the profile changes to Home, **Heat → Temperatures** shows a tem
 
 Create a separate Flow with these **Power Guard** cards.
 
+<FlowExample name="away">
+
 1. **When** – select **Mode changed**.
 2. **And** – select **Active temperature profile is** and choose **Away**.
 3. **Then** – select **Resume automatic control for heater**. Choose the same thermostat and save.
+
+</FlowExample>
 
 If the profile changes to Away after ten minutes, the temporary setpoint ends then. If you set 18 °C in the Away profile, that becomes the starting point for heating control again. This card also clears an indefinite temperature hold on the same thermostat.
 
@@ -107,8 +127,38 @@ Check **Home → Active mode**. **Mode changed** requires a profile change. Open
 
 ## Reserve capacity for an external load {#reserve}
 
-1. Choose the external load reservation action and enter a name, watts and duration in minutes.
-2. Wait for **Capacity for an external load is ready** with the same name. Use your own Flow to start the device. PG attempts to send the ready event once per reservation.
-3. Have your Flow stop the device as well. Release the named reservation when finished.
+Here a wall button requests power for a 300 W work light. The light should come on only when PG signals that capacity is available. Create three Homey Flows and use **Work light** as the reservation name in all three. Replace the button and light with your own devices.
+
+### 1. Request power {#reserve-request}
+
+<FlowExample name="reserve">
+
+Choose the wall button under **When**. Under **Then**, select **Power Guard → [Reserve power for an external load](./flow-cards.md#then-25)**.
+
+Enter **300 W** for **30 minutes**. The timer starts when you press the button. Leave the light off for now.
+
+</FlowExample>
+
+### 2. Turn on the light when capacity is available {#reserve-ready}
+
+<FlowExample name="ready">
+
+Under **When**, select **Power Guard → [Capacity for an external load is ready](./flow-cards.md#when-14)**. PG attempts to send this event once per reservation.
+
+Add two actions for the light under **Then**. Turn it on immediately and apply a **10-minute delay** only to **Turn off**.
+
+</FlowExample>
+
+### 3. Release the reservation once the light is off {#reserve-release}
+
+<FlowExample name="release">
+
+Under **When**, use the light's own trigger for turning off. Under **Then**, choose **Power Guard → [Release an external load reservation](./flow-cards.md#then-26)**.
+
+If you switch the light off early, the Flow releases the capacity as soon as the light reports that it is off.
+
+</FlowExample>
+
+**Include a separate way to turn the light off.** PG does not turn it off when the reservation expires or is released. Allow time for both waiting and use. If capacity becomes available after 25 minutes, only 5 minutes of the reservation remain.
 
 Using the same name replaces a reservation. Different names add up. The entire margin is held until released or expired, even when the meter sees the load.

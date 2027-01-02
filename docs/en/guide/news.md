@@ -11,6 +11,10 @@
 
 Your Home tips preference follows the same Homey across devices. You can also open [NorthGuard Support](./support.md) from Home. With direct submission you get a case number and can reply by email.
 
+## New examples in the guide
+
+See which cards to choose in eight Flows for [battery level](./flows.md#battery-report), [thermostats](./flows.md#control-one-thermostat-with-two-flows), [open windows](./heating.md#window) and [power reservations](./flows.md#reserve). Tap an example to enlarge it.
+
 ## Preview · 1.4.27
 
 [One Flow per car](./flows.md#battery) can ask the car app for a fresh battery reading at plug-in, at charging start and during charging. [Switching chargers](./flows.md#battery-move)? Just update **Battery source** in the charge plans. You'll also find a link to the instructions there.

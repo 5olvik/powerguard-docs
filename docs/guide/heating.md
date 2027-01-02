@@ -1,3 +1,7 @@
+<script setup>
+import FlowExample from '../.vitepress/theme/FlowExample.vue'
+</script>
+
 # Lag og kopier en varmeplan
 
 Vil du ha det varmere om morgenen og kjøligere om natten? En profil angir temperaturen for hver termostat. Ukeplanen bestemmer når huset bytter profil. [Legg til termostatene](./devices.md) først.
@@ -48,10 +52,26 @@ Bare én planmetode er aktiv om gangen. Fellesplanen er fortsatt lagret. Termost
 ## Ved omstart, rompause eller manuell endring {#resume}
 
 - **Etter omstart** bruker fellesplanen siste aktuelle oppføring hvis tilstedeværelse er av. Med tilstedeværelse spiller PG ikke av tapte bytter på nytt. Ferie overstyrer vanlige tidsbytter.
-- **Pause varme i rom** gjelder PG-termostatene i det valgte Homey-rommet. Underrom og varmtvann følger fortsatt sine egne valg. Har du flere vinduer, bør [Flowen](./flow-cards.md#then) vente med å gjenoppta til alle er lukket. PG vurderer da behovet på nytt og husker individuelle temperaturhold.
+- **Pause varme i rom** gjelder PG-termostatene i det valgte Homey-rommet. Underrom og varmtvann følger fortsatt sine egne valg. [Se de to Flowene for lufting](#window).
 - På **Namron Simplify** bruker PG Manuell modus for termostatstyring. Kontroller at enheten er satt opp som termostat. En prosentregulator tar ikke imot settpunkt i grader.
 
 **Administrer temperaturprofiler** lar deg endre navn og ikon uten å miste temperaturer eller koblinger til planer. Når du kopierer, velger du først profilen som skal motta temperaturene. Bare temperaturene kopieres. Bytt aktiv profil og fjern den gamle fra planene før du sletter den.
+
+## Sett varmen på pause mens du lufter {#window}
+
+Du trenger en kontaktsensor på vinduet og minst én termostat som PG styrer i rommet. Lag **to Flows** i Homey. Velg samme sensor og samme Homey-rom i begge. Kortnavnene for åpning og lukking kan variere med sensoren.
+
+1. **Når vinduet åpnes**, velg **Power Guard → [Pause varme i rom](./flow-cards.md#then-27)** under **Så**.
+2. **Når vinduet lukkes**, velg **Power Guard → [Gjenoppta varme i rom](./flow-cards.md#then-28)** under **Så**.
+
+<div class="flow-pair">
+  <FlowExample name="open" />
+  <FlowExample name="closed" />
+</div>
+
+**Flere vinduer i samme rom?** Lag ett slikt par per vindu. I hver Flow som gjenopptar varmen, legger du inn et **Og**-vilkår for hvert av de andre vinduene. Alle må være lukket. Med ett vindu lar du **Og** stå tomt.
+
+Prøv å åpne og lukke vinduet. Når siste vindu lukkes, vurderer PG varmebehovet på nytt og husker individuelle temperaturhold. Rommet kan allerede være varmt nok.
 
 ## Varmepumpe med romsensor
 

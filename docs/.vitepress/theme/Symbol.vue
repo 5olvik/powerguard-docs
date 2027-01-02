@@ -1,6 +1,14 @@
 <script setup>
 defineProps({name:String})
 const paths={
+  pg:'M12 3v9M7.5 5a9 9 0 1 0 9 0',
+  car:'M3 10 5.5 5h13l2.5 5M3 10h18v8H3ZM6 14h2m8 0h2M5 18v2m14-2v2',
+  window:'M4 3h16v17H4ZM12 3v17M2 21h20M9 11v2m6-2v2',
+  switch:'M4 3h16v18H4ZM8 7h8v10H8ZM11 10h2',
+  light:'M9 16c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Zm0 3h6m-5 3h4',
+  expand:'M4 10V4h6M4 4l6 6m4 10h6v-6m0 6-6-6',
+  close:'m6 6 12 12M18 6 6 18',
+  tag:'M3 3h9l9 9-9 9-9-9ZM8 8h.01',
   arrow:'M4 12h16m-6-6 6 6-6 6',
   out:'M6 18 18 6M6 6h12v12',
   calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15l3 3 5-5',

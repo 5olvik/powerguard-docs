@@ -38,7 +38,7 @@ Ny bruker? Start med [Kom i gang](./getting-started.md). Du kan også søke ette
 ## Tilpass Homey
 
 - [Oppdater batteriprosenten med én Flow per bil](./flows.md#battery) · Forhåndsvisning 1.4.27
-- [Eksempler på Flow](./flows.md)
+- [Eksempler på Flow](./flows.md) · [Batteriprosent](./flows.md#battery-report) · [Termostat](./flows.md#styr-en-termostat-med-to-flows) · [Åpent vindu](./heating.md#window) · [Reserver effekt](./flows.md#reserve)
 - [Alle Flow-kort](./flow-cards.md)
 - [Widgeter](./widgets.md)
 - [Varsler](./notifications.md)
