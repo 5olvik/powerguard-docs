@@ -11,6 +11,7 @@ const en=computed(()=>lang.value==='en')
 const spec=computed(()=>shots[props.shot])
 const description=computed(()=>props.alt || spec.value[en.value?3:2])
 const image=computed(()=>withBase('/images/'+(props.name || 'daily-'+props.shot+(en.value?'-en':'-no'))))
+const fullImage=computed(()=>props.name?.includes('.') ? image.value : image.value+'.webp')
 const height=computed(()=>props.shot==='charging' && en.value ? 856 : spec.value?.[1])
 function enlarge(){
   open.value=true
@@ -20,7 +21,7 @@ function enlarge(){
 <template>
   <figure class="example">
     <button type="button" aria-haspopup="dialog" @click="enlarge">
-      <img :src="image+(shot?'-small.webp':'.webp')" :alt="description" loading="lazy"
+      <img :src="shot ? image+'-small.webp' : fullImage" :alt="description" loading="lazy"
         :srcset="shot && !compact ? image+'-small.webp 420w, '+image+'.webp '+spec[0]+'w' : undefined"
         :sizes="shot && !compact ? '(max-width: 464px) calc(100vw - 50px), 414px' : undefined"
         :width="spec?.[0]" :height="height">
@@ -32,7 +33,7 @@ function enlarge(){
         <button type="button" autofocus @click="modal.close()">{{ en?'Close':'Lukk' }} ×</button>
       </div>
       <div class="image-scroll" tabindex="0" :class="{zoom}">
-        <img v-if="open" :src="image+'.webp'" :alt="description">
+        <img v-if="open" :src="fullImage" :alt="description">
       </div>
     </dialog>
   </figure>

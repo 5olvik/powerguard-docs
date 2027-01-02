@@ -17,11 +17,19 @@ Use this Flow if your car stays plugged in for hours before charging starts and 
 3. Leave **And** empty. Under **Then**, choose the **same car** in its app and the action that refreshes its status. For MyNissan, choose **Refresh vehicle status**. Avoid actions that start charging.
 4. Save and enable the Flow. If two cars need updates, create one Flow for each car.
 
-> **MyNissan example**
->
-> **When** Power Guard requests a battery update for *Leaf* after *60 min* without an update
->
-> **Then** *Leaf* → **Refresh vehicle status**
+### MyNissan example {#battery-example}
+
+<div class="flow-example">
+  <ExampleShot class="leaf-flow" name="leaf-battery-flow.jpg" alt="Homey Flow in Norwegian. Power Guard requests a battery update for Leaf after 60 minutes without an update. And is empty. Then Leaf runs Refresh vehicle status." />
+  <dl>
+    <dt>When (Når)</dt>
+    <dd>Power Guard requests a battery update for <strong>Leaf</strong> after <strong>60 min</strong> without an update.</dd>
+    <dt>And (Og)</dt>
+    <dd>Leave this empty. PG checks whether the car is plugged in or charging.</dd>
+    <dt>Then (Så)</dt>
+    <dd>Choose <strong>Leaf → Refresh vehicle status</strong>. Check that both cards refer to the same car.</dd>
+  </dl>
+</div>
 
 ### When you switch chargers {#battery-move}
 
