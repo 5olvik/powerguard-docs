@@ -246,6 +246,24 @@ Direkte Zaptec-styring trenger egne tilganger. Kontroller hvilke rettigheter PG 
 
 ## Priskilde og nettleie {#prices}
 
+<details class="pg-message" id="grid-market-homey"><summary>Kontroller Homey Energy</summary>
+
+PG kan ikke bekrefte prisområde eller valuta. I Homey-appen åpner du **Energi → Innstillinger → Strøm → Importpris**. Sjekk avtalen. Under **Mer → Priser og nettleie** i PG kan du se om **Prisområde** fortsatt står som **Ukjent**. Det kan skje selv om fastprisen vises. [Sjekk priskilden](./prices.md)
+
+</details>
+
+<details class="pg-message" id="grid-market-pbth"><summary>Kontroller Power by the Hour</summary>
+
+PG kan ikke bekrefte prisområde eller valuta. Åpne **Mer → Priser og nettleie → Priskilde**, og sjekk at du har valgt riktig prisenhet. Kontroller **Valuta** og **Prisområde** hvis feltene vises. Trykk **Lagre priskilde** hvis du har endret noe. [Sjekk priskilden](./prices.md)
+
+</details>
+
+<details class="pg-message" id="grid-market-source"><summary>Kontroller priskilden</summary>
+
+Åpne **Mer → Priser og nettleie → Priskilde**. Velg og lagre kilden som har riktig prisområde og valuta for avtalen din. [Sjekk priskilden](./prices.md)
+
+</details>
+
 <details class="pg-message" id="price-source-choice-required"><summary>Velg priskilde</summary>
 
 Det gamle prisoppsettet er avviklet. Velg priskilde i **Mer → Priser og nettleie** og sjekk prisgrafen på Hjem. [Sjekk priskilden](./prices.md)

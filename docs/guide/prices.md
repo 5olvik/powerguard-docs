@@ -38,6 +38,10 @@ Under **Mer → Priser og nettleie → Nettleie** velger du **Nettleiegrunnlag**
 
 Bekreft opplysningene hvis du blir bedt om det, og trykk **Lagre**. Åpne **Hjem → Strømpris → Prisgrunnlag og detaljer** for å sjekke hva som inngår.
 
+**Er Lagre grå?** Se etter et oransje varsel over knappen. PG må få bekreftet prisområde og valuta, også ved fastpris. Følg rådet for [Homey Energy](./messages.md#grid-market-homey) eller [Power by the Hour](./messages.md#grid-market-pbth). Når varselet forsvinner, sjekk valgene, bekreft på nytt hvis du blir bedt om det og trykk **Lagre**.
+
+**Mangler nettavtalen din?** Power Guard viser bare avtaler som gjelder i dag for bolig eller fritidsbolig. Hvis den valgte avtalen er utløpt, prøver PG å hente nye satser. Mangler de fortsatt, kan du prøve igjen etter 30 minutter. Kontroller avtalen hos nettselskapet før du velger en annen eller legger inn manuelle satser.
+
 ## Bruk Norgespris
 
 Har du allerede Norgespris, kan du bruke veiviseren. Den endrer oppsettet i Power Guard. Påmelding til strømavtalen skjer utenfor appen.
