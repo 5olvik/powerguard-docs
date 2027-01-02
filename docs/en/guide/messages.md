@@ -246,6 +246,24 @@ Direct Zaptec control needs additional permissions. Check which permissions PG l
 
 ## Prices and grid charges {#prices}
 
+<details class="pg-message" id="grid-market-homey"><summary>Check Homey Energy</summary>
+
+PG cannot confirm the price region or currency. In the Homey app, open **Energy → Settings → Electricity → Import Price** and check your contract. In PG, open **More → Prices and grid tariff** and check whether **Price region** still reads **Unknown**. This can happen even when the fixed price is visible. [Check the price source](./prices.md)
+
+</details>
+
+<details class="pg-message" id="grid-market-pbth"><summary>Check Power by the Hour</summary>
+
+PG cannot confirm the price region or currency. Open **More → Prices and grid tariff → Price source** and check the selected price device. Check **Currency** and **Price region** if shown. Select **Save price source** if you changed a setting. [Check the price source](./prices.md)
+
+</details>
+
+<details class="pg-message" id="grid-market-source"><summary>Check the price source</summary>
+
+Open **More → Prices and grid tariff → Price source**. Select and save the source with the correct price region and currency for your contract. [Check the price source](./prices.md)
+
+</details>
+
 <details class="pg-message" id="price-source-choice-required"><summary>Choose an electricity price source</summary>
 
 The old price setup has been retired. Select the source under **More → Prices and grid tariff** and check the chart on Home. [Check the price source](./prices.md)
